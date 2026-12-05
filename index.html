@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Tap-to-Edit Nepali News Card Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@600;700;800&family=Khand:wght@600;700&family=Mukta:wght@600;700;800&family=Noto+Sans+Devanagari:wght@600;700;800;900&family=Poppins:wght@600;700;800&family=Rozha+One&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; font-family: 'Mukta', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 10px;
+      background: #090d16;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .studio {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #131a2b;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid #24304a;
+    }
+    .topbar h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .btn-save {
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* Visual Template Selector Cards */
+    .template-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .tpl-card {
+      background: #131a2b;
+      border: 2px solid #24304a;
+      border-radius: 10px;
+      padding: 6px;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.15s ease;
+    }
+    .tpl-card.active {
+      border-color: #ef4444;
+      background: #1d263b;
+      transform: translateY(-1px);
+    }
+    .tpl-thumb {
+      height: 54px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 5px;
+      font-size: 9px;
+      font-weight: 800;
+      line-height: 1.1;
+      overflow: hidden;
+    }
+    .t1 { background: linear-gradient(180deg, #475569 0%, #05070c 85%); color: #fff; }
+    .t1 span { display: block; width: 22px; height: 2px; background: #ef4444; margin: 0 auto 3px; }
+    .t2 { background: linear-gradient(180deg, #64748b 0%, #ffffff 78%); color: #0f172a; }
+    .t2 b { background: #dc2626; color: #fff; padding: 1px 5px; border-radius: 99px; font-size: 7px; margin: 0 auto 2px; }
+    .t3 { background: linear-gradient(180deg, #64748b 0%, #ffffff 78%); color: #0f172a; }
+    .t3 em { font-style: normal; color: #dc2626; display: block; }
+    .t4 { background: linear-gradient(180deg, #05070c 25%, #334155 100%); color: #fff; justify-content: flex-start; }
+    .t4 i { font-style: normal; color: #facc15; }
+    .tpl-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+
+    /* Interactive Stage */
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      background: #05070c;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #26314d;
+      touch-action: none;
+    }
+    canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: grab;
+    }
+    canvas.locked {
+      cursor: pointer;
+    }
+    canvas:active:not(.locked) {
+      cursor: grabbing;
+    }
+    .tap-guide {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #e2e8f0;
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 99px;
+      pointer-events: none;
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+
+    /* Quick Inline Toolbar */
+    .quick-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      background: #131a2b;
+      padding: 8px;
+      border-radius: 12px;
+      border: 1px solid #24304a;
+    }
+    .q-btn {
+      background: #0f172a;
+      color: #f1f5f9;
+      border: 1px solid #29354d;
+      border-radius: 8px;
+      padding: 7px 4px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .q-btn:active { background: #1e293b; }
+
+    /* Drawer Panel */
+    .drawer {
+      display: none;
+      background: #131a2b;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #2d3b59;
+      gap: 10px;
+    }
+    .drawer.open { display: grid; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+    input, select, textarea {
+      width: 100%;
+      background: #0b1120;
+      border: 1px solid #334155;
+      color: #fff;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    input[type="range"] {
+      padding: 4px 0;
+      accent-color: #ef4444;
+    }
+    input:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    textarea { min-height: 58px; resize: vertical; line-height: 1.35; }
+    input[type="color"] { height: 36px; padding: 2px; }
+
+    .photo-lock-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #0b1120;
+      border: 1px solid #29354d;
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+    .lock-toggle-btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 7px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .lock-toggle-btn.is-locked {
+      background: #16a34a;
+      border-color: #22c55e;
+      color: #ffffff;
+    }
+
+    /* Color Swatches */
+    .swatch-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .swatch-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.28);
+      cursor: pointer;
+      padding: 0;
+    }
+    .swatch-btn.active-swatch {
+      border-color: #ffffff;
+      transform: scale(1.14);
+      box-shadow: 0 0 0 2px #2563eb;
+    }
+
+    /* Multi-color tap-to-choose word chips */
+    .word-picker-box {
+      background: #0b1120;
+      border: 1px solid #29354d;
+      border-radius: 10px;
+      padding: 8px;
+    }
+    .word-picker-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+      font-size: 11px;
+      color: #cbd5e1;
+      font-weight: 700;
+    }
+    .picker-actions {
+      display: flex;
+      gap: 4px;
+    }
+    .mini-btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .mini-btn.active-mode {
+      background: #2563eb;
+      border-color: #3b82f6;
+    }
+    .word-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .word-chip {
+      background: #131a2b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .color-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.4);
+      flex-shrink: 0;
+    }
+
+    .drawer-done {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 9px;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="studio">
+    <div class="topbar">
+      <h1>न्युज कार्ड स्टुडियो</h1>
+      <button class="btn-save" id="downloadBtn">सेभ गर्नुहोस् (PNG)</button>
+    </div>
+
+    <!-- Direct Visual Template Cards -->
+    <div class="template-strip" id="templateStrip">
+      <div class="tpl-card active" data-tpl="dark-fade-bar">
+        <div class="tpl-thumb t1"><span></span>डार्क + रातो लाइन</div>
+        <div class="tpl-label">टेम्प्लेट १</div>
+      </div>
+      <div class="tpl-card" data-tpl="white-badge-black">
+        <div class="tpl-thumb t2"><b>लालीगुराँस</b>सेतो + बोल्ड कालो</div>
+        <div class="tpl-label">टेम्प्लेट २</div>
+      </div>
+      <div class="tpl-card" data-tpl="red-dark-two-tone">
+        <div class="tpl-thumb t3"><em>रातो हेडलाइन</em>कालो दोस्रो लाइन</div>
+        <div class="tpl-label">टेम्प्लेट ३</div>
+      </div>
+      <div class="tpl-card" data-tpl="quote-highlight">
+        <div class="tpl-thumb t4">“ कोट <i>हाइलाइट</i></div>
+        <div class="tpl-label">टेम्प्लेट ४</div>
+      </div>
+    </div>
+
+    <!-- Live Canvas -->
+    <div class="stage-wrap">
+      <div class="tap-guide" id="tapGuide">फोटो तानेर तल-माथि मिलाउनुस् • टेक्स्ट ट्याप गरी एडिट गर्नुस्</div>
+      <canvas id="canvas" width="900" height="1125"></canvas>
+    </div>
+
+    <input type="file" id="imgInput" accept="image/*" hidden />
+
+    <!-- Compact Quick Toolbar -->
+    <div class="quick-bar">
+      <button class="q-btn" id="btnPhoto">फोटो फेर्नुस्</button>
+      <button class="q-btn" id="btnText">टेक्स्ट लेख्नुस्</button>
+      <button class="q-btn" id="btnPos">ठाउँ: तल</button>
+      <button class="q-btn" id="btnRatio">साइज: 4:5</button>
+      <button class="q-btn" id="btnStyle">रङ / फन्ट</button>
+    </div>
+
+    <!-- Clean Inline Edit Drawer -->
+    <div class="drawer" id="textDrawer">
+      <label>मुख्य हेडलाइन (नेपालीमा लेख्नुहोस्)
+        <textarea id="headlineInput">छिट्टै सक्किगोनी सिजन ४ आउँदै । पाँडे र जिग्रीले दिए Facebook मार्फत सन्देश</textarea>
+      </label>
+      <div class="row-2">
+        <label>दोस्रो लाइन (टेम्प्लेट ३ को लागि)
+          <input type="text" id="subHeadlineInput" value="द्विपक्षीय सम्बन्धबारे छलफल" />
+        </label>
+        <label>ब्रान्ड / ब्याच नाम
+          <input type="text" id="brandInput" value="लालीगुराँस" />
+        </label>
+      </div>
+      <label>फुटर टेक्स्ट
+        <input type="text" id="footerInput" value="समाचार कमेन्टमा" />
+      </label>
+      <button class="drawer-done" onclick="closeDrawers()">ठीक छ (Done)</button>
+    </div>
+
+    <div class="drawer" id="styleDrawer">
+      <!-- Image Lock Bar -->
+      <div class="photo-lock-bar">
+        <span>तस्बिर नहल्लियोस् भनेर लक गर्नुहोस्:</span>
+        <button type="button" class="lock-toggle-btn" id="photoLockBtn">🔓 लक: खुला</button>
+      </div>
+
+      <!-- Image Vertical/Horizontal Position & Zoom Controls -->
+      <div class="row-2">
+        <label>तस्बिर तल-माथि सार्नुहोस्: <span id="imgYVal">0%</span>
+          <input type="range" id="imgOffsetY" min="-100" max="100" value="0" />
+        </label>
+        <label>तस्बिर जुम (Zoom): <span id="imgZoomVal">100%</span>
+          <input type="range" id="imgZoom" min="100" max="220" value="100" />
+        </label>
+      </div>
+
+      <div class="row-2">
+        <label>नेपाली लोकप्रिय फन्ट
+          <select id="fontSelect">
+            <option value="Mukta" selected>Mukta (सफा न्युज बोल्ड)</option>
+            <option value="Khand">Khand (हेडलाइन स्पेशल)</option>
+            <option value="Noto Sans Devanagari">Noto Sans Devanagari</option>
+            <option value="Baloo Bhai 2">Baloo Bhai 2 (राउन्डेड बोल्ड)</option>
+            <option value="Rozha One">Rozha One (ठूलो पत्रिका शीर्षक)</option>
+            <option value="Tiro Devanagari Hindi">Tiro Devanagari (क्लासिक न्युज)</option>
+            <option value="Poppins">Poppins (मोडर्न स्टाइल)</option>
+          </select>
+        </label>
+        <label>फन्ट साइज
+          <input type="number" id="sizeInput" value="38" min="18" max="95" />
+        </label>
+      </div>
+
+      <div class="row-2">
+        <label>बेस टेक्स्ट रङ (बाँकी शब्दको)
+          <input type="color" id="textColor" value="#ffffff" />
+        </label>
+        <label>पेन्ट रङ (जति रङ पनि छान्नुहोस्)
+          <input type="color" id="paintColor" value="#facc15" />
+        </label>
+      </div>
+
+      <!-- Quick Ready-made Color Swatches -->
+      <div>
+        <div style="font-size:11px; color:#94a3b8; margin-bottom:4px;">छिटो पेन्ट रङ छान्नुहोस् (एक ट्याप):</div>
+        <div class="swatch-strip" id="swatchStrip"></div>
+      </div>
+
+      <!-- Multi-color tap-to-choose word chips -->
+      <div class="word-picker-box">
+        <div class="word-picker-head">
+          <span>शब्दमा ट्याप गरी पेन्ट रङ लगाउनुहोस्:</span>
+          <div class="picker-actions">
+            <button type="button" class="mini-btn active-mode" id="modeSingleBtn">यही शब्द</button>
+            <button type="button" class="mini-btn" id="modeUpToBtn">यहाँसम्म</button>
+            <button type="button" class="mini-btn" id="clearAllColorsBtn">सबै हटाउनुहोस्</button>
+          </div>
+        </div>
+        <div class="word-chips" id="wordChips"></div>
+      </div>
+
+      <div class="row-2">
+        <label>फेड गहिराइ / Blur: <span id="fadeVal">55%</span>
+          <input type="range" id="fadeDepth" min="0" max="100" value="55" />
+        </label>
+        <label>ब्याकग्राउन्ड Blur तीव्रता: <span id="blurVal">10px</span>
+          <input type="range" id="blurStrength" min="0" max="24" value="10" />
+        </label>
+      </div>
+
+      <div class="row-2">
+        <label>फेड / बेस रङ
+          <input type="color" id="baseColor" value="#05070c" />
+        </label>
+        <label>ब्याच / लाइन रङ
+          <input type="color" id="accentColor" value="#ef4444" />
+        </label>
+      </div>
+
+      <button class="drawer-done" onclick="closeDrawers()">ठीक छ (Done)</button>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+
+    const imgInput = document.getElementById('imgInput');
+    const headlineInput = document.getElementById('headlineInput');
+    const subHeadlineInput = document.getElementById('subHeadlineInput');
+    const brandInput = document.getElementById('brandInput');
+    const footerInput = document.getElementById('footerInput');
+    const fontSelect = document.getElementById('fontSelect');
+    const sizeInput = document.getElementById('sizeInput');
+    const photoLockBtn = document.getElementById('photoLockBtn');
+    const tapGuide = document.getElementById('tapGuide');
+    const imgOffsetY = document.getElementById('imgOffsetY');
+    const imgZoom = document.getElementById('imgZoom');
+    const imgYVal = document.getElementById('imgYVal');
+    const imgZoomVal = document.getElementById('imgZoomVal');
+    const fadeDepth = document.getElementById('fadeDepth');
+    const blurStrength = document.getElementById('blurStrength');
+    const fadeVal = document.getElementById('fadeVal');
+    const blurVal = document.getElementById('blurVal');
+    const baseColor = document.getElementById('baseColor');
+    const accentColor = document.getElementById('accentColor');
+    const textColor = document.getElementById('textColor');
+    const paintColor = document.getElementById('paintColor');
+    const swatchStrip = document.getElementById('swatchStrip');
+    const wordChips = document.getElementById('wordChips');
+    const modeSingleBtn = document.getElementById('modeSingleBtn');
+    const modeUpToBtn = document.getElementById('modeUpToBtn');
+    const clearAllColorsBtn = document.getElementById('clearAllColorsBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+
+    const textDrawer = document.getElementById('textDrawer');
+    const styleDrawer = document.getElementById('styleDrawer');
+    const btnPhoto = document.getElementById('btnPhoto');
+    const btnText = document.getElementById('btnText');
+    const btnPos = document.getElementById('btnPos');
+    const btnRatio = document.getElementById('btnRatio');
+    const btnStyle = document.getElementById('btnStyle');
+
+    let currentTemplate = 'dark-fade-bar';
+    let loadedImg = null;
+    let textHitBox = { x: 0, y: 0, w: 0, h: 0 };
+    let imgOffsetX = 0;
+    let isPhotoLocked = false;
+
+    let customWordColors = { 1: '#facc15', 2: '#22c55e' };
+    let tapPaintMode = 'single';
+
+    function updateLockUI() {
+      imgOffsetY.disabled = isPhotoLocked;
+      imgZoom.disabled = isPhotoLocked;
+      if (isPhotoLocked) {
+        photoLockBtn.textContent = '🔒 लक: बन्द (नहल्लिने)';
+        photoLockBtn.classList.add('is-locked');
+        canvas.classList.add('locked');
+        tapGuide.textContent = '🔒 फोटो लक छ • टेक्स्ट ट्याप गरी एडिट गर्नुस्';
+      } else {
+        photoLockBtn.textContent = '🔓 लक: खुला';
+        photoLockBtn.classList.remove('is-locked');
+        canvas.classList.remove('locked');
+        tapGuide.textContent = 'फोटो तानेर तल-माथि मिलाउनुस् • टेक्स्ट ट्याप गरी एडिट गर्नुस्';
+      }
+    }
+
+    photoLockBtn.addEventListener('click', () => {
+      isPhotoLocked = !isPhotoLocked;
+      updateLockUI();
+    });
+
+    const presetColors = [
+      '#facc15', '#ef4444', '#22c55e', '#38bdf8',
+      '#fb923c', '#f472b6', '#a78bfa', '#2dd4bf',
+      '#ffffff', '#0f172a', '#fde047', '#4ade80'
+    ];
+
+    function renderSwatches() {
+      swatchStrip.innerHTML = '';
+      presetColors.forEach(hex => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'swatch-btn' + (paintColor.value.toLowerCase() === hex.toLowerCase() ? ' active-swatch' : '');
+        b.style.background = hex;
+        b.addEventListener('click', () => {
+          paintColor.value = hex;
+          renderSwatches();
+        });
+        swatchStrip.appendChild(b);
+      });
+    }
+
+    paintColor.addEventListener('input', renderSwatches);
+
+    const positions = ['bottom', 'top', 'left-side', 'right-side'];
+    const posLabels = {
+      'bottom': 'ठाउँ: तल',
+      'top': 'ठाउँ: माथि',
+      'left-side': 'ठाउँ: बायाँ',
+      'right-side': 'ठाउँ: दायाँ'
+    };
+    let posIdx = 0;
+
+    const ratios = ['4:5', '1:1', '16:9', '9:16'];
+    let ratioIdx = 0;
+
+    modeSingleBtn.addEventListener('click', () => {
+      tapPaintMode = 'single';
+      modeSingleBtn.classList.add('active-mode');
+      modeUpToBtn.classList.remove('active-mode');
+    });
+
+    modeUpToBtn.addEventListener('click', () => {
+      tapPaintMode = 'up-to';
+      modeUpToBtn.classList.add('active-mode');
+      modeSingleBtn.classList.remove('active-mode');
+    });
+
+    clearAllColorsBtn.addEventListener('click', () => {
+      customWordColors = {};
+      rebuildWordChips();
+      render();
+    });
+
+    function getWordsList() {
+      const combined = `${headlineInput.value} ${subHeadlineInput.value}`.trim();
+      return combined ? combined.split(/\s+/).filter(Boolean) : [];
+    }
+
+    function rebuildWordChips() {
+      const words = getWordsList();
+      wordChips.innerHTML = '';
+      words.forEach((w, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'word-chip';
+
+        const assignedColor = customWordColors[idx];
+        if (assignedColor) {
+          btn.style.borderColor = assignedColor;
+          const dot = document.createElement('span');
+          dot.className = 'color-dot';
+          dot.style.background = assignedColor;
+          btn.appendChild(dot);
+        }
+
+        const labelSpan = document.createElement('span');
+        labelSpan.textContent = w;
+        btn.appendChild(labelSpan);
+
+        btn.addEventListener('click', () => {
+          const chosen = paintColor.value;
+          if (tapPaintMode === 'up-to') {
+            for (let i = 0; i <= idx; i++) {
+              customWordColors[i] = chosen;
+            }
+          } else {
+            if (customWordColors[idx] === chosen) {
+              delete customWordColors[idx];
+            } else {
+              customWordColors[idx] = chosen;
+            }
+          }
+          rebuildWordChips();
+          render();
+        });
+        wordChips.appendChild(btn);
+      });
+    }
+
+    function closeDrawers() {
+      textDrawer.classList.remove('open');
+      styleDrawer.classList.remove('open');
+    }
+
+    function toggleDrawer(target) {
+      const wasOpen = target.classList.contains('open');
+      closeDrawers();
+      if (!wasOpen) {
+        rebuildWordChips();
+        renderSwatches();
+        target.classList.add('open');
+      }
+    }
+
+    btnPhoto.addEventListener('click', () => imgInput.click());
+    btnText.addEventListener('click', () => {
+      toggleDrawer(textDrawer);
+      if (textDrawer.classList.contains('open')) headlineInput.focus();
+    });
+    btnStyle.addEventListener('click', () => toggleDrawer(styleDrawer));
+
+    btnPos.addEventListener('click', () => {
+      posIdx = (posIdx + 1) % positions.length;
+      btnPos.textContent = posLabels[positions[posIdx]];
+      render();
+    });
+
+    btnRatio.addEventListener('click', () => {
+      ratioIdx = (ratioIdx + 1) % ratios.length;
+      btnRatio.textContent = `साइज: ${ratios[ratioIdx]}`;
+      render();
+    });
+
+    document.querySelectorAll('.tpl-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.tpl-card').forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+        currentTemplate = card.dataset.tpl;
+
+        if (currentTemplate === 'dark-fade-bar') {
+          baseColor.value = '#05070c';
+          textColor.value = '#ffffff';
+          paintColor.value = '#facc15';
+          accentColor.value = '#ef4444';
+          fadeDepth.value = 55;
+          posIdx = 0;
+        } else if (currentTemplate === 'white-badge-black') {
+          baseColor.value = '#ffffff';
+          textColor.value = '#0f172a';
+          paintColor.value = '#dc2626';
+          accentColor.value = '#dc2626';
+          fadeDepth.value = 60;
+          posIdx = 0;
+        } else if (currentTemplate === 'red-dark-two-tone') {
+          baseColor.value = '#ffffff';
+          textColor.value = '#0f172a';
+          paintColor.value = '#dc2626';
+          accentColor.value = '#dc2626';
+          fadeDepth.value = 60;
+          posIdx = 0;
+        } else if (currentTemplate === 'quote-highlight') {
+          baseColor.value = '#05070c';
+          textColor.value = '#ffffff';
+          paintColor.value = '#facc15';
+          accentColor.value = '#facc15';
+          fadeDepth.value = 50;
+          posIdx = 1;
+        }
+        fadeVal.textContent = `${fadeDepth.value}%`;
+        btnPos.textContent = posLabels[positions[posIdx]];
+        renderSwatches();
+        render();
+      });
+    });
+
+    let isDragging = false;
+    let dragMoved = false;
+    let startClientX = 0;
+    let startClientY = 0;
+    let startOffX = 0;
+    let startOffY = 0;
+
+    function getPointerPos(e) {
+      if (e.touches && e.touches.length) {
+        return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      }
+      return { x: e.clientX, y: e.clientY };
+    }
+
+    function onDragStart(e) {
+      const pt = getPointerPos(e);
+      isDragging = true;
+      dragMoved = false;
+      startClientX = pt.x;
+      startClientY = pt.y;
+      startOffX = imgOffsetX;
+      startOffY = parseInt(imgOffsetY.value, 10);
+    }
+
+    function onDragMove(e) {
+      if (!isDragging || !loadedImg || isPhotoLocked) return;
+      const pt = getPointerPos(e);
+      const dx = pt.x - startClientX;
+      const dy = pt.y - startClientY;
+      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+        dragMoved = true;
+      }
+      if (!dragMoved) return;
+      if (e.cancelable) e.preventDefault();
+
+      const rect = canvas.getBoundingClientRect();
+      const deltaPctX = Math.round((dx / rect.width) * 140);
+      const deltaPctY = Math.round((dy / rect.height) * 140);
+
+      imgOffsetX = Math.max(-100, Math.min(100, startOffX + deltaPctX));
+      const newY = Math.max(-100, Math.min(100, startOffY + deltaPctY));
+      imgOffsetY.value = newY;
+      render();
+    }
+
+    function onDragEnd() {
+      if (!isDragging) return;
+      isDragging = false;
+      if (!dragMoved) {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        const cx = (startClientX - rect.left) * scaleX;
+        const cy = (startClientY - rect.top) * scaleY;
+
+        const inTextZone =
+          cx >= textHitBox.x &&
+          cx <= textHitBox.x + textHitBox.w &&
+          cy >= textHitBox.y &&
+          cy <= textHitBox.y + textHitBox.h;
+
+        if (inTextZone) {
+          closeDrawers();
+          textDrawer.classList.add('open');
+          headlineInput.focus();
+        } else if (!isPhotoLocked) {
+          imgInput.click();
+        }
+      }
+    }
+
+    canvas.addEventListener('mousedown', onDragStart);
+    window.addEventListener('mousemove', onDragMove);
+    window.addEventListener('mouseup', onDragEnd);
+
+    canvas.addEventListener('touchstart', onDragStart, { passive: false });
+    canvas.addEventListener('touchmove', onDragMove, { passive: false });
+    canvas.addEventListener('touchend', onDragEnd);
+
+    function hexToRgba(hex, alpha) {
+      const clean = hex.replace('#', '');
+      const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean;
+      const num = parseInt(full, 16);
+      return `rgba(${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}, ${Math.max(0, Math.min(1, alpha))})`;
+    }
+
+    function getCanvasDimensions(ratio) {
+      switch (ratio) {
+        case '1:1': return { width: 1080, height: 1080 };
+        case '16:9': return { width: 1280, height: 720 };
+        case '9:16': return { width: 1080, height: 1920 };
+        default: return { width: 900, height: 1125 };
+      }
+    }
+
+    function wrapLinesWithIndices(text, maxWidth, fontStr, startGlobalWordIdx) {
+      ctx.font = fontStr;
+      const paragraphs = text.split('\n');
+      const lines = [];
+      let globalIdx = startGlobalWordIdx;
+
+      for (const para of paragraphs) {
+        const words = para.trim().split(/\s+/).filter(Boolean);
+        if (!words.length) continue;
+        const wordObjs = words.map(w => ({ word: w, gIdx: globalIdx++ }));
+
+        let currentLine = [wordObjs[0]];
+        for (let i = 1; i < wordObjs.length; i++) {
+          const testStr = [...currentLine, wordObjs[i]].map(x => x.word).join(' ');
+          if (ctx.measureText(testStr).width <= maxWidth) {
+            currentLine.push(wordObjs[i]);
+          } else {
+            lines.push(currentLine);
+            currentLine = [wordObjs[i]];
+          }
+        }
+        lines.push(currentLine);
+      }
+      return { lines, nextGlobalWordIdx: globalIdx };
+    }
+
+    function drawPlaceholderImage(x, y, w, h, bgCol) {
+      const grad = ctx.createLinearGradient(x, y, x, y + h);
+      grad.addColorStop(0, '#475569');
+      grad.addColorStop(1, hexToRgba(bgCol, 0.92));
+      ctx.fillStyle = grad;
+      ctx.fillRect(x, y, w, h);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.55)';
+      ctx.font = '800 30px "Mukta", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('फोटो राख्न यहाँ ट्याप गर्नुहोस्', x + w / 2, y + h * 0.55);
+    }
+
+    function drawCoverImage(img, x, y, w, h) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x, y, w, h);
+      ctx.clip();
+
+      const zoomScale = parseInt(imgZoom.value, 10) / 100;
+      const offXPct = imgOffsetX / 100;
+      const offYPct = parseInt(imgOffsetY.value, 10) / 100;
+
+      const imgRatio = img.width / img.height;
+      const boxRatio = w / h;
+      let drawW, drawH;
+
+      if (imgRatio > boxRatio) {
+        drawH = h * zoomScale;
+        drawW = drawH * imgRatio;
+      } else {
+        drawW = w * zoomScale;
+        drawH = drawW / imgRatio;
+      }
+
+      const maxShiftX = Math.max(w * 0.35, (drawW - w) / 2);
+      const maxShiftY = Math.max(h * 0.35, (drawH - h) / 2);
+
+      const drawX = x + (w - drawW) / 2 + offXPct * maxShiftX;
+      const drawY = y + (h - drawH) / 2 + offYPct * maxShiftY;
+
+      ctx.drawImage(img, drawX, drawY, drawW, drawH);
+      ctx.restore();
+    }
+
+    function drawBlurredFadeOverlay(x, y, w, h, baseHex, strengthRatio, blurPx, direction) {
+      if (strengthRatio <= 0.01) return;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x, y, w, h);
+      ctx.clip();
+
+      if (blurPx > 0) {
+        ctx.filter = `blur(${blurPx}px)`;
+      }
+
+      const pad = blurPx * 2 + 12;
+      const grad = direction === 'bottom-up'
+        ? ctx.createLinearGradient(0, y + h, 0, y)
+        : ctx.createLinearGradient(0, y, 0, y + h);
+
+      const maxAlpha = Math.min(0.95, 0.25 + strengthRatio * 0.7);
+      grad.addColorStop(0, hexToRgba(baseHex, maxAlpha));
+      grad.addColorStop(0.65, hexToRgba(baseHex, maxAlpha * 0.65));
+      grad.addColorStop(1, hexToRgba(baseHex, 0));
+
+      ctx.fillStyle = grad;
+      ctx.fillRect(x - pad, y - pad, w + pad * 2, h + pad * 2);
+      ctx.restore();
+    }
+
+    function drawTopRightTag(brandText, fontFamily) {
+      if (!brandText) return;
+      ctx.save();
+      const boxW = 112;
+      const boxH = 80;
+      const x = canvas.width - boxW - 22;
+      const y = 22;
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.roundRect(x, y, boxW, boxH, 10);
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+      ctx.stroke();
+
+      ctx.fillStyle = '#ef4444';
+      ctx.font = `800 30px "${fontFamily}", sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.fillText(brandText.slice(0, 1).toUpperCase(), x + boxW / 2, y + 8);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = `700 16px "${fontFamily}", sans-serif`;
+      ctx.fillText(brandText.slice(0, 11), x + boxW / 2, y + 46);
+      ctx.restore();
+    }
+
+    function drawQuoteMark(centerX, topY, color) {
+      ctx.save();
+      ctx.fillStyle = color;
+      const w = 22, h = 26, gap = 10;
+      const startX = centerX - w - gap / 2;
+      ctx.beginPath();
+      ctx.roundRect(startX, topY, w, h, 4);
+      ctx.moveTo(startX + w, topY + h - 4);
+      ctx.lineTo(startX + w - 12, topY + h + 12);
+      ctx.lineTo(startX, topY + h);
+      ctx.closePath();
+      ctx.fill();
+
+      const rightX = centerX + gap / 2;
+      ctx.beginPath();
+      ctx.roundRect(rightX, topY, w, h, 4);
+      ctx.moveTo(rightX + w, topY + h - 4);
+      ctx.lineTo(rightX + w - 12, topY + h + 12);
+      ctx.lineTo(rightX, topY + h);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawWordColoredLine(wordObjs, centerX, y, fontStr, defaultColor) {
+      ctx.save();
+      ctx.font = fontStr;
+      ctx.textBaseline = 'top';
+      ctx.shadowColor = 'rgba(0,0,0,0.45)';
+      ctx.shadowBlur = 8;
+
+      const fullLineStr = wordObjs.map(x => x.word).join(' ');
+      const totalW = ctx.measureText(fullLineStr).width;
+      const spaceW = ctx.measureText(' ').width;
+      let curX = centerX - totalW / 2;
+      ctx.textAlign = 'left';
+
+      wordObjs.forEach((item, i) => {
+        ctx.fillStyle = customWordColors[item.gIdx] || defaultColor;
+        ctx.fillText(item.word, curX, y);
+        curX += ctx.measureText(item.word).width;
+        if (i < wordObjs.length - 1) {
+          curX += spaceW;
+        }
+      });
+
+      ctx.restore();
+    }
+
+    function drawWhiteBadge(centerX, topY, text, fontFamily, accent, base) {
+      if (!text) return 0;
+      ctx.font = `800 30px "${fontFamily}", sans-serif`;
+      const textW = ctx.measureText(text).width;
+      const pillW = Math.max(210, textW + 72);
+      const pillH = 52;
+      const left = centerX - pillW / 2;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(left, topY, pillW, pillH, pillH / 2);
+      ctx.fillStyle = accent;
+      ctx.fill();
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = base;
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, centerX, topY + pillH / 2 + 1);
+      ctx.restore();
+      return pillH;
+    }
+
+    function drawDividerAndFooter(centerX, y, footerText, fontFamily, accent, mainTextColor, isLightBase) {
+      const lineW = 320;
+      ctx.fillStyle = accent;
+      ctx.fillRect(centerX - lineW / 2, y, lineW, 6);
+      if (footerText) {
+        ctx.font = `800 26px "${fontFamily}", sans-serif`;
+        ctx.fillStyle = isLightBase ? mainTextColor : 'rgba(255,255,255,0.88)';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillText(footerText, centerX, y + 14);
+      }
+    }
+
+    function buildTextLines(maxWidth, fontSize, fontFamily, styleMode) {
+      const headline = headlineInput.value.trim();
+      const subHeadline = subHeadlineInput.value.trim();
+      const mainFont = `800 ${fontSize}px "${fontFamily}", sans-serif`;
+      const subSize = Math.max(16, Math.round(fontSize * 0.9));
+      const subFont = `800 ${subSize}px "${fontFamily}", sans-serif`;
+
+      const mainRes = wrapLinesWithIndices(headline, maxWidth, mainFont, 0);
+      const lh = styleMode === 'quote-highlight'
+        ? Math.round(fontSize * 1.2)
+        : (styleMode === 'red-dark-two-tone' ? Math.round(fontSize * 1.18) : Math.round(fontSize * 1.22));
+
+      const primary = mainRes.lines.map(wordObjs => ({
+        wordObjs,
+        font: mainFont,
+        lineHeight: lh,
+        color: textColor.value
+      }));
+
+      if (styleMode === 'red-dark-two-tone' && subHeadline) {
+        const subRes = wrapLinesWithIndices(subHeadline, maxWidth, subFont, mainRes.nextGlobalWordIdx);
+        const secondary = subRes.lines.map(wordObjs => ({
+          wordObjs,
+          font: subFont,
+          lineHeight: Math.round(subSize * 1.18),
+          color: textColor.value
+        }));
+        return [...primary, ...secondary];
+      }
+
+      return primary;
+    }
+
+    function render() {
+      fadeVal.textContent = `${fadeDepth.value}%`;
+      blurVal.textContent = `${blurStrength.value}px`;
+      imgYVal.textContent = `${imgOffsetY.value}%`;
+      imgZoomVal.textContent = `${imgZoom.value}%`;
+
+      const styleMode = currentTemplate;
+      const isDarkFadeBar = styleMode === 'dark-fade-bar';
+      const isWhiteBadgeBlack = styleMode === 'white-badge-black';
+      const isTwoTone = styleMode === 'red-dark-two-tone';
+      const isQuoteStyle = styleMode === 'quote-highlight';
+      const hasBadge = isWhiteBadgeBlack || isTwoTone;
+      const isLightBase = hasBadge;
+
+      const mode = positions[posIdx];
+      const dims = getCanvasDimensions(ratios[ratioIdx]);
+      canvas.width = dims.width;
+      canvas.height = dims.height;
+
+      const fontFamily = fontSelect.value;
+      const fontSize = Math.max(16, parseInt(sizeInput.value || 38, 10));
+      const fadeRatio = parseInt(fadeDepth.value, 10) / 100;
+      const blurPx = parseInt(blurStrength.value, 10);
+      const brand = brandInput.value.trim();
+      const footer = footerInput.value.trim();
+      const base = baseColor.value;
+      const accent = accentColor.value;
+      const txtCol = textColor.value;
+
+      if (mode === 'bottom' || mode === 'top') {
+        if (loadedImg) {
+          drawCoverImage(loadedImg, 0, 0, canvas.width, canvas.height);
+        } else {
+          drawPlaceholderImage(0, 0, canvas.width, canvas.height, base);
+        }
+
+        const lines = buildTextLines(canvas.width - 68, fontSize, fontFamily, styleMode);
+        const textBlockH = lines.reduce((sum, item) => sum + item.lineHeight, 0);
+        const topBadgeH = isQuoteStyle ? 46 : (hasBadge && brand ? 56 : 16);
+        const bottomExtraH = isDarkFadeBar ? (brand ? 34 : 10) : (hasBadge ? 48 : 12);
+        const totalBlockH = topBadgeH + textBlockH + bottomExtraH + 14;
+        const fadeH = Math.max(110, Math.round(totalBlockH * (0.55 + fadeRatio * 0.75)));
+
+        if (mode === 'bottom') {
+          const startY = canvas.height - totalBlockH;
+          const overlayTop = Math.max(0, canvas.height - fadeH);
+          textHitBox = { x: 0, y: startY - 24, w: canvas.width, h: totalBlockH + 24 };
+
+          drawBlurredFadeOverlay(0, overlayTop, canvas.width, fadeH, base, fadeRatio, blurPx, 'bottom-up');
+
+          let curY = startY;
+          if (isDarkFadeBar) {
+            const barW = Math.min(240, canvas.width * 0.26);
+            ctx.fillStyle = accent;
+            ctx.fillRect((canvas.width - barW) / 2, curY + 4, barW, 5);
+            curY += 22;
+          } else if (isQuoteStyle) {
+            drawQuoteMark(canvas.width / 2, curY + 2, txtCol);
+            curY += 46;
+          } else if (hasBadge && brand) {
+            curY += drawWhiteBadge(canvas.width / 2, curY, brand, fontFamily, accent, base) + 10;
+          }
+
+          for (const item of lines) {
+            drawWordColoredLine(item.wordObjs, canvas.width / 2, curY, item.font, item.color);
+            curY += item.lineHeight;
+          }
+
+          curY += 6;
+          if (isDarkFadeBar && brand) {
+            ctx.font = `600 19px "${fontFamily}", sans-serif`;
+            ctx.fillStyle = 'rgba(255,255,255,0.75)';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'top';
+            ctx.fillText(brand, canvas.width / 2, curY);
+          } else if (hasBadge) {
+            drawDividerAndFooter(canvas.width / 2, curY, footer, fontFamily, accent, txtCol, isLightBase);
+          }
+        } else {
+          textHitBox = { x: 0, y: 0, w: canvas.width, h: totalBlockH + 24 };
+
+          drawBlurredFadeOverlay(0, 0, canvas.width, fadeH, base, fadeRatio, blurPx, 'top-down');
+
+          let curY = 20;
+          if (isQuoteStyle) {
+            drawQuoteMark(canvas.width / 2, curY + 2, txtCol);
+            curY += 46;
+          } else if (hasBadge && brand) {
+            curY += drawWhiteBadge(canvas.width / 2, curY, brand, fontFamily, accent, base) + 10;
+          } else if (isDarkFadeBar && brand) {
+            ctx.font = `700 19px "${fontFamily}", sans-serif`;
+            ctx.fillStyle = 'rgba(255,255,255,0.78)';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'top';
+            ctx.fillText(brand, canvas.width / 2, curY);
+            curY += 28;
+          }
+
+          for (const item of lines) {
+            drawWordColoredLine(item.wordObjs, canvas.width / 2, curY, item.font, item.color);
+            curY += item.lineHeight;
+          }
+
+          curY += 6;
+          if (isDarkFadeBar) {
+            const barW = Math.min(240, canvas.width * 0.26);
+            ctx.fillStyle = accent;
+            ctx.fillRect((canvas.width - barW) / 2, curY + 4, barW, 5);
+          } else if (hasBadge) {
+            drawDividerAndFooter(canvas.width / 2, curY, footer, fontFamily, accent, txtCol, isLightBase);
+          }
+        }
+
+        if (isQuoteStyle && brand) drawTopRightTag(brand, fontFamily);
+      } else {
+        const isLandscape = canvas.width >= canvas.height;
+        const panelW = isLandscape ? Math.round(canvas.width * 0.42) : canvas.width;
+        const panelH = isLandscape ? canvas.height : Math.round(canvas.height * 0.34);
+
+        ctx.fillStyle = base;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        if (isLandscape) {
+          const photoW = canvas.width - panelW;
+          const photoX = mode === 'left-side' ? panelW : 0;
+          const panelX = mode === 'left-side' ? 0 : photoW;
+          textHitBox = { x: panelX, y: 0, w: panelW, h: canvas.height };
+
+          if (loadedImg) {
+            drawCoverImage(loadedImg, photoX, 0, photoW, canvas.height);
+          } else {
+            drawPlaceholderImage(photoX, 0, photoW, canvas.height, base);
+          }
+
+          ctx.fillStyle = hexToRgba(base, Math.max(0.25, fadeRatio));
+          ctx.fillRect(panelX, 0, panelW, canvas.height);
+
+          const lines = buildTextLines(panelW - 52, fontSize, fontFamily, styleMode);
+          const textBlockH = lines.reduce((sum, item) => sum + item.lineHeight, 0);
+          const badgeH = isQuoteStyle ? 50 : (hasBadge && brand ? 60 : 22);
+          const footH = isDarkFadeBar ? 34 : (hasBadge ? 50 : 14);
+          const totalH = badgeH + textBlockH + footH;
+
+          let curY = Math.max(24, (canvas.height - totalH) / 2);
+          const centerX = panelX + panelW / 2;
+
+          if (isDarkFadeBar) {
+            ctx.fillStyle = accent;
+            ctx.fillRect(centerX - 85, curY, 170, 5);
+            curY += 20;
+          } else if (isQuoteStyle) {
+            drawQuoteMark(centerX, curY + 4, txtCol);
+            curY += 48;
+          } else if (hasBadge && brand) {
+            curY += drawWhiteBadge(centerX, curY, brand, fontFamily, accent, base) + 10;
+          }
+
+          for (const item of lines) {
+            drawWordColoredLine(item.wordObjs, centerX, curY, item.font, item.color);
+            curY += item.lineHeight;
+          }
+
+          curY += 8;
+          if (isDarkFadeBar && brand) {
+            ctx.font = `600 19px "${fontFamily}", sans-serif`;
+            ctx.fillStyle = 'rgba(255,255,255,0.75)';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'top';
+            ctx.fillText(brand, centerX, curY);
+          } else if (hasBadge) {
+            drawDividerAndFooter(centerX, curY, footer, fontFamily, accent, txtCol, isLightBase);
+          }
+        } else {
+          const photoH = canvas.height - panelH;
+          const photoY = mode === 'left-side' ? panelH : 0;
+          const panelY = mode === 'left-side' ? 0 : photoH;
+          textHitBox = { x: 0, y: panelY, w: canvas.width, h: panelH };
+
+          if (loadedImg) {
+            drawCoverImage(loadedImg, 0, photoY, canvas.width, photoH);
+          } else {
+            drawPlaceholderImage(0, photoY, canvas.width, photoH, base);
+          }
+
+          ctx.fillStyle = hexToRgba(base, Math.max(0.3, fadeRatio));
+          ctx.fillRect(0, panelY, canvas.width, panelH);
+
+          const lines = buildTextLines(canvas.width - 72, fontSize, fontFamily, styleMode);
+          const textBlockH = lines.reduce((sum, item) => sum + item.lineHeight, 0);
+          const badgeH = isQuoteStyle ? 48 : (hasBadge && brand ? 58 : 20);
+          const footH = isDarkFadeBar ? 32 : (hasBadge ? 48 : 12);
+          const totalH = badgeH + textBlockH + footH;
+
+          let curY = panelY + Math.max(16, (panelH - totalH) / 2);
+          const centerX = canvas.width / 2;
+
+          if (isDarkFadeBar) {
+            ctx.fillStyle = accent;
+            ctx.fillRect(centerX - 95, curY, 190, 5);
+            curY += 18;
+          } else if (isQuoteStyle) {
+            drawQuoteMark(centerX, curY + 4, txtCol);
+            curY += 46;
+          } else if (hasBadge && brand) {
+            curY += drawWhiteBadge(centerX, curY, brand, fontFamily, accent, base) + 10;
+          }
+
+          for (const item of lines) {
+            drawWordColoredLine(item.wordObjs, centerX, curY, item.font, item.color);
+            curY += item.lineHeight;
+          }
+
+          curY += 8;
+          if (isDarkFadeBar && brand) {
+            ctx.font = `600 19px "${fontFamily}", sans-serif`;
+            ctx.fillStyle = 'rgba(255,255,255,0.75)';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'top';
+            ctx.fillText(brand, centerX, curY);
+          } else if (hasBadge) {
+            drawDividerAndFooter(centerX, curY, footer, fontFamily, accent, txtCol, isLightBase);
+          }
+        }
+
+        if (isQuoteStyle && brand) drawTopRightTag(brand, fontFamily);
+      }
+    }
+
+    imgInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          loadedImg = img;
+          imgOffsetX = 0;
+          imgOffsetY.value = 0;
+          imgZoom.value = 100;
+          isPhotoLocked = false;
+          updateLockUI();
+          render();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    [headlineInput, subHeadlineInput].forEach(el => {
+      el.addEventListener('input', () => {
+        rebuildWordChips();
+        render();
+      });
+    });
+
+    [
+      brandInput,
+      footerInput,
+      fontSelect,
+      sizeInput,
+      imgOffsetY,
+      imgZoom,
+      fadeDepth,
+      blurStrength,
+      baseColor,
+      accentColor,
+      textColor
+    ].forEach(el => {
+      el.addEventListener('input', render);
+      el.addEventListener('change', render);
+    });
+
+    downloadBtn.addEventListener('click', () => {
+      const link = document.createElement('a');
+      link.download = `nepali-news-${currentTemplate}-${ratios[ratioIdx].replace(':', 'x')}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+
+    updateLockUI();
+    rebuildWordChips();
+    renderSwatches();
+    document.fonts.ready.then(render);
+  </script>
+</body>
+</html>
