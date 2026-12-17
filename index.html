@@ -526,6 +526,11 @@ async function download(){
     g.addColorStop(0.46,'rgba(0,0,0,0.68)');
     g.addColorStop(0.78,'rgba(0,0,0,0.18)');
     g.addColorStop(1,'rgba(0,0,0,0.55)');
+  }else if(isBoxlessStyle){
+    g.addColorStop(0,'rgba(0,0,0,0.62)');
+    g.addColorStop(0.45,'rgba(0,0,0,0.15)');
+    g.addColorStop(0.72,'rgba(0,0,0,0.55)');
+    g.addColorStop(1,'rgba(0,0,0,0.94)');
   }else{
     g.addColorStop(0,'rgba(0,0,0,0.62)');
     g.addColorStop(0.5,'rgba(0,0,0,0.15)');
@@ -602,10 +607,20 @@ async function download(){
     }catch(e){}
   }
 
-  // Exact position mapping from Editor (.canvas) to Export Canvas (1080x1350)
-  const words=titleInput.value.trim()?titleInput.value.trim().split(/\s+/):[];
-  const canvasH = canvas.clientHeight || 487;
+  // Exact visual position mapping using getBoundingClientRect()
+  const canvasRect = canvas.getBoundingClientRect();
+  const headlineRect = headline.getBoundingClientRect();
+  const canvasH = canvasRect.height || canvas.clientHeight || 487;
   const exportScale = 1350 / canvasH;
+
+  const relTopPx = (headlineRect.height > 0)
+    ? (headlineRect.top - canvasRect.top)
+    : ((headlineTopPx !== null) ? headlineTopPx : headline.offsetTop);
+
+  const boxTopExport = Math.round(relTopPx * exportScale);
+  const boxHeightExport = Math.round((headlineRect.height || headline.offsetHeight || 90) * exportScale);
+
+  const words=titleInput.value.trim()?titleInput.value.trim().split(/\s+/):[];
   const domFontSize = Number(sizeInput.value) || 32;
   const fontSize = Math.round(domFontSize * exportScale * 0.92);
   ctx.font=`${currentStyle==='style-portal-quote'?'italic ':''}800 ${fontSize}px Khand, Mukta, sans-serif`;
@@ -631,43 +646,39 @@ async function download(){
 
   const lineHeight = fontSize * 1.22;
   const padTopExport = isBoxlessStyle ? 0 : Math.round(10 * exportScale);
-  const padBottomExport = isBoxlessStyle ? 0 : Math.round(10 * exportScale);
-
-  const currentTopPx = (headlineTopPx !== null) ? headlineTopPx : headline.offsetTop;
-  const boxTopExport = Math.round(currentTopPx * exportScale);
-  const textStartY = boxTopExport + padTopExport;
+  const totalTextHeight = lines.length * lineHeight;
+  const textStartY = boxTopExport + padTopExport + Math.max(0, ((boxHeightExport - padTopExport*2) - totalTextHeight) / 2);
 
   if(isQuoteCenter){
     ctx.fillStyle = '#ffffff';
     ctx.font = 'bold 115px Georgia, serif';
     const qMarkW = ctx.measureText('“').width;
-    const qMarkY = Math.max(12, textStartY - 102);
+    const qMarkY = Math.max(12, boxTopExport - 96);
     ctx.fillText('“', (1080 - qMarkW) / 2, qMarkY);
     ctx.font = `800 ${fontSize}px Khand, Mukta, sans-serif`;
   }
 
   if(!isBoxlessStyle){
-    const boxHeight = padTopExport + (lines.length * lineHeight) + padBottomExport;
     ctx.fillStyle = (currentStyle === 'style-portal-editorial')
       ? 'rgba(255,255,255,0.94)'
       : 'rgba(15,23,42,0.84)';
-    ctx.fillRect(45, boxTopExport, 990, boxHeight);
+    ctx.fillRect(45, boxTopExport, 990, boxHeightExport);
 
     if(currentStyle === 'style-portal-red' || currentStyle === 'style-portal-split'){
       ctx.fillStyle = '#facc15';
-      ctx.fillRect(45, boxTopExport + boxHeight - 8, 990, 8);
+      ctx.fillRect(45, boxTopExport + boxHeightExport - 8, 990, 8);
     }else if(currentStyle === 'style-portal-gold'){
       ctx.fillStyle = '#f59e0b';
-      ctx.fillRect(45, boxTopExport, 12, boxHeight);
+      ctx.fillRect(45, boxTopExport, 12, boxHeightExport);
     }else if(currentStyle === 'style-portal-editorial'){
       ctx.fillStyle = '#1e3a8a';
-      ctx.fillRect(45, boxTopExport, 12, boxHeight);
+      ctx.fillRect(45, boxTopExport, 12, boxHeightExport);
     }else if(currentStyle === 'style-portal-dark'){
       ctx.fillStyle = '#e11d48';
-      ctx.fillRect(45, boxTopExport, 10, boxHeight);
+      ctx.fillRect(45, boxTopExport, 10, boxHeightExport);
     }else if(currentStyle === 'style-portal-teal'){
       ctx.fillStyle = '#2dd4bf';
-      ctx.fillRect(45, boxTopExport + boxHeight - 6, 990, 6);
+      ctx.fillRect(45, boxTopExport + boxHeightExport - 6, 990, 6);
     }
   }else{
     ctx.shadowColor = 'rgba(0,0,0,0.92)';
