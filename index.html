@@ -2,1379 +2,707 @@
 <html lang="ne">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Dailyselibreyi — News & Social Design</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&family=Khand:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700;800;900&family=Laila:wght@400;600;700&family=Tiro+Devanagari+Nepali&family=Poppins:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nepal News Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&family=Khand:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--red:#e52d50;--ink:#171923;--muted:#7c8492;--line:#edf0f4;--bg:#f7f8fa;--white:#fff;--shadow:0 8px 28px rgba(24,32,48,.08)}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Khand','Mukta','Noto Sans Devanagari',sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;min-height:100vh;background:#fff;position:relative;padding-bottom:86px;box-shadow:0 0 40px #1018280a}
-.header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid #f1f2f4}.brand{display:flex;align-items:center;gap:9px;font-size:24px;font-weight:800;letter-spacing:-.5px}.brand-mark{min-width:39px;height:39px;padding:0 8px;background:linear-gradient(135deg,#ff5470,#d51d49);border-radius:9px 13px 9px 13px;color:white;display:grid;place-items:center;font-size:20px;font-weight:800}.head-actions{display:flex;align-items:center;gap:18px}.icon-btn{border:0;background:transparent;color:#20232b;font-size:23px;padding:5px;position:relative}.dot{position:absolute;right:0;top:0;background:#d71943;color:#fff;border-radius:20px;font:700 10px Poppins;padding:3px 6px}.avatar{height:42px;width:42px;border-radius:50%;background:#b93612;color:#fff;display:grid;place-items:center;font:600 20px Poppins}
-.promo{margin:12px 0 0;background:linear-gradient(110deg,#138db7,#13b5dc);color:#fff;padding:17px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:94px}.promo strong{font-size:18px;display:block}.promo small{font-size:14px;opacity:.94}.arrow{width:42px;height:42px;flex:none;border-radius:50%;background:white;color:#17445a;display:grid;place-items:center;font-size:24px}
-.section{padding:24px 20px 22px}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.section h2{font-size:25px;line-height:1.2;margin:0;font-weight:800}.see{border:0;background:none;color:#c7254b;font-size:17px;font-weight:800}
-.category-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:2px 0 6px}.category{min-width:0;border:0;background:white;text-align:left;padding:0;color:var(--ink)}.cat-art{height:145px;border-radius:22px;position:relative;overflow:hidden;display:grid;place-items:center;margin-bottom:8px}.cat-art:before,.cat-art:after{content:"";position:absolute;border-radius:22px;width:82%;height:88%;transform:rotate(-5deg);background:#f4b8c9;left:9%;top:8%}.cat-art:after{background:#c9b4fa;transform:rotate(5deg);left:17%;top:4%;width:78%;height:86%}.cat-photo{position:relative;z-index:1;width:82%;height:82%;border-radius:17px;object-fit:cover;box-shadow:0 4px 10px #0002}.cat-title{font-size:17px;font-weight:700;display:block}.cat-count{font-size:14px;color:var(--muted);display:block;margin-top:-3px}
+*{box-sizing:border-box}
+body{margin:0;background:#f1f3f7;color:#172033;font-family:Mukta,sans-serif}
+header{background:#111827;color:white;padding:17px}
+header b{font-size:21px;color:#ff3838}
+header small{display:block;color:#b9c1d0}
+nav{display:flex;overflow:auto;background:white;padding:12px;gap:9px;position:sticky;top:0;z-index:5;box-shadow:0 2px 6px rgba(0,0,0,0.05)}
+nav button,.btn{border:0;border-radius:9px;padding:10px 15px;background:#edf0f5;white-space:nowrap;font-family:inherit;font-weight:600}
+nav button.active,.primary{background:#d71920;color:white}
+main{padding:14px;max-width:880px;margin:auto}
+h3{margin-bottom:10px}
+.search{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;font-family:inherit;font-size:15px}
+.categories{display:flex;gap:8px;overflow:auto;margin:13px 0;padding-bottom:4px}
+.categories button{border:1px solid #ddd;background:white;border-radius:20px;padding:8px 13px;white-space:nowrap;font-family:inherit}
+.categories button.active{background:#171f30;color:white;border-color:#171f30}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.template{background:white;padding:7px;border-radius:12px;box-shadow:0 2px 9px #0000000c;display:flex;flex-direction:column}
+.preview{aspect-ratio:4/5;position:relative;overflow:hidden;background:#171717;color:white;display:flex;flex-direction:column;justify-content:space-between;padding:11px;border-radius:8px}
+.preview img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
+.preview .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.55) 0%,rgba(0,0,0,0.12) 45%,rgba(0,0,0,0.88) 100%)}
+.preview .top-row{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
+.preview .brand{font-size:10px;font-weight:800;letter-spacing:0.4px;background:rgba(0,0,0,0.55);padding:3px 7px;border-radius:4px}
+.preview .tag{padding:3px 7px;width:max-content;font-size:10px;font-weight:700;border-radius:4px}
+.preview .headline{position:relative;z-index:2;font-family:Khand,Mukta;font-size:21px;line-height:1.22;font-weight:700;padding:6px 8px;border-radius:6px}
+.template p{font-weight:700;margin:8px 4px 6px;font-size:14px}
+.template button{width:100%;padding:9px;border:0;background:#182236;color:white;border-radius:7px;font-family:inherit;font-weight:600;margin-top:auto}
 
-/* Simple Visual Template Cards */
-.template-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.template-card{border:1px solid #e5e7eb;border-radius:15px;overflow:hidden;background:#fff;box-shadow:0 3px 12px #11100008;text-align:left;padding:0;color:inherit}
-.simple-mock{aspect-ratio:4/3;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:12px 14px;text-align:center;gap:4px}
-.simple-mock .badge-pill{position:absolute;top:9px;left:9px;background:#e52d50;color:#fff;padding:2px 7px;border-radius:4px;font-size:10px;font-weight:800;letter-spacing:.2px}
-.simple-mock .mock-sub{font-size:11px;font-weight:700;opacity:.92;line-height:1.15}
-.simple-mock .mock-line{font-size:15px;font-weight:800;line-height:1.25;max-width:96%}
-.simple-mock.v-briefing{background:linear-gradient(180deg,#1e293b,#090d16);color:#fff}
-.simple-mock.v-briefing .mock-line{border-bottom:2px solid #ef4444;padding-bottom:3px}
-.simple-mock.v-leftbar{background:linear-gradient(180deg,#172033,#080b13);color:#fff;align-items:flex-start;text-align:left;padding-left:18px}
-.simple-mock.v-leftbar .mock-line{border-left:4px solid #f59e0b;padding-left:8px}
-.simple-mock.v-quotetop{background:linear-gradient(180deg,#1e1b4b,#090d16);color:#facc15}
-.simple-mock.v-quotetop .mock-q{font-size:22px;line-height:.8;color:#fff;font-weight:900}
-.simple-mock.v-quotebot{background:linear-gradient(180deg,#0f2942,#071322);color:#fff}
-.simple-mock.v-quotebot .mock-q{font-size:16px;line-height:1;color:#38bdf8;font-weight:900}
-.simple-mock.v-underline{background:linear-gradient(180deg,#1f2937,#0b0f19);color:#fff}
-.simple-mock.v-underline .mock-line{text-decoration:underline;text-decoration-color:#ef4444;text-underline-offset:4px}
-.simple-mock.v-light{background:linear-gradient(180deg,#f8fafc,#e2e8f0);color:#111827}
-.simple-mock.v-light .mock-sub{color:#dc2626}
-.simple-mock.v-box{background:linear-gradient(180deg,#18181b,#09090b);color:#fff}
-.simple-mock.v-box .mock-line{border:2px solid #f97316;padding:4px 7px;border-radius:4px}
-.simple-mock.v-double{background:linear-gradient(180deg,#ffffff,#f1f5f9);color:#111827}
-.simple-mock.v-double .mock-line{border-top:2px solid #e52d50;border-bottom:2px solid #e52d50;padding:3px 4px}
-.simple-mock.v-dashed{background:linear-gradient(180deg,#fef2f2,#fee2e2);color:#111827}
-.simple-mock.v-dashed .mock-line{border:1.5px dashed #dc2626;padding:4px 6px;border-radius:4px}
-.simple-mock.v-corners{background:linear-gradient(180deg,#0c2340,#071324);color:#fff}
-.simple-mock.v-corners .mock-line{border-left:3px solid #38bdf8;border-right:3px solid #38bdf8;padding:0 7px}
-.simple-mock.v-highlight{background:linear-gradient(180deg,#27121c,#11070c);color:#fff}
-.simple-mock.v-highlight .mock-hl{background:#facc15;color:#111827;padding:0 4px;border-radius:2px;font-weight:900}
-.simple-mock.v-dark{background:linear-gradient(180deg,#1e293b,#0f172a);color:#fde047}
+/* Original Template style variations */
+.style-ribbon .tag{background:#e31c25;color:#fff}
+.style-ribbon .headline,.style-ribbon .canvasHeadline{background:rgba(17,24,39,0.85);border-left:4px solid #ff3838;color:#ffffff}
 
-.template-info{padding:9px 11px 11px}.template-info strong{display:block;font-size:15px}.template-info small{color:var(--muted);font-size:12px}
-.fab{position:fixed;z-index:12;bottom:78px;left:50%;transform:translateX(240px);width:64px;height:64px;border:0;border-radius:50%;background:linear-gradient(135deg,#f04462,#d71943);color:#fff;font:300 42px Poppins;box-shadow:0 7px 18px #d7194350}.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(760px,100%);height:76px;background:#fff;border-top:1px solid #eceef2;display:grid;grid-template-columns:repeat(4,1fr);z-index:11;padding-bottom:env(safe-area-inset-bottom)}.nav-btn{border:0;background:#fff;color:#9aa0aa;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px}.nav-btn .nav-icon{font:24px Arial}.nav-btn.active{color:#161a22;font-weight:800}
-.page{display:none}.page.active{display:block}.search-wrap{padding:0 20px}.searchbox{display:flex;gap:8px;background:#f4f5f7;border-radius:12px;padding:11px 14px}.searchbox input{border:0;background:transparent;outline:0;width:100%;font-size:16px}.empty{text-align:center;padding:55px 20px;color:var(--muted)}
-.back-bar{display:flex;align-items:center;gap:12px;padding:18px 20px 0}.back-btn{border:0;background:#f1f5f9;color:#1e293b;width:38px;height:38px;border-radius:50%;font-size:20px;display:grid;place-items:center;font-weight:bold}
+.style-yellow .tag{background:#facc15;color:#111827}
+.style-yellow .headline,.style-yellow .canvasHeadline{background:rgba(0,0,0,0.75);border-bottom:3px solid #facc15;color:#ffffff}
 
-/* Editor & Left Side Menus */
-.editor{display:none;position:fixed;inset:0;background:#090d16;color:#f8fafc;z-index:30;overflow:hidden}.editor.open{display:flex;flex-direction:column}
-.editor-top{display:flex;align-items:center;justify-content:space-between;background:#131a2b;padding:8px 12px;border-bottom:1px solid #24304a;gap:6px;flex:none;z-index:32}
-.editor-top-left{display:flex;align-items:center;gap:6px;min-width:0}.editor-top h2{font-size:14px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}
-.menu-btns{display:flex;align-items:center;gap:5px;flex-wrap:nowrap}
-.side-trigger{border:1px solid #334155;background:#1e293b;color:#f8fafc;border-radius:8px;padding:7px 8px;font-size:11px;font-weight:800;white-space:nowrap}
-.side-trigger.active-menu{background:#2563eb;border-color:#60a5fa;color:#fff}
-.save{border:0;border-radius:8px;background:#16a34a;color:white;padding:7px 12px;font-weight:800;font-size:12px;white-space:nowrap;box-shadow:0 2px 8px rgba(22,163,74,.35)}
-.close-editor{background:#263248;color:white;border:0;border-radius:8px;padding:7px 10px}
+.style-banner .tag{background:#2563eb;color:#fff}
+.style-banner .headline,.style-banner .canvasHeadline{background:linear-gradient(90deg,#b91c1c,rgba(17,24,39,0.9));color:#ffffff}
 
-/* Centered Fixed Canvas Area */
-.canvas-area{flex:1;display:flex;align-items:center;justify-content:center;padding:12px;overflow:hidden;position:relative}
-.stage{background:#05070c;border:2px solid #38bdf8;border-radius:14px;overflow:hidden;position:relative;cursor:grab;max-width:min(100%,520px);max-height:100%;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center}.stage:active{cursor:grabbing}.stage.locked{border-color:#22c55e;cursor:default}.stage canvas{width:100%;height:100%;object-fit:contain;display:block;touch-action:none}
-.hint{position:absolute;top:10px;left:10px;background:#0f172acc;border:1px solid #ffffff25;border-radius:30px;padding:4px 10px;font-size:11px;color:#e2e8f0;pointer-events:none}
+.style-clean .tag{background:#10b981;color:#052e16}
+.style-clean .headline,.style-clean .canvasHeadline{background:transparent;border:none;backdrop-filter:none;box-shadow:none;padding:0;text-shadow:0 2px 10px rgba(0,0,0,0.85);color:#ffffff}
 
-/* Left Side Menu Drawers */
-.side-backdrop{position:fixed;inset:0;background:rgba(2,6,23,.35);z-index:40}
-.side-drawer{position:fixed;top:0;left:0;bottom:0;width:min(280px,72vw);background:#111827;border-right:1px solid #2d3b59;z-index:41;display:flex;flex-direction:column;overflow:hidden;box-shadow:12px 0 32px rgba(0,0,0,.55);transition:transform .22s ease}
-.side-drawer.compact-drawer{width:min(118px,30vw)}
-.side-drawer.closed{transform:translateX(-100%);pointer-events:none}
-.side-head{display:flex;align-items:center;justify-content:space-between;padding:6px 5px;background:#162033;border-bottom:1px solid #26344f;flex:none;gap:2px}.side-head strong{font-size:10.5px;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.close-side-btn{border:1px solid #475569;background:#1e293b;color:#f8fafc;border-radius:5px;padding:2px 5px;font-size:9.5px;font-weight:700;flex:none}
-.side-body{flex:1;overflow-y:auto;padding:5px 4px;display:grid;gap:4px;align-content:start}
+/* Big News Portal Style Variations */
+.style-portal-red .tag{background:#d71920;color:#fff;text-transform:uppercase;letter-spacing:0.5px}
+.style-portal-red .headline,.style-portal-red .canvasHeadline{background:linear-gradient(90deg,rgba(215,25,32,0.95),rgba(17,24,39,0.95));border-bottom:4px solid #facc15;color:#ffffff}
 
-/* Extra-compact single-line template buttons */
-.editor-templates{display:grid;grid-template-columns:1fr;gap:3px}.etpl{border:1px solid #26334b;background:#131a2b;color:white;border-radius:5px;padding:2px 4px;font-size:9px;line-height:1.1;height:22px;overflow:hidden;min-width:0;text-align:left;display:flex;align-items:center}.etpl span{display:block;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.etpl.active{border-color:#ef4444;background:#1e293b;font-weight:700}
+.style-portal-navy .tag{background:#0f172a;color:#38bdf8;border:1px solid #38bdf8}
+.style-portal-navy .headline,.style-portal-navy .canvasHeadline{background:rgba(15,23,42,0.92);border-top:3px solid #38bdf8;border-bottom:3px solid #ef4444;color:#ffffff}
 
-.photo-bar{background:#131a2b;border:1px solid #283652;border-radius:10px;padding:9px 9px;display:grid;gap:8px}.photo-bar-head{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px;font-weight:700;flex-wrap:wrap}.lock-toggle{border:1px solid #f59e0b;background:#b45309;color:#fffbeb;border-radius:7px;padding:5px 8px;font-size:11px;font-weight:800;width:100%}.lock-toggle.is-locked{background:#15803d;border-color:#4ade80;color:#f0fdf4}.control-row{display:grid;grid-template-columns:auto 1fr auto auto auto;align-items:center;gap:4px;font-size:11px}.step-btn{min-width:26px;height:25px;border-radius:6px;border:1px solid #334155;background:#0b1120;color:#fff;font-weight:800;font-size:11px;display:grid;place-items:center;padding:0 4px}.step-btn:disabled,.photo-bar input[type=range]:disabled{opacity:.4;cursor:not-allowed}
+.style-portal-gold .tag{background:linear-gradient(135deg,#f59e0b,#d97706);color:#111827;font-weight:800}
+.style-portal-gold .headline,.style-portal-gold .canvasHeadline{background:rgba(17,24,39,0.88);border-left:5px solid #f59e0b;box-shadow:0 4px 12px rgba(0,0,0,0.4);color:#ffffff}
 
-.menu-actions-grid{display:grid;grid-template-columns:1fr;gap:6px}.menu-action-btn{background:#131a2b;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:7px 8px;font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.style-portal-quote .tag{background:#ffffff;color:#111827;font-weight:800}
+.style-portal-quote .headline,.style-portal-quote .canvasHeadline{background:rgba(0,0,0,0.75);border-left:5px solid #ffffff;border-radius:0 8px 8px 0;font-style:italic;color:#ffffff}
 
-.panel{background:#131a2b;border:1px solid #2d3b59;border-radius:10px;padding:9px;display:grid;gap:7px}.panel h3{margin:0;font-size:12px;color:#f8fafc}.panel label{display:grid;gap:3px;font-size:11px;color:#aab4c4}.panel input,.panel textarea,.panel select{width:100%;background:#0b1120;color:white;border:1px solid #334155;border-radius:6px;padding:6px 7px;font-size:12px}.panel textarea{min-height:60px}.two{display:grid;grid-template-columns:1fr;gap:6px}.panel input[type=color]{height:30px;padding:2px;width:100%}.panel input[type=range]{padding:0;accent-color:#ef4444}.done{background:#2563eb;border:0;color:white;padding:7px;border-radius:7px;font-weight:800;font-size:12px}.mini-btn{background:#1e293b;color:#e2e8f0;border:1px solid #475569;border-radius:6px;padding:5px 7px;font-size:11px;font-weight:700}.hidden{display:none!important}
+.style-portal-glass .tag{background:rgba(239,68,68,0.9);color:#fff;backdrop-filter:blur(4px)}
+.style-portal-glass .headline,.style-portal-glass .canvasHeadline{background:rgba(15,23,42,0.55);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.28);color:#ffffff}
 
-/* Selective phrase/char highlight controls */
-.swatch-row{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
-.swatch-btn{width:22px;height:22px;border-radius:50%;border:2px solid #ffffff55;padding:0;flex:none}
-.swatch-btn.selected{border-color:#ffffff;box-shadow:0 0 0 2px #2563eb}
-.rule-list{display:grid;gap:4px;max-height:120px;overflow-y:auto}
-.rule-chip{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#0b1120;border:1px solid #283652;border-radius:6px;padding:4px 6px;font-size:11px}
-.rule-dot{width:12px;height:12px;border-radius:50%;flex:none;border:1px solid #fff5}
-.rule-del{border:0;background:#7f1d1d;color:#fecaca;border-radius:4px;padding:1px 6px;font-size:10px;font-weight:700}
+.style-portal-urgent .tag{background:#dc2626;color:#fff;box-shadow:0 0 8px rgba(220,38,38,0.8)}
+.style-portal-urgent .headline,.style-portal-urgent .canvasHeadline{background:linear-gradient(180deg,rgba(153,27,27,0.92),rgba(17,24,39,0.96));border-top:4px solid #facc15;color:#ffffff}
 
-/* Prominent OK Modal after Save */
-.ok-modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,.72);z-index:80;display:flex;align-items:center;justify-content:center;padding:20px}
-.ok-modal-box{width:min(360px,100%);background:#131a2b;color:#f8fafc;border:1px solid #334155;border-radius:16px;padding:22px 20px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.6);display:grid;gap:12px}
-.ok-modal-icon{width:48px;height:48px;border-radius:50%;background:#16a34a28;color:#4ade80;border:2px solid #22c55e;display:grid;place-items:center;font-size:24px;font-weight:900;margin:0 auto}
-.ok-modal-box h3{margin:0;font-size:19px;font-weight:800}
-.ok-modal-box p{margin:0;font-size:13px;color:#cbd5e1;line-height:1.4}
-.ok-btn{width:100%;border:0;border-radius:10px;background:#16a34a;color:#fff;padding:11px 16px;font-size:15px;font-weight:800;letter-spacing:.3px;box-shadow:0 4px 14px rgba(22,163,74,.4)}
-.ok-btn:hover{background:#15803d}
+.style-portal-editorial .tag{background:#1e3a8a;color:#fff;letter-spacing:0.6px}
+.style-portal-editorial .headline,.style-portal-editorial .canvasHeadline{background:rgba(255,255,255,0.95);color:#0f172a;border-left:5px solid #1e3a8a;box-shadow:0 4px 14px rgba(0,0,0,0.35)}
 
-@media(min-width:600px){.template-grid{grid-template-columns:repeat(3,1fr)}.category-row{gap:20px}.cat-art{height:170px}.editor-top h2{max-width:none;font-size:16px}.side-trigger{padding:7px 11px;font-size:12px}.side-drawer{width:min(310px,38vw)}.side-drawer.compact-drawer{width:min(145px,18vw)}.two{grid-template-columns:1fr 1fr}}
-@media(max-width:390px){.header{padding:0 14px}.section{padding-left:15px;padding-right:15px}.cat-art{height:120px}.category-row{gap:10px}.section h2{font-size:23px}.fab{left:auto;right:18px;transform:none}.editor-top h2{max-width:62px}}
+.style-portal-split .tag{background:#facc15;color:#111827}
+.style-portal-split .headline,.style-portal-split .canvasHeadline{background:linear-gradient(135deg,#0f172a 65%,#b91c1c 100%);border-bottom:4px solid #facc15;color:#ffffff}
+
+.style-portal-dark .tag{background:#e11d48;color:#fff}
+.style-portal-dark .headline,.style-portal-dark .canvasHeadline{background:rgba(9,9,11,0.92);border:1px solid #3f3f46;border-left:4px solid #e11d48;color:#ffffff}
+
+.style-portal-teal .tag{background:#0d9488;color:#fff}
+.style-portal-teal .headline,.style-portal-teal .canvasHeadline{background:linear-gradient(90deg,rgba(13,148,136,0.9),rgba(15,23,42,0.92));border-bottom:3px solid #2dd4bf;color:#ffffff}
+
+/* Clean Direct Photo Overlay Style */
+.style-portal-clean .tag{display:none}
+.style-portal-clean .headline,.style-portal-clean .canvasHeadline{background:transparent;border:none;backdrop-filter:none;box-shadow:none;padding:0;text-shadow:0 2px 12px rgba(0,0,0,0.92);color:#ffffff}
+.style-portal-clean .canvasTagBadge{display:none}
+.style-portal-clean .canvasBrand{top:16px;left:16px;background:rgba(15,23,42,0.72);padding:5px 11px;border-radius:6px}
+
+/* Center Quote Card Style with Top Quote Mark (Matching 7908.jpg) */
+.style-portal-quote-center .tag{display:none}
+.style-portal-quote-center .canvasTagBadge{display:none}
+.style-portal-quote-center .shade,.style-portal-quote-center .overlay{background:linear-gradient(180deg,rgba(0,0,0,0.82) 0%,rgba(0,0,0,0.68) 46%,rgba(0,0,0,0.18) 78%,rgba(0,0,0,0.55) 100%)}
+.style-portal-quote-center .headline,.style-portal-quote-center .canvasHeadline{background:transparent;border:none;backdrop-filter:none;box-shadow:none;padding:0;text-align:center;color:#ffffff;text-shadow:0 2px 12px rgba(0,0,0,0.95)}
+.style-portal-quote-center .headline::before,.style-portal-quote-center .canvasHeadline::before{content:"“";display:block;font-family:Georgia,serif;font-size:44px;line-height:0.65;margin-bottom:8px;color:#ffffff;text-align:center}
+
+#editor{display:none;background:white;padding:14px;border-radius:13px;box-shadow:0 2px 12px rgba(0,0,0,0.06)}
+.canvas{width:min(100%,390px);aspect-ratio:4/5;margin:12px auto;background:#171717;position:relative;overflow:hidden;color:white;border-radius:6px;touch-action:none;user-select:none}
+.canvas img.bg-photo{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;pointer-events:none}
+.canvas .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.62) 0%,rgba(0,0,0,0.15) 50%,rgba(0,0,0,0.9) 100%);z-index:1;pointer-events:none}
+.canvas .canvasTagBadge{position:absolute;top:15px;left:15px;font-weight:800;font-size:12px;z-index:4;padding:4px 10px;border-radius:5px;display:inline-block;pointer-events:none}
+.canvas .canvasBrand{position:absolute;top:49px;left:15px;font-weight:800;font-size:15px;z-index:3;background:rgba(0,0,0,0.55);padding:4px 10px;border-radius:6px;color:#ffffff;pointer-events:none}
+.canvas .canvasLogo{position:absolute;top:12px;right:12px;width:62px;height:62px;object-fit:cover;z-index:4;background:#ffffff;padding:2px;border:2px solid #ffffff;box-shadow:0 2px 8px rgba(0,0,0,0.35);display:none;pointer-events:none}
+.canvas .canvasLogo.circle{border-radius:50%}
+.canvas .canvasLogo.square{border-radius:8px}
+.canvas .canvasHeadline{position:absolute;left:16px;right:16px;top:auto;bottom:auto;font-family:Khand,Mukta;font-size:32px;line-height:1.22;font-weight:800;z-index:5;padding:10px 12px;border-radius:8px;cursor:grab;touch-action:none}
+.canvas .canvasHeadline:active{cursor:grabbing;outline:2px dashed rgba(255,222,0,0.85)}
+.drag-hint{text-align:center;font-size:12px;color:#475569;margin-top:-4px;margin-bottom:10px}
+
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.controls label{font-size:13px;font-weight:600}
+.controls input,.controls select{width:100%;padding:9px;border:1px solid #ddd;border-radius:7px;margin-top:4px;font-family:inherit;background:#fff}
+.controls input[type="color"]{padding:3px;height:40px}
+.full{grid-column:1/-1}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+button{cursor:pointer}
+
+/* Unified Word Color Box */
+.word-box{background:#f8fafc;border:1px solid #dce3ec;padding:10px;border-radius:9px;margin-top:5px}
+.word-tools{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.word-tools input[type="color"]{width:40px;height:32px;padding:2px;margin:0;cursor:pointer;border-radius:6px}
+.quick-colors{display:flex;gap:6px;align-items:center}
+.q-color{width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #94a3b8;cursor:pointer}
+.unified-words{background:#182236;color:#ffffff;padding:10px 12px;border-radius:8px;font-size:17px;font-weight:700;line-height:1.6}
+.word-item{cursor:pointer;padding:1px 3px;border-radius:4px;transition:background 0.15s}
+.word-item:hover{background:rgba(255,255,255,0.16)}
+
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
-<div class="app" id="app">
-<header class="header">
-  <div class="brand"><span class="brand-mark">D</span><span>Dailyselibreyi</span></div>
-  <div class="head-actions"><button class="icon-btn" aria-label="Notifications">♧<span class="dot">1</span></button><div class="avatar">D</div><button class="icon-btn" id="menuBtn">☰</button></div>
+<header>
+<b>NEPAL NEWS STUDIO</b>
+<small>Professional Nepali News Template Maker • 42 Templates</small>
 </header>
-
-<!-- HOME PAGE -->
-<div class="page active" id="homePage">
-  <div class="promo"><div><strong>Dailyselibreyi डिजाइन स्टुडियो</strong><small>आफ्नो समाचार, पोस्टर र सामाजिक सञ्जाल पोस्ट बनाउनुहोस्</small></div><div class="arrow">→</div></div>
-  <section class="section">
-    <div class="section-head"><h2>Browse by category</h2><button class="see" id="seeAllBtn">सबै</button></div>
-    <div class="category-row" id="categoryRow">
-      <button class="category" data-category="Sports" data-count="12"><div class="cat-art" style="background:#f6d4a8"><img class="cat-photo" src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=400&q=80"></div><span class="cat-title">Sports</span><span class="cat-count">१२ styles</span></button>
-      <button class="category" data-category="News" data-count="12"><div class="cat-art" style="background:#f3b3d0"><img class="cat-photo" src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=400&q=80"></div><span class="cat-title">News</span><span class="cat-count">१२ styles</span></button>
-      <button class="category" data-category="Quotes" data-count="12"><div class="cat-art" style="background:#d5c3ff"><img class="cat-photo" src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=400&q=80"></div><span class="cat-title">Quotes</span><span class="cat-count">१२ styles</span></button>
-      <button class="category" data-category="Entertainment" data-count="12"><div class="cat-art" style="background:#f4c5d3"><img class="cat-photo" src="https://images.unsplash.com/photo-1489599849927-2ee91c1f3f4b?auto=format&fit=crop&w=400&q=80"></div><span class="cat-title">Entertainment</span><span class="cat-count">१२ styles</span></button>
-      <button class="category" data-category="Politics" data-count="12"><div class="cat-art" style="background:#c5e7ef"><img class="cat-photo" src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=400&q=80"></div><span class="cat-title">Politics</span><span class="cat-count">१२ styles</span></button>
-      <button class="category" data-category="Breaking" data-count="12"><div class="cat-art" style="background:#f4c1b9"><img class="cat-photo" src="https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=400&q=80"></div><span class="cat-title">Breaking News</span><span class="cat-count">१२ styles</span></button>
-    </div>
-  </section>
-</div>
-
-<!-- CATEGORY / SEARCH PAGE -->
-<div class="page" id="searchPage">
-  <div class="back-bar">
-    <button class="back-btn" id="backHomeBtn" aria-label="Back">←</button>
-    <h2 id="searchTitle" style="margin:0;font-size:21px">Search templates</h2>
-  </div>
-  <div class="search-wrap" style="margin-top:15px"><div class="searchbox"><span>⌕</span><input id="searchInput" placeholder="टेम्प्लेट खोज्नुहोस्..."></div></div>
-  <section class="section">
-    <div class="template-grid" id="searchGrid"></div>
-    <div class="empty hidden" id="searchEmpty">कुनै टेम्प्लेट भेटिएन।</div>
-  </section>
-</div>
-
-<div class="page" id="libraryPage">
-  <section class="section"><div class="section-head"><h2>My Library</h2><button class="see" id="clearLibrary">Clear</button></div><div class="template-grid" id="libraryGrid"></div><div class="empty" id="libraryEmpty">तपाईंले सेभ गरेका डिजाइन यहाँ देखिनेछन्।</div></section>
-</div>
-<div class="page" id="draftsPage">
-  <section class="section"><div class="section-head"><h2>Drafts</h2><button class="see" id="clearDrafts">Clear</button></div><div class="template-grid" id="draftGrid"></div><div class="empty" id="draftEmpty">अहिलेसम्म कुनै Draft छैन।</div></section>
-</div>
-<button class="fab" id="fab" aria-label="Create new design">+</button>
-<nav class="bottom-nav">
-  <button class="nav-btn active" data-page="homePage"><span class="nav-icon">▦</span>Home</button>
-  <button class="nav-btn" data-page="searchPage"><span class="nav-icon">⌕</span>Search</button>
-  <button class="nav-btn" data-page="libraryPage"><span class="nav-icon">▢</span>Library</button>
-  <button class="nav-btn" data-page="draftsPage"><span class="nav-icon">◷</span>Drafts</button>
+<nav>
+<button class="active" onclick="showHome()">Home</button>
+<button onclick="filter('Breaking')">Breaking</button>
+<button onclick="filter('Politics')">Politics</button>
+<button onclick="filter('Entertainment')">Entertainment</button>
+<button onclick="filter('Sports')">Sports</button>
+<button onclick="filter('World')">World News</button>
 </nav>
+<main>
+<section id="home">
+<h3>Professional News Templates</h3>
+<input class="search" id="search" placeholder="Template खोज्नुहोस्..." oninput="render()">
+<div class="categories" id="cats"></div>
+<div class="grid" id="gallery"></div>
+</section>
+
+<section id="editor">
+<button class="btn" onclick="showHome()">← Back to Templates</button>
+<h3>News Editing Studio</h3>
+<div class="canvas" id="canvas">
+<img class="bg-photo" id="photo" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800">
+<div class="overlay"></div>
+<div class="canvasTagBadge tag" id="canvasTag">BREAKING NEWS</div>
+<div class="canvasBrand" id="brand">मेरो समाचार</div>
+<img class="canvasLogo circle" id="customLogo" alt="Logo">
+<div class="canvasHeadline" id="headline">BREAKING NEWS : आजको मुख्य समाचार यहाँ लेख्नुहोस्</div>
+</div>
+<div class="drag-hint">💡 Text Box लाई औँला वा माउसले तान्दै माथि-तल सार्न सक्नुहुन्छ</div>
+
+<div class="controls">
+<label class="full">समाचारको शीर्षक
+<input id="titleInput" value="BREAKING NEWS : आजको मुख्य समाचार यहाँ लेख्नुहोस्">
+</label>
+
+<!-- Single Unified Word Color Selector -->
+<div class="full">
+<label>कुन शब्दमा कुन रङ लगाउने? (रङ छानेर तलको शब्दमा क्लिक गर्नुहोस्)</label>
+<div class="word-box">
+  <div class="word-tools">
+    <input type="color" id="wordColorPicker" value="#ffde00" title="रङ छान्नुहोस्">
+    <div class="quick-colors">
+      <span class="q-color" style="background:#ffde00" onclick="setPicker('#ffde00')" title="पहेंलो"></span>
+      <span class="q-color" style="background:#ff3838" onclick="setPicker('#ff3838')" title="रातो"></span>
+      <span class="q-color" style="background:#00e676" onclick="setPicker('#00e676')" title="हरियो"></span>
+      <span class="q-color" style="background:#38bdf8" onclick="setPicker('#38bdf8')" title="निलो"></span>
+      <span class="q-color" style="background:#ffffff" onclick="setPicker('#ffffff')" title="सेतो"></span>
+    </div>
+    <button type="button" class="btn" style="padding:5px 10px;font-size:12px;margin-left:auto" onclick="resetWordColors()">रङ रिसेट गर्नुहोस्</button>
+  </div>
+  <div class="unified-words" id="unifiedWords"></div>
+</div>
 </div>
 
-<!-- EDITOR -->
-<div class="editor" id="editor">
-  <div class="editor-top">
-    <div class="editor-top-left">
-      <button type="button" class="close-editor" id="closeEditor">←</button>
-      <h2 id="editorTplTitle">Editor</h2>
-    </div>
-    <div class="menu-btns">
-      <button type="button" class="side-trigger" id="openMenuEditor">✎ एडिटर</button>
-      <button type="button" class="side-trigger" id="openMenuAdjust">🔒 लक/जुम</button>
-      <button type="button" class="side-trigger" id="openMenuTemplates">🎨 टेम्प्लेट</button>
-      <button type="button" class="save" id="downloadBtn">Save</button>
-    </div>
-  </div>
+<label>पेजको नाम (नाम लेख्नुहोस्)
+<input id="brandInput" value="मेरो समाचार">
+</label>
 
-  <div class="canvas-area">
-    <div class="stage" id="canvasStage" title="तस्बिर अपलोड गर्न वा हातले मिलाउन स्क्रिन प्रयोग गर्नुहोस्">
-      <canvas id="canvas" width="900" height="1125"></canvas>
-      <div class="hint" id="canvasHint">सरल टेक्स्ट • हातले तानेर मिलाउनुहोस्</div>
-    </div>
-  </div>
+<label>नामको रङ (Brand Color)
+<input type="color" id="brandColorInput" value="#ffffff">
+</label>
 
-  <input type="file" id="photoInput" accept="image/*" class="hidden">
-  <input type="file" id="logoInput" accept="image/*" class="hidden">
-  <div class="side-backdrop hidden" id="sideBackdrop"></div>
+<label>Text Position (माथि / तल)
+<select id="posInput" onchange="updatePosition()">
+  <option value="down">तल (Down / Bottom)</option>
+  <option value="top">माथि (Top)</option>
+</select>
+</label>
 
-  <!-- Menu 1 -->
-  <aside class="side-drawer closed" id="drawerEditor" aria-label="Editor Menu">
-    <div class="side-head">
-      <strong>✎ एडिटर</strong>
-      <button type="button" class="close-side-btn" data-close-drawer="drawerEditor">✕</button>
-    </div>
-    <div class="side-body">
-      <div class="menu-actions-grid">
-        <button type="button" class="menu-action-btn" id="photoBtn">📷 तस्बिर बदल्नुहोस्</button>
-        <button type="button" class="menu-action-btn" id="ratioBtn">📐 साइज 4:5</button>
-        <button type="button" class="menu-action-btn" id="saveDraftBtn">♡ Draft सेभ</button>
-        <button type="button" class="menu-action-btn" id="sideDownloadBtn">💾 Save (PNG)</button>
-      </div>
+<label>Logo आकार (Shape)
+<select id="logoShapeInput" onchange="updateLogoShape()">
+  <option value="circle">गोल आकार (Circle)</option>
+  <option value="square">चौकोस (Square)</option>
+</select>
+</label>
 
-      <div class="panel" id="channelPanel">
-        <h3>न्यूज च्यानल नाम र लोगो</h3>
-        <label>च्यानलको नाम
-          <input id="channelName" value="Dailyselibreyi">
-        </label>
-        <label>च्यानल नाम कहाँ राख्ने?
-          <select id="channelPos">
-            <option value="top">माथि (Top)</option>
-            <option value="middle">बिच (Middle)</option>
-            <option value="bottom">तल (Bottom)</option>
-          </select>
-        </label>
-        <label>लोगो अक्षर (तस्बिर नराख्दा)
-          <input id="logoText" value="D" maxlength="4">
-        </label>
-        <label>लोगो कहाँ राख्ने?
-          <select id="logoPos">
-            <option value="top">माथि (Top)</option>
-            <option value="middle">बिच (Middle)</option>
-            <option value="bottom">तल (Bottom)</option>
-          </select>
-        </label>
-        <div class="two">
-          <button type="button" class="mini-btn" id="uploadLogoBtn">🖼 लोगो फोटो</button>
-          <button type="button" class="mini-btn" id="clearLogoBtn">✕ लोगो हटाउनुहोस्</button>
-        </div>
-      </div>
+<label>शीर्षकको आधारभूत रङ
+<input type="color" id="colorInput" value="#ffffff">
+</label>
 
-      <div class="panel" id="textPanel">
-        <h3>टेक्स्ट, रङ र रेखा शैली</h3>
-        <label>मुख्य हेडलाइन
-          <textarea id="headline">१० घटनाले देखाउँछन्, रवि-बालेन दूरी बढ्दो छ</textarea>
-        </label>
+<label>Font Size
+<input type="range" id="sizeInput" min="20" max="48" value="32">
+</label>
 
-        <div style="background:#0b1120;border:1px solid #26344f;border-radius:8px;padding:7px;display:grid;gap:6px">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:4px">
-            <strong style="font-size:11px;color:#facc15">छानी-छानी अक्षर/शब्द रङ</strong>
-            <button type="button" class="mini-btn" id="grabSelectedBtn" style="padding:2px 6px;font-size:10px">✦ सेलेक्ट तान्नुहोस्</button>
-          </div>
-          <label style="font-size:10.5px">रङ लगाउने अक्षर वा शब्द
-            <input id="targetTextInput" placeholder="जस्तै: रवि-बालेन वा १०">
-          </label>
-          <div class="swatch-row" id="colorSwatches">
-            <button type="button" class="swatch-btn selected" data-color="#facc15" style="background:#facc15" title="पहेंलो"></button>
-            <button type="button" class="swatch-btn" data-color="#ef4444" style="background:#ef4444" title="रातो"></button>
-            <button type="button" class="swatch-btn" data-color="#ffffff" style="background:#ffffff" title="सेतो"></button>
-            <button type="button" class="swatch-btn" data-color="#22d3ee" style="background:#22d3ee" title="सियान"></button>
-            <button type="button" class="swatch-btn" data-color="#4ade80" style="background:#4ade80" title="हरियो"></button>
-            <button type="button" class="swatch-btn" data-color="#f472b6" style="background:#f472b6" title="गुलाबी"></button>
-            <button type="button" class="swatch-btn" data-color="#fb923c" style="background:#fb923c" title="सुन्तला"></button>
-            <button type="button" class="swatch-btn" data-color="#a78bfa" style="background:#a78bfa" title="बैजनी"></button>
-            <button type="button" class="swatch-btn" data-color="#38bdf8" style="background:#38bdf8" title="आकाशी"></button>
-            <input type="color" id="pickTargetColor" value="#facc15" style="width:28px;height:24px;padding:0;border-radius:50%;flex:none" title="कस्टम रङ">
-          </div>
-          <div class="two">
-            <button type="button" class="mini-btn" id="applyTargetColorBtn">✓ रङ लगाउनुहोस्</button>
-            <button type="button" class="mini-btn" id="clearTargetColorsBtn">✕ सबै हटाउनुहोस्</button>
-          </div>
-          <div class="rule-list" id="colorRulesList"></div>
-        </div>
+<label class="full">Background रङ
+<input type="color" id="bgInput" value="#171717">
+</label>
 
-        <label>पूरा हेडलाइनको रङ
-          <input type="color" id="headlineColor" value="#ffffff">
-        </label>
+<label class="full">फोटो परिवर्तन (Photo Change)
+<input type="file" id="upload" accept="image/*">
+</label>
 
-        <label>टेक्स्ट र रेखा शैली (Simple / Border)
-          <select id="textStyleMode">
-            <option value="simple-clean" selected>सरल सफा अक्षर (Simple Clean)</option>
-            <option value="quote-top">माथि उद्धरण चिह्न (“)</option>
-            <option value="quote-bottom">तल उद्धरण चिह्न (“ ”)</option>
-            <option value="border-left">बायाँ सिधा धर्को (Left Bar)</option>
-            <option value="border-underline">तल धर्को रेखा (Underline)</option>
-            <option value="border-solid">बक्स रेखा (Solid Box)</option>
-            <option value="border-double">डबल रेखा (Double Line)</option>
-            <option value="border-dashed">ड्यास रेखा (Dashed Box)</option>
-            <option value="border-corners">कुना रेखा (Corner Brackets)</option>
-            <option value="bold-box">रङ्गीन बक्स हाइलाइट</option>
-          </select>
-        </label>
-
-        <div style="background:#0b1120;border:1px solid #26344f;border-radius:8px;padding:7px;display:grid;gap:6px">
-          <strong style="font-size:11px;color:#38bdf8">टेक्स्ट / रेखा पोजिसन र आकार</strong>
-          <label>माथि/तल सार्नुहोस्
-            <input type="range" id="lineOffsetY" min="-350" max="250" value="0">
-          </label>
-          <label>बायाँ/दायाँ सार्नुहोस्
-            <input type="range" id="lineOffsetX" min="-220" max="220" value="0">
-          </label>
-          <label>फ्रेम/रेखा आकार
-            <input type="range" id="lineHeightScale" min="60" max="170" value="100">
-          </label>
-          <button type="button" class="mini-btn" id="resetLineBtn">↺ पहिलेकै ठाउँमा</button>
-        </div>
-
-        <div class="two">
-          <label>दोस्रो लाइन / ब्रिफिङ<input id="subline" value="Dailyselibreyi ब्रिफिङ"></label>
-          <label>दोस्रो लाइनको रङ<input type="color" id="sublineColor" value="#ffffff"></label>
-        </div>
-        <div class="two">
-          <label>ट्याग / फुटर<input id="footer" value="Dailyselibreyi"></label>
-          <label>फुटरको रङ<input type="color" id="footerColor" value="#cbd5e1"></label>
-        </div>
-        <button type="button" class="done" id="doneText">लागू गर्नुहोस्</button>
-      </div>
-
-      <div class="panel" id="stylePanel">
-        <h3>फन्ट र रंग सेटिङ</h3>
-        <div class="two">
-          <label>नेपाली र अंग्रेजी फन्ट
-            <select id="font">
-              <optgroup label="सरल र सफा नेपाली फन्ट (Simple Clean)">
-                <option value="Mukta" selected>Mukta Bold (सरल र सफा)</option>
-                <option value="Noto Sans Devanagari">Noto Sans Devanagari (स्पष्ट पोस्टर)</option>
-                <option value="Khand">Khand Bold (ब्रिफिङ स्टाइल)</option>
-                <option value="Laila">Laila Bold (लैला स्टाइल)</option>
-                <option value="Tiro Devanagari Nepali">Tiro Devanagari Nepali (क्लासिक)</option>
-              </optgroup>
-              <optgroup label="अंग्रेजी फन्ट (English)">
-                <option value="Poppins">Poppins (English)</option>
-                <option value="Montserrat">Montserrat (English)</option>
-                <option value="Bebas Neue">Bebas Neue (English Bold)</option>
-              </optgroup>
-            </select>
-          </label>
-          <label>टेक्स्ट साइज<input type="range" id="fontSize" min="20" max="72" value="44"></label>
-        </div>
-        <div class="two">
-          <label>रेखा / हाइलाइट रङ<input type="color" id="accent" value="#ef4444"></label>
-          <label>ब्याकग्राउन्ड रङ<input type="color" id="base" value="#080b13"></label>
-        </div>
-        <button type="button" class="done" id="doneStyle">लागू गर्नुहोस्</button>
-      </div>
-    </div>
-  </aside>
-
-  <!-- Menu 2 -->
-  <aside class="side-drawer closed" id="drawerAdjust" aria-label="Lock and Zoom Menu">
-    <div class="side-head">
-      <strong>🔒 लक / जुम / साइज</strong>
-      <button type="button" class="close-side-btn" data-close-drawer="drawerAdjust">✕</button>
-    </div>
-    <div class="side-body">
-      <div class="photo-bar">
-        <div class="photo-bar-head">
-          <span id="photoLockStatus">हातले मिलाउनुहोस्</span>
-          <button type="button" class="lock-toggle" id="quickLockBtn">🔒 लक लगाउनुहोस्</button>
-        </div>
-        <label style="display:grid;gap:3px;font-size:11px;color:#aab4c4">हातले के सार्ने?
-          <select id="dragTargetMode" style="background:#0b1120;color:#fff;border:1px solid #334155;border-radius:6px;padding:5px">
-            <option value="photo">तस्बिर सार्ने (Simple)</option>
-            <option value="auto">रेखा छोए रेखा, नत्र तस्बिर</option>
-            <option value="line">रेखा / फ्रेम मात्र सार्ने</option>
-          </select>
-        </label>
-        <div class="control-row">
-          <span>जुम:</span>
-          <input type="range" id="quickZoom" min="100" max="250" value="100" style="accent-color:#ef4444">
-          <span id="zoomLabel">100%</span>
-          <button type="button" class="step-btn" id="zoomOutBtn" title="Zoom Out">−</button>
-          <button type="button" class="step-btn" id="zoomInBtn" title="Zoom In">+</button>
-        </div>
-        <div class="control-row">
-          <span>साइज:</span>
-          <input type="range" id="quickTextSize" min="20" max="72" value="44" style="accent-color:#38bdf8">
-          <span id="textSizeLabel">44px</span>
-          <button type="button" class="step-btn" id="textSmallerBtn" title="सानो टेक्स्ट">A−</button>
-          <button type="button" class="step-btn" id="textBiggerBtn" title="ठूलो टेक्स्ट">A+</button>
-        </div>
-        <label style="display:grid;gap:4px;font-size:11px;color:#aab4c4">माथि/तल पोजिसन
-          <input type="range" id="offset" min="-100" max="100" value="0" style="accent-color:#ef4444">
-        </label>
-        <label style="display:flex;align-items:center;gap:6px;font-size:11px;color:#e2e8f0">
-          <input type="checkbox" id="lockPhoto" style="width:auto"> तस्बिर लक गर्नुहोस्
-        </label>
-      </div>
-    </div>
-  </aside>
-
-  <!-- Menu 3 -->
-  <aside class="side-drawer compact-drawer closed" id="drawerTemplates" aria-label="Templates Menu">
-    <div class="side-head">
-      <strong>🎨 टेम्प्लेट</strong>
-      <button type="button" class="close-side-btn" data-close-drawer="drawerTemplates">✕</button>
-    </div>
-    <div class="side-body">
-      <div class="editor-templates" id="editorTemplates"></div>
-    </div>
-  </aside>
+<label class="full">Logo Upload (गोल आकारमा देखिन्छ)
+<input type="file" id="logoUpload" accept="image/*">
+</label>
 </div>
 
-<!-- Prominent OK Modal -->
-<div class="ok-modal-backdrop hidden" id="okModal" role="dialog" aria-modal="true" aria-labelledby="okModalTitle">
-  <div class="ok-modal-box">
-    <div class="ok-modal-icon">✓</div>
-    <h3 id="okModalTitle">सफलतापूर्वक Save भयो!</h3>
-    <p id="okModalMsg">तपाईंको डिजाइन सेभ भएको छ।</p>
-    <button type="button" class="ok-btn" id="okModalBtn">OK</button>
-  </div>
+<div class="actions">
+<button class="btn" onclick="document.getElementById('photo').style.filter='blur(3px)'">Blur</button>
+<button class="btn" onclick="document.getElementById('photo').style.filter='none'">Clear Blur</button>
+<button class="btn primary" onclick="download()">PNG Download</button>
 </div>
+</section>
+</main>
 
 <script>
-const $=id=>document.getElementById(id);
+const categories=['All','Breaking','Politics','Entertainment','Sports','World','Business','Technology','Viral Quote'];
 
-function showOkModal(title, msg, onAfterOk){
-  $('okModalTitle').textContent = title || 'सफल भयो!';
-  $('okModalMsg').textContent = msg || '';
-  $('okModal').classList.remove('hidden');
-  $('okModalBtn').focus();
-  $('okModalBtn').onclick = () => {
-    $('okModal').classList.add('hidden');
-    if(typeof onAfterOk === 'function') onAfterOk();
-  };
-}
+const designs=[
+  ['Breaking News 1','Breaking','BREAKING NEWS','style-ribbon','down'],
+  ['ताजा अपडेट २','Breaking','ताजा अपडेट','style-yellow','down'],
+  ['विशेष ब्रेकिङ ३','Breaking','विशेष खबर','style-banner','top'],
+  ['लाइभ रिपोर्ट ४','Breaking','लाइभ अपडेट','style-clean','down'],
+  ['राजनीतिक खबर १','Politics','राजनीतिक अपडेट','style-ribbon','down'],
+  ['संसद् विशेष २','Politics','संसद् अपडेट','style-yellow','top'],
+  ['नेतृत्व संवाद ३','Politics','विशेष संवाद','style-banner','down'],
+  ['नीति तथा निर्णय ४','Politics','महत्त्वपूर्ण निर्णय','style-clean','down'],
+  ['मनोरञ्जन खबर १','Entertainment','मनोरञ्जन अपडेट','style-yellow','down'],
+  ['सिनेमा विशेष २','Entertainment','फिल्म समाचार','style-ribbon','top'],
+  ['कलाकार चर्चा ३','Entertainment','कलाकार खबर','style-banner','down'],
+  ['संगीत अपडेट ४','Entertainment','म्युजिक अपडेट','style-clean','down'],
+  ['खेलकुद समाचार १','Sports','खेल अपडेट','style-ribbon','down'],
+  ['क्रिकेट विशेष २','Sports','क्रिकेट समाचार','style-yellow','top'],
+  ['फुटबल अपडेट ३','Sports','फुटबल खबर','style-banner','down'],
+  ['अन्तर्राष्ट्रिय खेल ४','Sports','खेलकुद विशेष','style-clean','down'],
+  ['विश्व समाचार १','World','विश्व अपडेट','style-banner','down'],
+  ['अन्तर्राष्ट्रिय खबर २','World','अन्तर्राष्ट्रिय अपडेट','style-ribbon','top'],
+  ['विश्व घटना ३','World','विश्व घटनाक्रम','style-yellow','down'],
+  ['वैश्विक रिपोर्ट ४','World','ग्लोबल रिपोर्ट','style-clean','down'],
+  ['आर्थिक समाचार १','Business','आर्थिक अपडेट','style-yellow','down'],
+  ['बजार तथा सेयर २','Business','बजार अपडेट','style-ribbon','top'],
+  ['व्यापार विशेष ३','Business','व्यापार खबर','style-banner','down'],
+  ['अर्थतन्त्र अपडेट ४','Business','अर्थ विशेष','style-clean','down'],
+  ['प्रविधि समाचार १','Technology','प्रविधि अपडेट','style-banner','down'],
+  ['डिजिटल दुनियाँ २','Technology','टेक समाचार','style-ribbon','top'],
+  ['नयाँ आविष्कार ३','Technology','टेक विशेष','style-yellow','down'],
+  ['विशेष भनाइ १','Viral Quote','विशेष भनाइ','style-clean','down'],
+  ['प्रेरणादायी कोट २','Viral Quote','आजको भनाइ','style-yellow','top'],
+  ['चर्चित भनाइ ३','Viral Quote','भाइरल भनाइ','style-ribbon','down'],
 
-const FONT_STACKS = {
-  'Mukta': '"Mukta", "Noto Sans Devanagari", "Khand", sans-serif',
-  'Noto Sans Devanagari': '"Noto Sans Devanagari", "Mukta", "Khand", sans-serif',
-  'Khand': '"Khand", "Mukta", "Noto Sans Devanagari", sans-serif',
-  'Laila': '"Laila", "Mukta", "Noto Sans Devanagari", sans-serif',
-  'Tiro Devanagari Nepali': '"Tiro Devanagari Nepali", "Laila", "Mukta", serif',
-  'Poppins': '"Poppins", "Mukta", sans-serif',
-  'Montserrat': '"Montserrat", "Poppins", sans-serif',
-  'Bebas Neue': '"Bebas Neue", "Khand", sans-serif'
-};
+  /* 10 Big News Portal Style Templates */
+  ['पोर्टल ब्रेकिङ रेड (Portal 1)','Breaking','BREAKING','style-portal-red','down'],
+  ['पोर्टल न्युज नेभी (Portal 2)','Politics','मुख्य समाचार','style-portal-navy','down'],
+  ['पोर्टल गोल्ड एक्सक्लुसिभ (Portal 3)','Business','एक्सक्लुसिभ','style-portal-gold','down'],
+  ['पोर्टल कोट कार्ड (Portal 4)','Viral Quote','विशेष भनाइ','style-portal-quote','down'],
+  ['पोर्टल ग्लास अपडेट (Portal 5)','Entertainment','ट्रेन्डिङ खबर','style-portal-glass','down'],
+  ['पोर्टल अर्जेन्ट अलर्ट (Portal 6)','Breaking','ताजा अलर्ट','style-portal-urgent','top'],
+  ['पोर्टल एडिटोरियल ह्वाइट (Portal 7)','Politics','सम्पादकीय','style-portal-editorial','down'],
+  ['पोर्टल स्प्लिट ड्युअल (Portal 8)','Sports','लाइभ स्कोर','style-portal-split','down'],
+  ['पोर्टल डार्क फोकस (Portal 9)','World','विश्व विशेष','style-portal-dark','down'],
+  ['पोर्टल टिल रिपोर्ट (Portal 10)','Technology','स्पेसल रिपोर्ट','style-portal-teal','down'],
 
-function getFontStack(f){
-  return FONT_STACKS[f] || `"${f}", "Mukta", "Noto Sans Devanagari", sans-serif`;
-}
+  /* Clean Overlay Style (Matching 7910.jpg) */
+  ['पोर्टल क्लिन ओभरले (Clean Photo Style)','Politics','राजनीतिक अपडेट','style-portal-clean','down'],
 
-const styleVariants = [
- {style:'simple-briefing', name:'सरल ब्रिफिङ', mockCls:'v-briefing', sub:'ब्रिफिङ', cls:'', base:'#080b13', txt:'#ffffff', subCol:'#ffffff', foot:'#e2e8f0', acc:'#ef4444', textStyle:'simple-clean', font:'Mukta'},
- {style:'simple-leftbar', name:'साइड बार सरल', mockCls:'v-leftbar', sub:'रिपोर्ट', cls:'', base:'#090d16', txt:'#ffffff', subCol:'#fde047', foot:'#e2e8f0', acc:'#f59e0b', textStyle:'border-left', font:'Mukta'},
- {style:'top-quote', name:'माथि कोट सरल', mockCls:'v-quotetop', sub:'विचार', cls:'', base:'#0b101b', txt:'#facc15', subCol:'#fde047', foot:'#e2e8f0', acc:'#ffffff', textStyle:'quote-top', font:'Mukta'},
- {style:'bottom-quote', name:'तल कोट सरल', mockCls:'v-quotebot', sub:'कथन', cls:'blue', base:'#091526', txt:'#ffffff', subCol:'#7dd3fc', foot:'#e2e8f0', acc:'#ffffff', textStyle:'quote-bottom', font:'Mukta'},
- {style:'clean-underline', name:'अन्डरलाइन सरल', mockCls:'v-underline', sub:'अपडेट', cls:'', base:'#080b13', txt:'#ffffff', subCol:'#facc15', foot:'#cbd5e1', acc:'#ef4444', textStyle:'border-underline', font:'Noto Sans Devanagari'},
- {style:'clean-light', name:'सेतो सरल', mockCls:'v-light', sub:'ताजा खबर', cls:'light', base:'#ffffff', txt:'#111827', subCol:'#dc2626', foot:'#374151', acc:'#dc2626', textStyle:'simple-clean', font:'Mukta'},
- {style:'clean-box', name:'सरल बक्स', mockCls:'v-box', sub:'विशेष', cls:'', base:'#080b13', txt:'#ffffff', subCol:'#facc15', foot:'#e2e8f0', acc:'#f97316', textStyle:'border-solid', font:'Mukta'},
- {style:'clean-double', name:'डबल रेखा सरल', mockCls:'v-double', sub:'विश्लेषण', cls:'light', base:'#ffffff', txt:'#111827', subCol:'#dc2626', foot:'#374151', acc:'#e52d50', textStyle:'border-double', font:'Noto Sans Devanagari'},
- {style:'clean-dashed', name:'ड्यास सरल', mockCls:'v-dashed', sub:'सूचना', cls:'red', base:'#ffffff', txt:'#111827', subCol:'#b91c1c', foot:'#374151', acc:'#ef3340', textStyle:'border-dashed', font:'Mukta'},
- {style:'clean-corners', name:'कुना सरल', mockCls:'v-corners', sub:'फिल्मी/खेल', cls:'glass', base:'#0b1324', txt:'#ffffff', subCol:'#38bdf8', foot:'#cbd5e1', acc:'#38bdf8', textStyle:'border-corners', font:'Noto Sans Devanagari'},
- {style:'clean-highlight', name:'हाइलाइट सरल', mockCls:'v-highlight', sub:'मुख्य', cls:'mag', base:'#160d12', txt:'#ffffff', subCol:'#facc15', foot:'#e5e7eb', acc:'#facc15', textStyle:'bold-box', font:'Mukta'},
- {style:'clean-dark', name:'डार्क सरल', mockCls:'v-dark', sub:'सन्देश', cls:'quote', base:'#121827', txt:'#ffffff', subCol:'#fde047', foot:'#d1d5db', acc:'#facc15', textStyle:'simple-clean', font:'Mukta'}
+  /* Quote Center Style with Top Quote Mark (Matching 7908.jpg) */
+  ['पोर्टल कोट सेन्टर (Quote Center Style)','Viral Quote','विशेष भनाइ','style-portal-quote-center','top']
 ];
 
-const categoryMeta = {
-  Sports: {
-    count: 12,
-    img: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=700&q=85',
-    titles: ['नेपालको ऐतिहासिक जित', 'रोमाञ्चक फाइनल खेल', 'नयाँ कीर्तिमान कायम', 'कप्तानको दमदार प्रदर्शन', 'लिग तालिकामा फेरबदल', 'शानदार प्रदर्शन']
-  },
-  News: {
-    count: 12,
-    img: 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=700&q=85',
-    titles: ['आजको मुख्य समाचार', 'देशभरको ताजा अपडेट', 'विशेष रिपोर्ट सार्वजनिक', 'नयाँ नीति तथा निर्णय', 'महत्त्वपूर्ण जानकारी', 'ताजा खबर']
-  },
-  Quotes: {
-    count: 12,
-    img: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=700&q=85',
-    titles: ['सफलताको प्रेरणादायी भनाइ', 'जीवनका गहिरा कुरा', 'आजको सुविचार', 'सकारात्मक सोचको शक्ति', 'अनमोल विचार', 'प्रेरणादायी सन्देश']
-  },
-  Entertainment: {
-    count: 12,
-    img: 'https://images.unsplash.com/photo-1489599849927-2ee91c1f3f4b?auto=format&fit=crop&w=700&q=85',
-    titles: ['अनमोल अर्को रेकर्ड नजिक', 'कलाकारको विशेष अन्तर्वार्ता', 'बक्स अफिसमा चलेन तिन स्टारको फिल्म', 'सेलिब्रेटी अपडेट', 'फिल्मी खबर', 'नयाँ चलचित्र अपडेट']
-  },
-  Politics: {
-    count: 12,
-    img: 'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=700&q=85',
-    titles: ['१० घटनाले देखाउँछन्, रवि-बालेन दूरी बढ्दो छ', 'विदेशै पठाउने सरकारी धन्दा', 'नयाँ राजनीतिक समीकरण', 'सरकारको विशेष निर्णय', 'निर्वाचन तथा नीति अपडेट', 'राजनीतिक अपडेट']
-  },
-  Breaking: {
-    count: 12,
-    img: 'https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=700&q=85',
-    titles: ['ब्रेकिङ न्यूज: ताजा घटनाक्रम', 'अहिले भर्खरै प्राप्त जानकारी', 'तत्काल अपडेट सार्वजनिक', 'ठूलो समाचार: विस्तृत विवरण', 'विशेष ताजा खबर', 'ब्रेकिङ अपडेट']
-  }
-};
+const allStyleClasses=[
+  'style-ribbon','style-yellow','style-banner','style-clean',
+  'style-portal-red','style-portal-navy','style-portal-gold','style-portal-quote',
+  'style-portal-glass','style-portal-urgent','style-portal-editorial','style-portal-split',
+  'style-portal-dark','style-portal-teal','style-portal-clean','style-portal-quote-center'
+];
 
-const templates = [];
-Object.entries(categoryMeta).forEach(([category, meta]) => {
-  for (let i = 1; i <= meta.count; i++) {
-    const sv = styleVariants[(i - 1) % styleVariants.length];
-    const headlineSample = meta.titles[(i - 1) % meta.titles.length];
-    templates.push({
-      id: `${category.toLowerCase()}-${i}`,
-      name: `${sv.name} #${i}`,
-      category,
-      style: sv.style,
-      mockCls: sv.mockCls,
-      mockSub: sv.sub,
-      textStyle: sv.textStyle,
-      cls: sv.cls,
-      desc: `${category} • ${sv.name}`,
-      image: meta.img,
-      sampleText: headlineSample,
-      base: sv.base,
-      txt: sv.txt,
-      sub: sv.subCol,
-      foot: sv.foot,
-      acc: sv.acc,
-      font: sv.font
-    });
-  }
-});
+let selected='All',current=0;
+let wordColors={};
 
-let currentTemplate = templates[0].id;
-let photo = null, logoImg = null, ratio = '4:5', offset = 0, panX = 0, zoom = 100, photoLocked = false, selectedCategory = '';
-let lineOffsetX = 0, lineOffsetY = 0, lineHeightScale = 100;
-let lastDecorRect = null;
-let didDrag = false;
-let selectedTargetColor = '#facc15';
-let charColorRules = [];
-const canvas = $('canvas'), ctx = canvas.getContext('2d');
+// Free vertical position (px from top of .canvas)
+let headlineTopPx = null;
+let isDragging = false;
+let dragStartY = 0;
+let dragStartTop = 0;
 
-const drawerMap = {
-  editor: { drawer: 'drawerEditor', btn: 'openMenuEditor' },
-  adjust: { drawer: 'drawerAdjust', btn: 'openMenuAdjust' },
-  templates: { drawer: 'drawerTemplates', btn: 'openMenuTemplates' }
-};
-
-function syncLineControls(){
-  $('lineOffsetX').value = Math.round(lineOffsetX);
-  $('lineOffsetY').value = Math.round(lineOffsetY);
-  $('lineHeightScale').value = Math.round(lineHeightScale);
-}
-
-$('lineOffsetX').oninput = e => { lineOffsetX = +e.target.value; render(); };
-$('lineOffsetY').oninput = e => { lineOffsetY = +e.target.value; render(); };
-$('lineHeightScale').oninput = e => { lineHeightScale = +e.target.value; render(); };
-$('resetLineBtn').onclick = () => {
-  lineOffsetX = 0;
-  lineOffsetY = 0;
-  lineHeightScale = 100;
-  syncLineControls();
-  render();
-};
-
-function renderColorRules(){
-  const list = $('colorRulesList');
-  if(!charColorRules.length){
-    list.innerHTML = '';
-    return;
-  }
-  list.innerHTML = charColorRules.map((r, idx) => `
-    <div class="rule-chip">
-      <span style="display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
-        <span class="rule-dot" style="background:${escapeHtml(r.color)}"></span>
-        <span>${escapeHtml(r.phrase)}</span>
-      </span>
-      <button type="button" class="rule-del" data-del-rule="${idx}">✕</button>
-    </div>
-  `).join('');
-  list.querySelectorAll('[data-del-rule]').forEach(btn => {
-    btn.onclick = () => {
-      charColorRules.splice(+btn.dataset.delRule, 1);
-      renderColorRules();
-      render();
-    };
-  });
-}
-
-function setActiveSwatch(col){
-  selectedTargetColor = col;
-  $('pickTargetColor').value = col;
-  document.querySelectorAll('.swatch-btn').forEach(b => {
-    b.classList.toggle('selected', b.dataset.color.toLowerCase() === col.toLowerCase());
-  });
-}
-
-function addOrUpdateColorRule(phrase, color){
-  const clean = (phrase || '').trim();
-  if(!clean) return;
-  const existingIdx = charColorRules.findIndex(r => r.phrase === clean);
-  if(existingIdx >= 0){
-    charColorRules[existingIdx].color = color;
-  } else {
-    charColorRules.push({ phrase: clean, color });
-  }
-  renderColorRules();
-  render();
-}
-
-document.querySelectorAll('.swatch-btn').forEach(btn => {
-  btn.onclick = () => {
-    setActiveSwatch(btn.dataset.color);
-    const typed = $('targetTextInput').value.trim();
-    if(typed){
-      addOrUpdateColorRule(typed, selectedTargetColor);
-    }
-  };
-});
-$('pickTargetColor').oninput = e => {
-  setActiveSwatch(e.target.value);
-  const typed = $('targetTextInput').value.trim();
-  if(typed){
-    addOrUpdateColorRule(typed, selectedTargetColor);
-  }
-};
-
-$('headline').addEventListener('select', () => {
-  const ta = $('headline');
-  const sel = ta.value.slice(ta.selectionStart, ta.selectionEnd).trim();
-  if(sel){
-    $('targetTextInput').value = sel;
-  }
-});
-
-$('grabSelectedBtn').onclick = () => {
-  const ta = $('headline');
-  const sel = ta.value.slice(ta.selectionStart, ta.selectionEnd).trim();
-  if(sel){
-    $('targetTextInput').value = sel;
-    addOrUpdateColorRule(sel, selectedTargetColor);
-  } else if($('targetTextInput').value.trim()){
-    addOrUpdateColorRule($('targetTextInput').value.trim(), selectedTargetColor);
-  }
-};
-
-$('applyTargetColorBtn').onclick = () => {
-  const ta = $('headline');
-  const sel = ta.value.slice(ta.selectionStart, ta.selectionEnd).trim();
-  const phrase = $('targetTextInput').value.trim() || sel;
-  if(!phrase) return;
-  addOrUpdateColorRule(phrase, selectedTargetColor);
-  $('targetTextInput').value = '';
-};
-
-$('clearTargetColorsBtn').onclick = () => {
-  charColorRules = [];
-  renderColorRules();
-  render();
-};
-
-function drawLineWithHighlights(line, cx, y, maxW, lineHeight, defaultColor, isLight){
-  ctx.save();
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'top';
-
-  const fullW = Math.min(maxW, ctx.measureText(line).width);
-  const startX = cx - fullW / 2;
-
-  ctx.fillStyle = defaultColor;
-  if(!isLight){
-    ctx.shadowColor = 'rgba(0,0,0,.75)';
-    ctx.shadowBlur = 6;
-  }
-  ctx.fillText(line, startX, y, maxW);
-  ctx.shadowBlur = 0;
-
-  for(const rule of charColorRules){
-    if(!rule.phrase) continue;
-    let searchFrom = 0;
-    while(searchFrom < line.length){
-      const idx = line.indexOf(rule.phrase, searchFrom);
-      if(idx === -1) break;
-      const beforeText = line.slice(0, idx);
-      const matchedText = rule.phrase;
-      const beforeW = ctx.measureText(beforeText).width;
-      const matchW = ctx.measureText(matchedText).width;
-      const hx = startX + beforeW;
-
-      ctx.save();
-      ctx.fillStyle = rule.color;
-      ctx.globalAlpha = 0.24;
-      ctx.fillRect(hx - 2, y + 2, matchW + 4, lineHeight * 0.78);
-      ctx.restore();
-
-      ctx.save();
-      ctx.fillStyle = rule.color;
-      ctx.shadowColor = isLight ? 'rgba(255,255,255,.7)' : 'rgba(0,0,0,.85)';
-      ctx.shadowBlur = 4;
-      ctx.fillText(matchedText, hx, y, matchW + 4);
-      ctx.restore();
-
-      searchFrom = idx + matchedText.length;
-    }
-  }
-
-  ctx.restore();
-}
-
-function closeAllSideMenus(){
-  Object.values(drawerMap).forEach(({ drawer, btn }) => {
-    $(drawer).classList.add('closed');
-    $(btn).classList.remove('active-menu');
-  });
-  $('sideBackdrop').classList.add('hidden');
-}
-
-function openSingleSideMenu(key){
-  const target = drawerMap[key];
-  if(!target) return;
-  const isAlreadyOpen = !$(target.drawer).classList.contains('closed');
-  closeAllSideMenus();
-  if(!isAlreadyOpen){
-    $(target.drawer).classList.remove('closed');
-    $(target.btn).classList.add('active-menu');
-    $('sideBackdrop').classList.remove('hidden');
-  }
-}
-
-$('openMenuEditor').onclick = () => openSingleSideMenu('editor');
-$('openMenuAdjust').onclick = () => openSingleSideMenu('adjust');
-$('openMenuTemplates').onclick = () => openSingleSideMenu('templates');
-$('sideBackdrop').onclick = closeAllSideMenus;
-document.querySelectorAll('[data-close-drawer]').forEach(btn => {
-  btn.onclick = closeAllSideMenus;
-});
-
-function syncLockUI(){
-  const tpl = getTplObj();
-  $('editorTplTitle').textContent = `#${tpl.id.split('-')[1]} ${tpl.name}`;
-  $('lockPhoto').checked = photoLocked;
-  $('canvasStage').classList.toggle('locked', photoLocked);
-  $('quickLockBtn').classList.toggle('is-locked', photoLocked);
-  $('quickLockBtn').textContent = photoLocked ? '🔒 लक लाग्यो' : '🔒 लक लगाउनुहोस्';
-  $('photoLockStatus').textContent = photoLocked ? 'तस्बिर लक छ' : 'हातले मिलाउनुहोस्';
-  $('quickZoom').disabled = photoLocked;
-  $('offset').disabled = photoLocked;
-  $('zoomInBtn').disabled = photoLocked;
-  $('zoomOutBtn').disabled = photoLocked;
-  if(photoLocked){
-    $('canvasHint').textContent = '🔒 तस्बिर लक छ';
-  } else {
-    $('canvasHint').textContent = 'सरल टेक्स्ट • हातले तानेर मिलाउनुहोस्';
-  }
-}
-
-function setZoomValue(val){
-  if(photoLocked) return;
-  zoom = Math.max(100, Math.min(250, Math.round(val)));
-  $('quickZoom').value = zoom;
-  $('zoomLabel').textContent = zoom + '%';
-  render();
-}
-
-function setTextSizeValue(val){
-  const px = Math.max(20, Math.min(72, Math.round(val)));
-  $('fontSize').value = px;
-  $('quickTextSize').value = px;
-  $('textSizeLabel').textContent = px + 'px';
-  render();
-}
-
-function buildSimpleMockInner(t){
-  const txt = escapeHtml(t.sampleText);
-  const sub = escapeHtml(t.mockSub || 'सरल');
-  if(t.mockCls === 'v-quotetop'){
-    return `<span class="badge-pill">#${t.id.split('-')[1]} • ${escapeHtml(t.name)}</span><span class="mock-q">“</span><div class="mock-line" style="font-family:${getFontStack(t.font)}">${txt}</div>`;
-  }
-  if(t.mockCls === 'v-quotebot'){
-    return `<span class="badge-pill">#${t.id.split('-')[1]} • ${escapeHtml(t.name)}</span><div class="mock-line" style="font-family:${getFontStack(t.font)}">${txt}</div><span class="mock-q">“ ”</span>`;
-  }
-  if(t.mockCls === 'v-highlight'){
-    const parts = t.sampleText.split(' ');
-    const first = escapeHtml(parts[0] || '');
-    const rest = escapeHtml(parts.slice(1).join(' ') || '');
-    return `<span class="badge-pill">#${t.id.split('-')[1]} • ${escapeHtml(t.name)}</span><div class="mock-line" style="font-family:${getFontStack(t.font)}"><span class="mock-hl">${first}</span> ${rest}</div>`;
-  }
-  return `<span class="badge-pill">#${t.id.split('-')[1]} • ${escapeHtml(t.name)}</span><span class="mock-sub">${sub}</span><div class="mock-line" style="font-family:${getFontStack(t.font)}">${txt}</div>`;
-}
-
-function card(t){
-  return `<button class="template-card" data-open="${t.id}"><div class="simple-mock ${t.mockCls}">${buildSimpleMockInner(t)}</div><div class="template-info"><strong>${escapeHtml(t.name)}</strong><small>${escapeHtml(t.desc)}</small></div></button>`;
-}
-
-function fillGrid(el, arr){
-  $(el).innerHTML = arr.map(card).join('');
-  $(el).querySelectorAll('[data-open]').forEach(b => b.onclick = () => openEditor(b.dataset.open));
-  if(el === 'searchGrid'){
-    $('searchEmpty').classList.toggle('hidden', arr.length > 0);
-  }
-}
-
-function renderEditorTemplateList(catFilter = ''){
-  const list = catFilter ? templates.filter(t => t.category === catFilter) : templates.slice(0, 12);
-  $('editorTemplates').innerHTML = list.map(t => `<button type="button" class="etpl ${t.id === currentTemplate ? 'active' : ''}" data-tpl="${t.id}" title="${escapeHtml(t.name)}"><span>#${t.id.split('-')[1]} ${escapeHtml(t.name)}</span></button>`).join('');
-  $('editorTemplates').querySelectorAll('[data-tpl]').forEach(b => b.onclick = () => {
-    currentTemplate = b.dataset.tpl;
-    document.querySelectorAll('.etpl').forEach(x => x.classList.toggle('active', x === b));
-    setTemplateDefaults();
-    syncLockUI();
-    render();
-  });
-}
-
-function initHome(){
-  fillGrid('searchGrid', templates);
-  renderEditorTemplateList('');
-  renderColorRules();
-  syncLineControls();
-  syncLockUI();
-  setTextSizeValue(+$('fontSize').value);
-
-  $('categoryRow').querySelectorAll('[data-category]').forEach(b => b.onclick = () => {
-    selectedCategory = b.dataset.category;
-    const total = b.dataset.count;
-    $('searchTitle').textContent = `${selectedCategory} (${total} टेम्प्लेट)`;
-    $('searchInput').value = '';
-    go('searchPage');
-    filterSearch();
-  });
-}
-
-function go(page){
-  document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === page));
-  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === page));
-  $('fab').style.display = 'grid';
-}
-
-document.querySelectorAll('.nav-btn').forEach(b => b.onclick = () => {
-  if(b.dataset.page === 'searchPage'){
-    selectedCategory = '';
-    $('searchTitle').textContent = `सबै टेम्प्लेट (${templates.length})`;
-    $('searchInput').value = '';
-    filterSearch();
-  }
-  go(b.dataset.page);
-});
-
-$('seeAllBtn').onclick = () => {
-  selectedCategory = '';
-  $('searchTitle').textContent = `सबै टेम्प्लेट (${templates.length})`;
-  $('searchInput').value = '';
-  go('searchPage');
-  filterSearch();
-};
-
-$('backHomeBtn').onclick = () => go('homePage');
-$('fab').onclick = () => openEditor(templates[0].id);
-$('menuBtn').onclick = () => go('libraryPage');
-$('searchInput').addEventListener('input', filterSearch);
-
-function filterSearch(){
-  const q = $('searchInput').value.toLowerCase().trim();
-  const filtered = templates.filter(t => {
-    const matchesCat = selectedCategory ? t.category.toLowerCase() === selectedCategory.toLowerCase() : true;
-    const matchesQuery = !q || (t.name + t.category + t.desc + t.style + t.sampleText).toLowerCase().includes(q);
-    return matchesCat && matchesQuery;
-  });
-  fillGrid('searchGrid', filtered);
-}
-
-function getTplObj(){
-  return templates.find(t => t.id === currentTemplate) || templates[0];
-}
-
-function openEditor(tplId){
-  currentTemplate = tplId || templates[0].id;
-  const tpl = getTplObj();
-  renderEditorTemplateList(tpl.category);
-  closeAllSideMenus();
-  $('editor').classList.add('open');
-  $('app').style.display = 'none';
-  setTemplateDefaults();
-  syncLockUI();
-  render();
-}
-
-function closeEditor(){
-  closeAllSideMenus();
-  $('editor').classList.remove('open');
-  $('app').style.display = 'block';
-  refreshSaved();
-}
-$('closeEditor').onclick = closeEditor;
-
-function setTemplateDefaults(){
-  const tpl = getTplObj();
-  $('base').value = tpl.base;
-  $('headlineColor').value = tpl.txt;
-  $('sublineColor').value = tpl.sub || tpl.acc;
-  $('footerColor').value = tpl.foot || tpl.txt;
-  $('accent').value = tpl.acc;
-  if(tpl.font && $('font').querySelector(`option[value="${tpl.font}"]`)){
-    $('font').value = tpl.font;
-  }
-}
-
-function dims(){
-  if(ratio==='1:1'){ $('canvasStage').style.aspectRatio='1/1'; return [1080,1080]; }
-  if(ratio==='16:9'){ $('canvasStage').style.aspectRatio='16/9'; return [1280,720]; }
-  if(ratio==='9:16'){ $('canvasStage').style.aspectRatio='9/16'; return [1080,1920]; }
-  $('canvasStage').style.aspectRatio='4/5'; return [900,1125];
-}
-
-function drawPhoto(x,y,w,h){
-  ctx.save();
-  ctx.beginPath();
-  ctx.rect(x,y,w,h);
-  ctx.clip();
-  if(photo){
-    let s = Math.max(w/photo.width, h/photo.height) * (zoom/100);
-    let ww = photo.width * s, hh = photo.height * s;
-    let maxMoveX = Math.max(w*0.25, (ww - w)/2);
-    let maxMoveY = Math.max(h*0.25, (hh - h)/2);
-    let dx = x + (w - ww)/2 + (panX/100) * maxMoveX;
-    let dy = y + (h - hh)/2 + (offset/100) * maxMoveY;
-    ctx.drawImage(photo, dx, dy, ww, hh);
-  } else {
-    let g = ctx.createLinearGradient(0,y,0,y+h);
-    g.addColorStop(0,'#475569');
-    g.addColorStop(1,$('base').value);
-    ctx.fillStyle = g;
-    ctx.fillRect(x,y,w,h);
-    ctx.fillStyle = '#ffffffcc';
-    ctx.font = `bold 30px ${getFontStack($('font').value)}`;
-    ctx.textAlign = 'center';
-    ctx.fillText('तस्बिर राख्न स्क्रिनमा क्लिक गर्नुहोस्', x+w/2, y+h*.34);
-  }
-  ctx.restore();
-}
-
-function wrap(text,max,font){
-  ctx.font=font;
-  let words=text.split(/\s+/),lines=[],line='';
-  for(let w of words){
-    let test=line?line+' '+w:w;
-    if(ctx.measureText(test).width>max&&line){lines.push(line);line=w}else line=test
-  }
-  if(line)lines.push(line);
-  return lines;
-}
-
-function drawTemplateDecor(effectiveStyle, w, h, top, panelH, accent, fontStack, textCenterX, blockTopY, blockH){
-  ctx.save();
-  const scaleFactor = Math.max(0.55, Math.min(1.8, lineHeightScale / 100));
-  const bw = w * 0.88;
-  const bh = Math.max(80, blockH * scaleFactor);
-  const bx = Math.max(16, Math.min(w - bw - 16, textCenterX - bw / 2));
-  const by = Math.max(20, Math.min(h - bh - 12, blockTopY));
-
-  lastDecorRect = { x: bx, y: by, w: bw, h: bh };
-
-  if(effectiveStyle === 'simple-clean'){
-    ctx.fillStyle = accent;
-    ctx.fillRect(textCenterX - 55, by - 8, 110, 3);
-  } else if(effectiveStyle === 'quote-top'){
-    ctx.fillStyle = accent;
-    ctx.font = `900 72px ${fontStack}`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'bottom';
-    ctx.fillText('“', textCenterX, by + 6);
-  } else if(effectiveStyle === 'quote-bottom'){
-    ctx.fillStyle = accent;
-    ctx.font = `900 64px ${fontStack}`;
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'top';
-    ctx.fillText('“', bx + 8, by - 12);
-    ctx.textAlign = 'right';
-    ctx.textBaseline = 'bottom';
-    ctx.fillText('”', bx + bw - 8, by + bh + 6);
-  } else if(effectiveStyle === 'border-left'){
-    ctx.fillStyle = accent;
-    ctx.fillRect(bx + 6, by + 6, 8, bh - 12);
-  } else if(effectiveStyle === 'border-underline'){
-    ctx.strokeStyle = accent;
-    ctx.lineWidth = 3.5;
-    ctx.beginPath();
-    ctx.moveTo(bx + 16, by + bh);
-    ctx.lineTo(bx + bw - 16, by + bh);
-    ctx.stroke();
-  } else if(effectiveStyle === 'border-solid'){
-    ctx.strokeStyle = accent;
-    ctx.lineWidth = 3;
-    ctx.strokeRect(bx, by, bw, bh);
-  } else if(effectiveStyle === 'border-double'){
-    ctx.strokeStyle = accent;
-    ctx.lineWidth = 2.5;
-    ctx.strokeRect(bx, by, bw, bh);
-    ctx.strokeRect(bx + 7, by + 7, bw - 14, Math.max(30, bh - 14));
-  } else if(effectiveStyle === 'border-dashed'){
-    ctx.strokeStyle = accent;
-    ctx.setLineDash([8, 6]);
-    ctx.lineWidth = 3;
-    ctx.strokeRect(bx, by, bw, bh);
-    ctx.setLineDash([]);
-  } else if(effectiveStyle === 'border-corners'){
-    ctx.strokeStyle = accent;
-    ctx.lineWidth = 3.5;
-    const cl = 22;
-    ctx.beginPath();
-    ctx.moveTo(bx, by+cl); ctx.lineTo(bx, by); ctx.lineTo(bx+cl, by);
-    ctx.moveTo(bx+bw-cl, by); ctx.lineTo(bx+bw, by); ctx.lineTo(bx+bw, by+cl);
-    ctx.moveTo(bx, by+bh-cl); ctx.lineTo(bx, by+bh); ctx.lineTo(bx+cl, by+bh);
-    ctx.moveTo(bx+bw-cl, by+bh); ctx.lineTo(bx+bw, by+bh); ctx.lineTo(bx+bw, by+bh-cl);
-    ctx.stroke();
-  }
-
-  if($('editor').classList.contains('open') && $('dragTargetMode').value !== 'photo' && effectiveStyle !== 'simple-clean'){
-    ctx.fillStyle = accent;
-    ctx.beginPath();
-    ctx.arc(bx + bw - 10, by + bh - 10, 7, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  ctx.restore();
-}
-
-function drawChannelBadge(w, h, top, name, pos, accent, fontStack, isLight){
-  if(!name) return;
-  ctx.save();
-  const badgeFont = `800 22px ${fontStack}`;
-  ctx.font = badgeFont;
-  const padX = 18;
-  const textW = Math.min(w*.62, ctx.measureText(name).width);
-  const bw = textW + padX * 2;
-  const bh = 36;
-  const bx = (w - bw) / 2;
-  let by = 24;
-  if(pos === 'middle') by = Math.max(85, top - 56);
-  else if(pos === 'bottom') by = h - bh - 12;
-
-  ctx.fillStyle = isLight ? '#dc2626' : accent;
-  ctx.beginPath();
-  ctx.roundRect(bx, by, bw, bh, 8);
-  ctx.fill();
-
-  ctx.fillStyle = isLight ? '#ffffff' : '#111827';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(name, w/2, by + bh/2 + 1, textW);
-  ctx.restore();
-}
-
-function drawLogoBadge(w, h, top, logoTxt, pos, accent, fontStack){
-  if(!logoImg && !logoTxt) return;
-  ctx.save();
-  const size = 56;
-  const lx = w - size - 24;
-  let ly = 22;
-  if(pos === 'middle') ly = Math.max(80, top - size - 16);
-  else if(pos === 'bottom') ly = h - size - 16;
-
-  ctx.beginPath();
-  ctx.arc(lx + size/2, ly + size/2, size/2, 0, Math.PI*2);
-  ctx.fillStyle = '#ffffff';
-  ctx.fill();
-  ctx.lineWidth = 3;
-  ctx.strokeStyle = accent;
-  ctx.stroke();
-
-  if(logoImg){
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(lx + size/2, ly + size/2, size/2 - 2, 0, Math.PI*2);
-    ctx.clip();
-    const s = Math.max(size/logoImg.width, size/logoImg.height);
-    const lw = logoImg.width * s, lh = logoImg.height * s;
-    ctx.drawImage(logoImg, lx + (size-lw)/2, ly + (size-lh)/2, lw, lh);
-    ctx.restore();
-  } else {
-    ctx.fillStyle = '#111827';
-    ctx.font = `800 24px ${fontStack}`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(logoTxt, lx + size/2, ly + size/2 + 1, size - 8);
-  }
-  ctx.restore();
-}
+const images=[
+  'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800',
+  'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=800',
+  'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800',
+  'https://images.unsplash.com/photo-1521412644187-c49fa049e84d?w=800',
+  'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=800',
+  'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800'
+];
 
 function render(){
-  const tpl = getTplObj();
-  let [w,h]=dims();
-  canvas.width=w;canvas.height=h;
-  let base=$('base').value, txt=$('headlineColor').value, subCol=$('sublineColor').value, footCol=$('footerColor').value, accent=$('accent').value, fontStack=getFontStack($('font').value), size=+$('fontSize').value;
-  ctx.fillStyle=base;ctx.fillRect(0,0,w,h);
-  drawPhoto(0,0,w,h);
-
-  let head=$('headline').value.trim(),sub=$('subline').value.trim(),foot=$('footer').value.trim();
-  let channelName=$('channelName').value.trim(), channelPos=$('channelPos').value;
-  let logoTxt=$('logoText').value.trim(), logoPos=$('logoPos').value;
-  let tMode=$('textStyleMode').value;
-
-  let mainFont=`700 ${size}px ${fontStack}`;
-  let left=w*.08, max=w-left*2;
-  let lines=wrap(head,max,mainFont);
-  let lineH=size*1.28;
-  let subH = sub ? Math.max(36, size*0.75) : 0;
-  let textBlockH = lines.length * lineH + subH + (foot ? 52 : 20);
-  let panelH=Math.min(h*.56,Math.max(h*.30, textBlockH + 84));
-  let top=h-panelH;
-  const isLight = tpl.cls === 'light';
-
-  if(isLight){ctx.fillStyle='#ffffff';ctx.fillRect(0,top,w,panelH);}
-  let grad=ctx.createLinearGradient(0,top,0,h);
-  grad.addColorStop(0,'rgba(0,0,0,0)');
-  grad.addColorStop(.25,isLight?'#ffffff':'rgba(0,0,0,.58)');
-  grad.addColorStop(1,isLight?'#ffffff':base);
-  ctx.fillStyle=grad;ctx.fillRect(0,top,w,panelH);
-
-  const effectiveStyle = tMode === 'simple-clean' ? (tpl.textStyle || 'simple-clean') : tMode;
-  const textCenterX = Math.max(w * 0.22, Math.min(w * 0.78, w / 2 + lineOffsetX));
-  const blockTopY = Math.max(44, Math.min(h - 90, (top + 12) + lineOffsetY));
-  const blockH = Math.max(80, lines.length * lineH + (sub ? subH + 10 : 8));
-
-  drawTemplateDecor(effectiveStyle, w, h, top, panelH, accent, fontStack, textCenterX, blockTopY, blockH);
-
-  let y = blockTopY + (effectiveStyle === 'quote-top' ? 18 : 6);
-  ctx.textAlign='center';ctx.textBaseline='top';
-  const footFontSize = Math.max(16, Math.min(24, size*.38));
-  const maxHeadY = foot ? (h - footFontSize - 34) : (h - lineH - 16);
-
-  if(sub && (y + size*0.62 < maxHeadY)){
-    const subSize = Math.max(20, Math.min(32, Math.round(size*0.60)));
-    ctx.font = `700 ${subSize}px ${fontStack}`;
-    ctx.fillStyle = subCol;
-    for(let l of wrap(sub, max-24, `700 ${subSize}px ${fontStack}`)){
-      ctx.fillText(l, textCenterX, y, max-24);
-      y += subSize * 1.24;
-    }
-    y += 10;
-  }
-
-  for(let line of lines){
-    if(y > maxHeadY) break;
-    ctx.font=mainFont;
-    const lw = Math.min(max - 28, ctx.measureText(line).width);
-    if(effectiveStyle === 'bold-box'){
-      ctx.fillStyle = accent;
-      ctx.fillRect(textCenterX - lw/2 - 10, y - 2, lw + 20, lineH - 6);
-    }
-    drawLineWithHighlights(line, textCenterX, y, max - 28, lineH, txt, isLight);
-    y += lineH;
-  }
-
-  if(foot){
-    ctx.font=`600 ${footFontSize}px ${fontStack}`;
-    ctx.fillStyle = footCol;
-    ctx.fillText(foot,textCenterX,h - footFontSize - 18,max);
-  }
-
-  drawChannelBadge(w, h, top, channelName, channelPos, accent, fontStack, isLight);
-  drawLogoBadge(w, h, top, logoTxt, logoPos, accent, fontStack);
+  let q=document.getElementById('search').value.toLowerCase();
+  gallery.innerHTML='';
+  designs.forEach((d,i)=>{
+    if(selected!=='All'&&d[1]!==selected)return;
+    if(!d[0].toLowerCase().includes(q)&&!d[1].toLowerCase().includes(q)&&!d[2].toLowerCase().includes(q))return;
+    let el=document.createElement('div');
+    el.className='template';
+    el.innerHTML=`
+      <div class="preview ${d[3]}" style="background:${i%2?'#101827':'#202020'}">
+        <img src="${images[i%images.length]}">
+        <div class="shade"></div>
+        <div class="top-row">
+          <div class="brand">NEWS • ${d[1].toUpperCase()}</div>
+          <div class="tag">${d[2]}</div>
+        </div>
+        <div class="headline" style="${d[4]==='top'?'margin-bottom:auto;margin-top:8px':''}">${d[2]} : आजको मुख्य समाचार</div>
+      </div>
+      <p>${d[0]}</p>
+      <button onclick="edit(${i})">Edit Template</button>`;
+    gallery.appendChild(el);
+  });
 }
 
-['headline','headlineColor','subline','sublineColor','footer','footerColor','channelName','channelPos','logoText','logoPos','textStyleMode','font','accent','base'].forEach(id => {
-  const el = $(id);
-  el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', render);
-});
-
-$('uploadLogoBtn').onclick = () => $('logoInput').click();
-$('logoInput').onchange = e => {
-  const f = e.target.files[0]; if(!f) return;
-  const r = new FileReader();
-  r.onload = ev => {
-    const im = new Image();
-    im.onload = () => { logoImg = im; render(); };
-    im.src = ev.target.result;
-  };
-  r.readAsDataURL(f);
-  e.target.value = '';
-};
-$('clearLogoBtn').onclick = () => { logoImg = null; render(); };
-
-$('fontSize').oninput = e => setTextSizeValue(+e.target.value);
-$('quickTextSize').oninput = e => setTextSizeValue(+e.target.value);
-$('textBiggerBtn').onclick = () => setTextSizeValue(+$('fontSize').value + 4);
-$('textSmallerBtn').onclick = () => setTextSizeValue(+$('fontSize').value - 4);
-
-$('quickZoom').oninput = e => setZoomValue(+e.target.value);
-$('zoomInBtn').onclick = () => setZoomValue(zoom + 15);
-$('zoomOutBtn').onclick = () => setZoomValue(zoom - 15);
-
-$('offset').oninput = e => {
-  if(photoLocked){e.target.value = offset; return;}
-  offset = +e.target.value;
-  render();
-};
-
-$('lockPhoto').onchange = e => {
-  photoLocked = e.target.checked;
-  syncLockUI();
-};
-
-$('quickLockBtn').onclick = () => {
-  photoLocked = !photoLocked;
-  syncLockUI();
-};
-
-$('ratioBtn').onclick = () => {let a=['4:5','1:1','16:9','9:16']; ratio=a[(a.indexOf(ratio)+1)%a.length]; $('ratioBtn').textContent='📐 साइज '+ratio; render()};
-
-$('photoBtn').onclick = () => $('photoInput').click();
-$('photoInput').onchange = e => {
-  let f = e.target.files[0]; if(!f) return;
-  let r = new FileReader();
-  r.onload = ev => {
-    let im = new Image();
-    im.onload = () => {
-      photo = im;
-      photoLocked = false;
-      zoom = 100; offset = 0; panX = 0;
-      $('quickZoom').value = 100; $('zoomLabel').textContent = '100%';
-      $('offset').value = 0;
-      syncLockUI();
-      render();
-      closeAllSideMenus();
-    };
-    im.src = ev.target.result;
-  };
-  r.readAsDataURL(f);
-  e.target.value = '';
-};
-
-$('doneText').onclick = () => { render(); closeAllSideMenus(); };
-$('doneStyle').onclick = () => { render(); closeAllSideMenus(); };
-
-let dragging = false, dragKind = 'photo', startX = 0, startY = 0, startOffset = 0, startPanX = 0, startLineX = 0, startLineY = 0, startLineScale = 100;
-let pinchStartDist = 0, pinchStartZoom = 100, isPinching = false;
-
-function getTouchDist(t1, t2){
-  return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+function categoryButtons(){
+  cats.innerHTML=categories.map(c=>`<button class="${selected===c?'active':''}" onclick="filter('${c}')">${c}</button>`).join('');
 }
 
-function toCanvasCoords(clientX, clientY){
-  const rect = canvas.getBoundingClientRect();
-  const scaleX = canvas.width / (rect.width || 1);
-  const scaleY = canvas.height / (rect.height || 1);
-  return {
-    x: (clientX - rect.left) * scaleX,
-    y: (clientY - rect.top) * scaleY
-  };
+function filter(c){selected=c;categoryButtons();render();showHome()}
+function showHome(){home.style.display='block';editor.style.display='none'}
+
+function applyTemplateStyleToCanvas(styleClass){
+  canvas.classList.remove(...allStyleClasses);
+  if(styleClass){
+    canvas.classList.add(styleClass);
+  }
 }
 
-function hitTestDecor(cx, cy){
-  if(!lastDecorRect) return null;
-  const r = lastDecorRect;
-  const pad = 18;
-  const nearCorner = Math.hypot(cx - (r.x + r.w - 10), cy - (r.y + r.h - 10)) <= 32;
-  if(nearCorner) return 'resize';
-  const inside = cx >= r.x - pad && cx <= r.x + r.w + pad && cy >= r.y - pad && cy <= r.y + r.h + pad;
-  return inside ? 'move' : null;
+function syncHeadlineTopToCanvas(){
+  if(headlineTopPx === null) return;
+  const maxTop = Math.max(12, canvas.clientHeight - headline.offsetHeight - 12);
+  headlineTopPx = Math.min(Math.max(12, headlineTopPx), maxTop);
+  headline.style.top = headlineTopPx + 'px';
 }
 
-canvas.addEventListener('touchstart', e => {
-  if(photoLocked) return;
-  if(e.touches.length === 2){
-    isPinching = true;
-    dragging = false;
-    didDrag = true;
-    pinchStartDist = getTouchDist(e.touches[0], e.touches[1]);
-    pinchStartZoom = zoom;
-  }
-}, {passive: true});
+function edit(i){
+  current=i;
+  const d=designs[i];
+  home.style.display='none';
+  editor.style.display='block';
+  photo.src=images[i%images.length];
+  photo.style.filter='none';
 
-canvas.addEventListener('touchmove', e => {
-  if(photoLocked) return;
-  if(isPinching && e.touches.length === 2){
-    e.preventDefault();
-    const dist = getTouchDist(e.touches[0], e.touches[1]);
-    if(pinchStartDist > 0){
-      setZoomValue(pinchStartZoom * (dist / pinchStartDist));
-    }
-  }
-}, {passive: false});
+  applyTemplateStyleToCanvas(d[3]);
+  document.getElementById('canvasTag').textContent=d[2];
 
-canvas.addEventListener('touchend', e => {
-  if(e.touches.length < 2){
-    isPinching = false;
-  }
-});
+  colorInput.value=(d[3]==='style-portal-editorial')?'#0f172a':'#ffffff';
+  headline.style.fontStyle=(d[3]==='style-portal-quote')?'italic':'normal';
 
-canvas.addEventListener('wheel', e => {
-  if(!photo || photoLocked) return;
+  posInput.value=d[4]||'down';
+  titleInput.value=d[2]+' : आजको मुख्य समाचार यहाँ लेख्नुहोस्';
+  wordColors={};
+  updateHeadline();
+
+  requestAnimationFrame(()=>{
+    updatePosition();
+  });
+}
+
+function updatePosition(){
+  const h = canvas.clientHeight || 487;
+  const boxH = headline.offsetHeight || 90;
+  const currentStyle = designs[current] ? designs[current][3] : '';
+  if(posInput.value === 'top'){
+    headlineTopPx = (currentStyle === 'style-portal-quote-center') ? 32 : 92;
+  }else{
+    headlineTopPx = h - boxH - 26;
+  }
+  syncHeadlineTopToCanvas();
+}
+
+// Pointer Dragging for Moving Text Box Up / Down by Hand
+headline.addEventListener('pointerdown', (e)=>{
   e.preventDefault();
-  const delta = e.deltaY < 0 ? 10 : -10;
-  setZoomValue(zoom + delta);
-}, {passive: false});
+  isDragging = true;
+  headline.setPointerCapture(e.pointerId);
+  dragStartY = e.clientY;
+  dragStartTop = headline.offsetTop;
+});
 
-canvas.addEventListener('pointerdown', e => {
-  didDrag = false;
-  if(isPinching) return;
-  const pt = toCanvasCoords(e.clientX, e.clientY);
-  const modePref = $('dragTargetMode').value;
-  const hit = hitTestDecor(pt.x, pt.y);
+headline.addEventListener('pointermove', (e)=>{
+  if(!isDragging) return;
+  const deltaY = e.clientY - dragStartY;
+  headlineTopPx = dragStartTop + deltaY;
+  syncHeadlineTopToCanvas();
+});
 
-  if(modePref === 'line' || (modePref === 'auto' && hit)){
-    dragKind = hit === 'resize' ? 'line-resize' : 'line-move';
-  } else if(!photoLocked){
-    dragKind = 'photo';
-  } else {
+headline.addEventListener('pointerup', (e)=>{
+  if(!isDragging) return;
+  isDragging = false;
+  if(headline.hasPointerCapture(e.pointerId)){
+    headline.releasePointerCapture(e.pointerId);
+  }
+});
+
+headline.addEventListener('pointercancel', ()=>{
+  isDragging = false;
+});
+
+function updateLogoShape(){
+  customLogo.classList.remove('circle','square');
+  customLogo.classList.add(logoShapeInput.value==='square'?'square':'circle');
+}
+
+function updateHeadline(){
+  const text=titleInput.value;
+  const words=text.trim()?text.trim().split(/\s+/):[];
+  const baseColor=colorInput.value;
+
+  headline.innerHTML=words.map((w,idx)=>{
+    const c=wordColors[idx]||baseColor;
+    return `<span style="color:${c}">${w}</span>`;
+  }).join(' ');
+
+  const unifiedBox=document.getElementById('unifiedWords');
+  unifiedBox.innerHTML=words.map((w,idx)=>{
+    const c=wordColors[idx]||'#ffffff';
+    return `<span class="word-item" style="color:${c}" onclick="colorWord(${idx})">${w}</span>`;
+  }).join(' ');
+
+  if(headlineTopPx !== null){
+    requestAnimationFrame(()=>syncHeadlineTopToCanvas());
+  }
+}
+
+function colorWord(idx){
+  wordColors[idx]=document.getElementById('wordColorPicker').value;
+  updateHeadline();
+}
+
+function setPicker(hex){
+  document.getElementById('wordColorPicker').value=hex;
+}
+
+function resetWordColors(){
+  wordColors={};
+  updateHeadline();
+}
+
+titleInput.oninput=updateHeadline;
+brandInput.oninput=()=>brand.textContent=brandInput.value;
+brandColorInput.oninput=()=>brand.style.color=brandColorInput.value;
+colorInput.oninput=updateHeadline;
+sizeInput.oninput=()=>{
+  headline.style.fontSize=sizeInput.value+'px';
+  requestAnimationFrame(()=>syncHeadlineTopToCanvas());
+};
+bgInput.oninput=()=>canvas.style.background=bgInput.value;
+
+upload.onchange=e=>{
+  let f=e.target.files[0];
+  if(f)photo.src=URL.createObjectURL(f);
+};
+
+logoUpload.onchange=e=>{
+  let f=e.target.files[0];
+  if(!f)return;
+  customLogo.src=URL.createObjectURL(f);
+  customLogo.style.display='block';
+  updateLogoShape();
+};
+
+function drawImageToCanvas(ctx, imgEl, x, y, w, h){
+  return new Promise((resolve, reject)=>{
+    let im=new Image();
+    im.crossOrigin='anonymous';
+    im.onload=()=>{
+      ctx.drawImage(im, x, y, w, h);
+      resolve();
+    };
+    im.onerror=reject;
+    im.src=imgEl.src;
+  });
+}
+
+async function download(){
+  const c=document.createElement('canvas');
+  c.width=1080;
+  c.height=1350;
+  const ctx=c.getContext('2d');
+
+  ctx.fillStyle=bgInput.value;
+  ctx.fillRect(0,0,1080,1350);
+
+  try{
+    if(photo.style.filter && photo.style.filter.includes('blur')){
+      ctx.filter='blur(9px)';
+    }
+    await drawImageToCanvas(ctx, photo, 0, 0, 1080, 1350);
+    ctx.filter='none';
+  }catch(err){
+    alert('फोटो Export हुन सकेन। अर्को फोटो Upload गरेर प्रयास गर्नुहोस्।');
     return;
   }
 
-  dragging = true;
-  startX = e.clientX;
-  startY = e.clientY;
-  startOffset = offset;
-  startPanX = panX;
-  startLineX = lineOffsetX;
-  startLineY = lineOffsetY;
-  startLineScale = lineHeightScale;
-  try { canvas.setPointerCapture(e.pointerId); } catch(_){}
-});
+  const currentStyle=designs[current]?designs[current][3]:'style-ribbon';
+  const isQuoteCenter = (currentStyle === 'style-portal-quote-center');
+  const isBoxlessStyle = (currentStyle === 'style-portal-clean' || currentStyle === 'style-clean' || isQuoteCenter);
 
-canvas.addEventListener('pointermove', e => {
-  if(!dragging || isPinching) return;
-  if(Math.hypot(e.clientX - startX, e.clientY - startY) > 4) didDrag = true;
-  const rect = canvas.getBoundingClientRect();
-  const dxCanvas = (e.clientX - startX) * (canvas.width / (rect.width || 1));
-  const dyCanvas = (e.clientY - startY) * (canvas.height / (rect.height || 1));
-
-  if(dragKind === 'line-move'){
-    lineOffsetX = Math.max(-220, Math.min(220, startLineX + dxCanvas));
-    lineOffsetY = Math.max(-350, Math.min(250, startLineY + dyCanvas));
-    syncLineControls();
-    render();
-  } else if(dragKind === 'line-resize'){
-    lineHeightScale = Math.max(60, Math.min(170, startLineScale + (dyCanvas / 3)));
-    syncLineControls();
-    render();
-  } else if(dragKind === 'photo' && !photoLocked){
-    offset = Math.max(-100, Math.min(100, startOffset + (e.clientY - startY) / canvas.clientHeight * 220));
-    panX = Math.max(-100, Math.min(100, startPanX + (e.clientX - startX) / canvas.clientWidth * 220));
-    $('offset').value = offset;
-    render();
+  let g=ctx.createLinearGradient(0,0,0,1350);
+  if(isQuoteCenter){
+    g.addColorStop(0,'rgba(0,0,0,0.82)');
+    g.addColorStop(0.46,'rgba(0,0,0,0.68)');
+    g.addColorStop(0.78,'rgba(0,0,0,0.18)');
+    g.addColorStop(1,'rgba(0,0,0,0.55)');
+  }else{
+    g.addColorStop(0,'rgba(0,0,0,0.62)');
+    g.addColorStop(0.5,'rgba(0,0,0,0.15)');
+    g.addColorStop(1,'rgba(0,0,0,0.9)');
   }
-});
+  ctx.fillStyle=g;
+  ctx.fillRect(0,0,1080,1350);
 
-canvas.addEventListener('pointerup', e => {
-  const wasDrag = didDrag;
-  dragging = false;
-  try { if(canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId); } catch(_){}
-  if(!wasDrag && !photo && !isPinching && !photoLocked){
-    $('photoInput').click();
+  const brandTopY = isBoxlessStyle ? 48 : 104;
+  const brandTextY = isBoxlessStyle ? 88 : 148;
+
+  // Template Tag Badge (hidden on clean/quote-center styles)
+  if(!isBoxlessStyle){
+    const tagText=document.getElementById('canvasTag').textContent||'NEWS';
+    ctx.font='800 30px Mukta, sans-serif';
+    const tagW=ctx.measureText(tagText).width;
+    const tagColors={
+      'style-ribbon':['#e31c25','#ffffff'],
+      'style-yellow':['#facc15','#111827'],
+      'style-banner':['#2563eb','#ffffff'],
+      'style-clean':['#10b981','#052e16'],
+      'style-portal-red':['#d71920','#ffffff'],
+      'style-portal-navy':['#0f172a','#38bdf8'],
+      'style-portal-gold':['#f59e0b','#111827'],
+      'style-portal-quote':['#ffffff','#111827'],
+      'style-portal-glass':['#ef4444','#ffffff'],
+      'style-portal-urgent':['#dc2626','#ffffff'],
+      'style-portal-editorial':['#1e3a8a','#ffffff'],
+      'style-portal-split':['#facc15','#111827'],
+      'style-portal-dark':['#e11d48','#ffffff'],
+      'style-portal-teal':['#0d9488','#ffffff']
+    };
+    const [tBg,tFg]=tagColors[currentStyle]||['#e31c25','#ffffff'];
+    ctx.fillStyle=tBg;
+    ctx.fillRect(45,42,tagW+28,46);
+    ctx.fillStyle=tFg;
+    ctx.fillText(tagText,59,74);
   }
-});
 
-canvas.addEventListener('pointercancel', () => {dragging = false; isPinching = false;});
+  // Brand Name with custom color (hidden on quote-center unless logo isn't used; shown normally otherwise)
+  if(brandInput.value.trim() && !isQuoteCenter){
+    ctx.font='bold 42px Mukta, sans-serif';
+    const bw=ctx.measureText(brandInput.value).width;
+    ctx.fillStyle=isBoxlessStyle ? 'rgba(15,23,42,0.72)' : 'rgba(0,0,0,0.55)';
+    ctx.fillRect(45,brandTopY,bw+28,62);
+    ctx.fillStyle=brandColorInput.value||'#ffffff';
+    ctx.fillText(brandInput.value,59,brandTextY);
+  }
 
-function saveDesignPng(){
-  render();
-  canvas.toBlob(function(blob){
-    if(!blob){
-      const a = document.createElement('a');
-      a.download = 'dailyselibreyi-design.png';
-      a.href = canvas.toDataURL('image/png');
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      showOkModal('डिजाइन Save भयो', 'तपाईंको PNG पोस्टर तयार भएको छ।');
-      return;
+  // Logo on Download Canvas (Circle or Square)
+  if(customLogo.style.display!=='none' && customLogo.src){
+    try{
+      const lx=880, ly=38, lsize=155;
+      ctx.save();
+      ctx.beginPath();
+      if(logoShapeInput.value==='square'){
+        ctx.roundRect(lx, ly, lsize, lsize, 18);
+      }else{
+        ctx.arc(lx + lsize/2, ly + lsize/2, lsize/2, 0, Math.PI*2);
+      }
+      ctx.closePath();
+      ctx.clip();
+      ctx.fillStyle='#ffffff';
+      ctx.fillRect(lx, ly, lsize, lsize);
+      await drawImageToCanvas(ctx, customLogo, lx, ly, lsize, lsize);
+      ctx.restore();
+
+      ctx.beginPath();
+      if(logoShapeInput.value==='square'){
+        ctx.roundRect(lx, ly, lsize, lsize, 18);
+      }else{
+        ctx.arc(lx + lsize/2, ly + lsize/2, lsize/2, 0, Math.PI*2);
+      }
+      ctx.lineWidth=5;
+      ctx.strokeStyle='#ffffff';
+      ctx.stroke();
+    }catch(e){}
+  }
+
+  // Headline Wrapping & Coloring
+  const words=titleInput.value.trim()?titleInput.value.trim().split(/\s+/):[];
+  const scale=1080/390;
+  const fontSize=Math.round(Number(sizeInput.value)*scale*0.92);
+  ctx.font=`${currentStyle==='style-portal-quote'?'italic ':''}800 ${fontSize}px Khand, Mukta, sans-serif`;
+
+  const maxWidth=isQuoteCenter ? 940 : 950;
+  const spaceWidth=ctx.measureText(' ').width;
+  let lines=[],currentLine=[],currentWidth=0;
+
+  words.forEach((w,idx)=>{
+    const wWidth=ctx.measureText(w).width;
+    const needed=currentLine.length===0?wWidth:spaceWidth+wWidth;
+    if(currentWidth+needed>maxWidth && currentLine.length>0){
+      lines.push(currentLine);
+      currentLine=[{word:w,idx:idx,width:wWidth}];
+      currentWidth=wWidth;
+    }else{
+      currentLine.push({word:w,idx:idx,width:wWidth});
+      currentWidth+=needed;
     }
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.download = 'dailyselibreyi-design.png';
-    a.href = url;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 4000);
-    showOkModal('डिजाइन Save भयो', 'फाइल "dailyselibreyi-design.png" तयार छ।');
-  }, 'image/png');
-}
-$('downloadBtn').onclick = saveDesignPng;
-$('sideDownloadBtn').onclick = saveDesignPng;
+  });
+  if(currentLine.length>0)lines.push(currentLine);
 
-function saveDraft(){
-  let item={id:Date.now(),template:currentTemplate,headline:$('headline').value,subline:$('subline').value,brand:$('channelName').value,footer:$('footer').value,ratio};
-  let drafts=JSON.parse(localStorage.getItem('dailyselibreyi_drafts')||'[]');
-  drafts.unshift(item);
-  localStorage.setItem('dailyselibreyi_drafts',JSON.stringify(drafts.slice(0,30)));
-  refreshSaved();
-  showOkModal('Draft Save भयो', 'तपाईंको डिजाइन Drafts मा सुरक्षित राखिएको छ।');
-}
-$('saveDraftBtn').onclick = saveDraft;
+  const lineHeight=fontSize*1.22;
+  const canvasH = canvas.clientHeight || 487;
+  const currentTopPx = (headlineTopPx !== null) ? headlineTopPx : headline.offsetTop;
+  const ratioY = Math.min(Math.max(currentTopPx / canvasH, 0.04), 0.85);
 
-function refreshSaved(){
-  let d=JSON.parse(localStorage.getItem('dailyselibreyi_drafts')||'[]');
-  $('draftGrid').innerHTML=d.map(x=>`<button class="template-card" data-draft="${x.id}"><div class="simple-mock v-briefing"><div class="mock-line">${escapeHtml(x.headline.slice(0,65))}</div></div><div class="template-info"><strong>Draft डिजाइन</strong><small>${x.ratio} • ${new Date(x.id).toLocaleDateString()}</small></div></button>`).join('');
-  $('draftEmpty').style.display=d.length?'none':'block';
-  $('draftGrid').querySelectorAll('[data-draft]').forEach(b=>b.onclick=()=>{let x=d.find(z=>z.id==b.dataset.draft); openEditor(x.template); $('headline').value=x.headline; $('subline').value=x.subline; $('channelName').value=x.brand||$('channelName').value; $('footer').value=x.footer; ratio=x.ratio; $('ratioBtn').textContent='📐 साइज '+ratio; render()});
-  $('libraryGrid').innerHTML=d.map(x=>`<div class="template-card"><div class="simple-mock v-briefing"><div class="mock-line">${escapeHtml(x.headline.slice(0,65))}</div></div><div class="template-info"><strong>Saved design</strong><small>${x.ratio}</small></div></div>`).join('');
-  $('libraryEmpty').style.display=d.length?'none':'block';
+  let startY = Math.round(ratioY * 1350) + fontSize * 0.82;
+  const minStartY = fontSize + 30;
+  const maxStartY = 1310 - (lines.length - 1) * lineHeight;
+  startY = Math.min(Math.max(startY, minStartY), Math.max(minStartY, maxStartY));
+
+  if(isQuoteCenter){
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 115px Georgia, serif';
+    const qMarkW = ctx.measureText('“').width;
+    ctx.fillText('“', (1080 - qMarkW) / 2, Math.max(115, startY - fontSize - 25));
+    ctx.font = `800 ${fontSize}px Khand, Mukta, sans-serif`;
+  }
+
+  if(!isBoxlessStyle){
+    const boxHeight = lines.length * lineHeight + 28;
+    const boxTop = startY - fontSize + 6;
+    ctx.fillStyle = (currentStyle === 'style-portal-editorial')
+      ? 'rgba(255,255,255,0.94)'
+      : 'rgba(15,23,42,0.84)';
+    ctx.fillRect(45, boxTop, 990, boxHeight);
+
+    if(currentStyle === 'style-portal-red' || currentStyle === 'style-portal-split'){
+      ctx.fillStyle = '#facc15';
+      ctx.fillRect(45, boxTop + boxHeight - 8, 990, 8);
+    }else if(currentStyle === 'style-portal-gold'){
+      ctx.fillStyle = '#f59e0b';
+      ctx.fillRect(45, boxTop, 12, boxHeight);
+    }else if(currentStyle === 'style-portal-editorial'){
+      ctx.fillStyle = '#1e3a8a';
+      ctx.fillRect(45, boxTop, 12, boxHeight);
+    }else if(currentStyle === 'style-portal-dark'){
+      ctx.fillStyle = '#e11d48';
+      ctx.fillRect(45, boxTop, 10, boxHeight);
+    }else if(currentStyle === 'style-portal-teal'){
+      ctx.fillStyle = '#2dd4bf';
+      ctx.fillRect(45, boxTop + boxHeight - 6, 990, 6);
+    }
+  }else{
+    ctx.shadowColor = 'rgba(0,0,0,0.92)';
+    ctx.shadowBlur = 14;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 4;
+  }
+
+  let y = startY;
+  lines.forEach(line=>{
+    const lineTotalWidth = line.reduce((sum, item, i)=>sum + item.width + (i < line.length - 1 ? spaceWidth : 0), 0);
+    let x = isQuoteCenter ? (1080 - lineTotalWidth) / 2 : (isBoxlessStyle ? 55 : 65);
+    line.forEach((item,i)=>{
+      ctx.fillStyle=wordColors[item.idx]||colorInput.value;
+      ctx.fillText(item.word,x,y);
+      x+=item.width+(i<line.length-1?spaceWidth:0);
+    });
+    y+=lineHeight;
+  });
+
+  ctx.shadowColor = 'transparent';
+  ctx.shadowBlur = 0;
+
+  let a=document.createElement('a');
+  a.download='news-template.png';
+  a.href=c.toDataURL('image/png');
+  a.click();
 }
 
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-$('clearDrafts').onclick=()=>{localStorage.removeItem('dailyselibreyi_drafts');refreshSaved()};
-$('clearLibrary').onclick=()=>{localStorage.removeItem('dailyselibreyi_drafts');refreshSaved()};
-initHome();refreshSaved();render();
+categoryButtons();
+render();
+updateHeadline();
+updateLogoShape();
 </script>
 </body>
 </html>
