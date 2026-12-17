@@ -351,8 +351,8 @@ function applyTemplateStyleToCanvas(styleClass){
 
 function syncHeadlineTopToCanvas(){
   if(headlineTopPx === null) return;
-  const maxTop = Math.max(12, canvas.clientHeight - headline.offsetHeight - 12);
-  headlineTopPx = Math.min(Math.max(12, headlineTopPx), maxTop);
+  const maxTop = Math.max(8, canvas.clientHeight - headline.offsetHeight - 8);
+  headlineTopPx = Math.min(Math.max(8, headlineTopPx), maxTop);
   headline.style.top = headlineTopPx + 'px';
 }
 
@@ -387,7 +387,7 @@ function updatePosition(){
   if(posInput.value === 'top'){
     headlineTopPx = (currentStyle === 'style-portal-quote-center') ? 32 : 92;
   }else{
-    headlineTopPx = h - boxH - 26;
+    headlineTopPx = h - boxH - 22;
   }
   syncHeadlineTopToCanvas();
 }
@@ -537,7 +537,6 @@ async function download(){
   const brandTopY = isBoxlessStyle ? 48 : 104;
   const brandTextY = isBoxlessStyle ? 88 : 148;
 
-  // Template Tag Badge (hidden on clean/quote-center styles)
   if(!isBoxlessStyle){
     const tagText=document.getElementById('canvasTag').textContent||'NEWS';
     ctx.font='800 30px Mukta, sans-serif';
@@ -565,7 +564,6 @@ async function download(){
     ctx.fillText(tagText,59,74);
   }
 
-  // Brand Name with custom color (hidden on quote-center unless logo isn't used; shown normally otherwise)
   if(brandInput.value.trim() && !isQuoteCenter){
     ctx.font='bold 42px Mukta, sans-serif';
     const bw=ctx.measureText(brandInput.value).width;
@@ -575,7 +573,6 @@ async function download(){
     ctx.fillText(brandInput.value,59,brandTextY);
   }
 
-  // Logo on Download Canvas (Circle or Square)
   if(customLogo.style.display!=='none' && customLogo.src){
     try{
       const lx=880, ly=38, lsize=155;
@@ -605,11 +602,14 @@ async function download(){
     }catch(e){}
   }
 
-  // Headline Wrapping & Coloring
+  // Exact position mapping from Editor (.canvas) to Export Canvas (1080x1350)
   const words=titleInput.value.trim()?titleInput.value.trim().split(/\s+/):[];
-  const scale=1080/390;
-  const fontSize=Math.round(Number(sizeInput.value)*scale*0.92);
+  const canvasH = canvas.clientHeight || 487;
+  const exportScale = 1350 / canvasH;
+  const domFontSize = Number(sizeInput.value) || 32;
+  const fontSize = Math.round(domFontSize * exportScale * 0.92);
   ctx.font=`${currentStyle==='style-portal-quote'?'italic ':''}800 ${fontSize}px Khand, Mukta, sans-serif`;
+  ctx.textBaseline = 'top';
 
   const maxWidth=isQuoteCenter ? 940 : 950;
   const spaceWidth=ctx.measureText(' ').width;
@@ -629,47 +629,45 @@ async function download(){
   });
   if(currentLine.length>0)lines.push(currentLine);
 
-  const lineHeight=fontSize*1.22;
-  const canvasH = canvas.clientHeight || 487;
-  const currentTopPx = (headlineTopPx !== null) ? headlineTopPx : headline.offsetTop;
-  const ratioY = Math.min(Math.max(currentTopPx / canvasH, 0.04), 0.85);
+  const lineHeight = fontSize * 1.22;
+  const padTopExport = isBoxlessStyle ? 0 : Math.round(10 * exportScale);
+  const padBottomExport = isBoxlessStyle ? 0 : Math.round(10 * exportScale);
 
-  let startY = Math.round(ratioY * 1350) + fontSize * 0.82;
-  const minStartY = fontSize + 30;
-  const maxStartY = 1310 - (lines.length - 1) * lineHeight;
-  startY = Math.min(Math.max(startY, minStartY), Math.max(minStartY, maxStartY));
+  const currentTopPx = (headlineTopPx !== null) ? headlineTopPx : headline.offsetTop;
+  const boxTopExport = Math.round(currentTopPx * exportScale);
+  const textStartY = boxTopExport + padTopExport;
 
   if(isQuoteCenter){
     ctx.fillStyle = '#ffffff';
     ctx.font = 'bold 115px Georgia, serif';
     const qMarkW = ctx.measureText('“').width;
-    ctx.fillText('“', (1080 - qMarkW) / 2, Math.max(115, startY - fontSize - 25));
+    const qMarkY = Math.max(12, textStartY - 102);
+    ctx.fillText('“', (1080 - qMarkW) / 2, qMarkY);
     ctx.font = `800 ${fontSize}px Khand, Mukta, sans-serif`;
   }
 
   if(!isBoxlessStyle){
-    const boxHeight = lines.length * lineHeight + 28;
-    const boxTop = startY - fontSize + 6;
+    const boxHeight = padTopExport + (lines.length * lineHeight) + padBottomExport;
     ctx.fillStyle = (currentStyle === 'style-portal-editorial')
       ? 'rgba(255,255,255,0.94)'
       : 'rgba(15,23,42,0.84)';
-    ctx.fillRect(45, boxTop, 990, boxHeight);
+    ctx.fillRect(45, boxTopExport, 990, boxHeight);
 
     if(currentStyle === 'style-portal-red' || currentStyle === 'style-portal-split'){
       ctx.fillStyle = '#facc15';
-      ctx.fillRect(45, boxTop + boxHeight - 8, 990, 8);
+      ctx.fillRect(45, boxTopExport + boxHeight - 8, 990, 8);
     }else if(currentStyle === 'style-portal-gold'){
       ctx.fillStyle = '#f59e0b';
-      ctx.fillRect(45, boxTop, 12, boxHeight);
+      ctx.fillRect(45, boxTopExport, 12, boxHeight);
     }else if(currentStyle === 'style-portal-editorial'){
       ctx.fillStyle = '#1e3a8a';
-      ctx.fillRect(45, boxTop, 12, boxHeight);
+      ctx.fillRect(45, boxTopExport, 12, boxHeight);
     }else if(currentStyle === 'style-portal-dark'){
       ctx.fillStyle = '#e11d48';
-      ctx.fillRect(45, boxTop, 10, boxHeight);
+      ctx.fillRect(45, boxTopExport, 10, boxHeight);
     }else if(currentStyle === 'style-portal-teal'){
       ctx.fillStyle = '#2dd4bf';
-      ctx.fillRect(45, boxTop + boxHeight - 6, 990, 6);
+      ctx.fillRect(45, boxTopExport + boxHeight - 6, 990, 6);
     }
   }else{
     ctx.shadowColor = 'rgba(0,0,0,0.92)';
@@ -678,7 +676,7 @@ async function download(){
     ctx.shadowOffsetY = 4;
   }
 
-  let y = startY;
+  let y = textStartY;
   lines.forEach(line=>{
     const lineTotalWidth = line.reduce((sum, item, i)=>sum + item.width + (i < line.length - 1 ? spaceWidth : 0), 0);
     let x = isQuoteCenter ? (1080 - lineTotalWidth) / 2 : (isBoxlessStyle ? 55 : 65);
@@ -690,6 +688,7 @@ async function download(){
     y+=lineHeight;
   });
 
+  ctx.textBaseline = 'alphabetic';
   ctx.shadowColor = 'transparent';
   ctx.shadowBlur = 0;
 
