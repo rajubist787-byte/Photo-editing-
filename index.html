@@ -380,6 +380,18 @@
           <textarea id="inHeadline" rows="3" oninput="syncTextInputs()"></textarea>
         </div>
 
+        <!-- FONT SIZE & BOLDNESS (अक्षर ठुलो सानो र मोटो) -->
+        <div class="word-color-box">
+          <div style="margin-bottom:8px;">
+            <div class="range-head"><span>अक्षरको साइज (ठुलो / सानो)</span><span id="lblFontScaleTxt">100%</span></div>
+            <input type="range" id="inFontScaleTxt" min="0.65" max="1.45" step="0.02" value="1" oninput="updateFontSlider(this.value)" />
+          </div>
+          <div>
+            <div class="range-head"><span>अक्षरको मोटाइ (Bold)</span><span id="lblFontWeightTxt">800 (मोटो)</span></div>
+            <input type="range" id="inFontWeightTxt" min="400" max="900" step="100" value="800" oninput="updateFontWeightSlider(this.value)" />
+          </div>
+        </div>
+
         <!-- WORD-BY-WORD COLOR PICKER -->
         <div class="word-color-box">
           <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -457,7 +469,11 @@
         </div>
         <div>
           <div class="range-head"><span>अक्षरको आकार</span><span id="lblFontScale">100%</span></div>
-          <input type="range" id="inFontScale" min="0.78" max="1.25" step="0.02" value="1" oninput="updateFontSlider(this.value)" />
+          <input type="range" id="inFontScale" min="0.65" max="1.45" step="0.02" value="1" oninput="updateFontSlider(this.value)" />
+        </div>
+        <div>
+          <div class="range-head"><span>अक्षरको मोटाइ (Bold)</span><span id="lblFontWeight">800 (मोटो)</span></div>
+          <input type="range" id="inFontWeight" min="400" max="900" step="100" value="800" oninput="updateFontWeightSlider(this.value)" />
         </div>
         <label style="display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:700;padding:6px 0;">
           <span>लोगो ब्याच देखाउनुहोस्</span>
@@ -823,7 +839,7 @@ addBatch([
   mk('qz_it','sports_quiz','quiz','कम्प्युटर / आईटी क्विज','सायन् डार्क टेक',"कम्प्युटरको 'मस्तिष्क' (Brain) भनेर कुन भागलाई चिनिन्छ?",{tag:'IT & COMPUTER',optA:'A. RAM',optB:'B. CPU',optC:'C. Monitor',optD:'D. Hard Disk',dateText:'कम्प्युटर आधारभूत ज्ञान',accent:'#06b6d4',bg1:'#051821',bg2:'#0a2e3d',art:'woman_smile'}),
 ]);
 
-// --- 4. CANVAS RENDERING ENGINE WITH WORD-BY-WORD COLOR SUPPORT ---
+// --- 4. CANVAS RENDERING ENGINE WITH WORD-BY-WORD COLOR & FONT WEIGHT SUPPORT ---
 function drawCoverImage(ctx, img, x, y, w, h, tf = { x: 0, y: 0, s: 1 }) {
   if (!img) return;
   const iw = img.naturalWidth || img.width || 640;
@@ -863,9 +879,9 @@ function buildColoredLines(ctx, text, maxW, maxLines, wordColors) {
   return lines.slice(0, maxLines);
 }
 
-function drawTextBlock(ctx, text, cx, y, maxW, fontSize, lineH, defaultColor, align = 'center', maxLines = 4, shadow = false, wordColors = null) {
+function drawTextBlock(ctx, text, cx, y, maxW, fontSize, lineH, defaultColor, align = 'center', maxLines = 4, shadow = false, wordColors = null, fontWeight = 800) {
   ctx.save();
-  ctx.font = `800 ${fontSize}px "Noto Sans Devanagari", system-ui, sans-serif`;
+  ctx.font = `${fontWeight} ${fontSize}px "Noto Sans Devanagari", system-ui, sans-serif`;
   ctx.textBaseline = 'top';
   if (shadow) { ctx.shadowColor = 'rgba(0,0,0,0.78)'; ctx.shadowBlur = fontSize * 0.26; ctx.shadowOffsetY = 2; }
   const lines = buildColoredLines(ctx, text, maxW, maxLines, wordColors);
@@ -943,6 +959,7 @@ function renderCardToCanvas(canvas, d, targetW, targetH) {
   const tf1 = d.transforms[1] || { x: 0, y: 0, s: 1 };
   const tf2 = d.transforms[2] || { x: 0, y: 0, s: 1 };
   const wc = d.wordColors || {};
+  const fw = d.fontWeight || 800;
   const layout = d.tpl.layout;
 
   const bgG = ctx.createLinearGradient(0, 0, 0, H);
@@ -958,7 +975,7 @@ function renderCardToCanvas(canvas, d, targetW, targetH) {
     drawPill(ctx, d.bannerTag, 16 * s, 16 * s, d.accent, '#fff', s);
     drawMonogram(ctx, d, W - 42 * s, 14 * s, s * 0.92);
     drawQuoteMarks(ctx, W / 2, 42 * s, d.accent, s * 0.9);
-    drawTextBlock(ctx, d.headline, W / 2, 74 * s, W - 36 * s, 19.5 * s * d.fontScale, 25.5 * s * d.fontScale, d.tpl.textColor, 'center', 4, true, wc);
+    drawTextBlock(ctx, d.headline, W / 2, 74 * s, W - 36 * s, 19.5 * s * d.fontScale, 25.5 * s * d.fontScale, d.tpl.textColor, 'center', 4, true, wc, fw);
     if (d.authorName) {
       drawPill(ctx, `${d.authorName}${d.authorRole ? ' • ' + d.authorRole : ''}`, W / 2, H - 38 * s, 'rgba(0,0,0,0.78)', d.tpl.secAccent, s * 0.92, true);
     }
@@ -971,7 +988,7 @@ function renderCardToCanvas(canvas, d, targetW, targetH) {
     drawMonogram(ctx, d, tX + 14 * s, 16 * s, s * 0.85);
     drawPill(ctx, d.bannerTag, tX + 46 * s, 17 * s, d.accent + '30', d.accent, s * 0.82);
     drawQuoteMarks(ctx, tX + 26 * s, 56 * s, d.accent, s * 0.85);
-    drawTextBlock(ctx, d.headline, tX + 14 * s, 94 * s, tw - 28 * s, 17.5 * s * d.fontScale, 23.5 * s * d.fontScale, d.tpl.textColor, 'left', 6, d.tpl.isDark, wc);
+    drawTextBlock(ctx, d.headline, tX + 14 * s, 94 * s, tw - 28 * s, 17.5 * s * d.fontScale, 23.5 * s * d.fontScale, d.tpl.textColor, 'left', 6, d.tpl.isDark, wc, fw);
     ctx.fillStyle = d.accent; ctx.fillRect(tX + 14 * s, H - 64 * s, tw * 0.45, 3 * s);
     drawTextBlock(ctx, d.authorName || d.dateText, tX + 14 * s, H - 52 * s, tw - 28 * s, 12.5 * s, 16 * s, d.tpl.textColor, 'left', 1);
     drawTextBlock(ctx, d.authorRole, tX + 14 * s, H - 32 * s, tw - 28 * s, 10.5 * s, 14 * s, d.tpl.muted, 'left', 1);
@@ -985,10 +1002,10 @@ function renderCardToCanvas(canvas, d, targetW, targetH) {
     ctx.strokeStyle = d.accent; ctx.lineWidth = 2 * s; roundRect(ctx, bx, by, bw, bh, 14 * s); ctx.stroke();
     drawPill(ctx, d.bannerTag, W / 2, by + 16 * s, d.accent, '#fff', s * 0.9, true);
     drawQuoteMarks(ctx, W / 2, by + 44 * s, d.accent, s * 0.85);
-    drawTextBlock(ctx, d.headline, W / 2, by + 76 * s, bw - 30 * s, 18.5 * s * d.fontScale, 24.5 * s * d.fontScale, d.tpl.textColor, 'center', 4, false, wc);
+    drawTextBlock(ctx, d.headline, W / 2, by + 76 * s, bw - 30 * s, 18.5 * s * d.fontScale, 24.5 * s * d.fontScale, d.tpl.textColor, 'center', 4, false, wc, fw);
     if (d.authorName) drawTextBlock(ctx, d.authorName, W / 2, by + bh - 38 * s, bw - 30 * s, 13 * s, 17 * s, d.tpl.secAccent, 'center', 1);
   } else if (layout === 'dual_band') {
-    drawTextBlock(ctx, d.headline, W / 2, 34 * s, W - 36 * s, 17.5 * s * d.fontScale, 23 * s * d.fontScale, d.tpl.textColor, 'center', 4, false, wc);
+    drawTextBlock(ctx, d.headline, W / 2, 34 * s, W - 36 * s, 17.5 * s * d.fontScale, 23 * s * d.fontScale, d.tpl.textColor, 'center', 4, false, wc, fw);
     const py = H * 0.36, ph = H * 0.45;
     ctx.save(); roundRect(ctx, 14 * s, py, W - 28 * s, ph, 8 * s); ctx.clip();
     drawCoverImage(ctx, img0, 14 * s, py, W - 28 * s, ph, tf0); ctx.restore();
@@ -1005,12 +1022,12 @@ function renderCardToCanvas(canvas, d, targetW, targetH) {
     ctx.fillStyle = d.accent; ctx.fillRect(0, ph, W / 2, 2.5 * s);
     ctx.fillStyle = d.tpl.secAccent; ctx.fillRect(W / 2, ph, W / 2, 2.5 * s);
     drawPill(ctx, d.bannerTag, W / 2, ph - 14 * s, d.accent, '#fff', s * 1.15, true);
-    drawTextBlock(ctx, d.headline, W / 2, ph + 28 * s, W - 36 * s, 19.5 * s * d.fontScale, 25.5 * s * d.fontScale, d.tpl.textColor, 'center', 4, false, wc);
+    drawTextBlock(ctx, d.headline, W / 2, ph + 28 * s, W - 36 * s, 19.5 * s * d.fontScale, 25.5 * s * d.fontScale, d.tpl.textColor, 'center', 4, false, wc, fw);
   } else if (layout === 'top_text_photo') {
     const th = H * 0.42;
     drawPill(ctx, d.bannerTag, 16 * s, 14 * s, d.accent, '#fff', s * 0.9);
     drawMonogram(ctx, d, W - 96 * s, 14 * s, s * 0.85, true, d.tpl.textColor);
-    drawTextBlock(ctx, d.headline, W / 2, 48 * s, W - 34 * s, 18.5 * s * d.fontScale, 24.5 * s * d.fontScale, d.tpl.textColor, 'center', 4, false, wc);
+    drawTextBlock(ctx, d.headline, W / 2, 48 * s, W - 34 * s, 18.5 * s * d.fontScale, 24.5 * s * d.fontScale, d.tpl.textColor, 'center', 4, false, wc, fw);
     ctx.fillStyle = d.accent; ctx.fillRect(0, th, W, 4 * s);
     drawCoverImage(ctx, img0, 0, th + 4 * s, W, H - th - 4 * s, tf0);
   } else if (layout === 'inset_frame') {
@@ -1021,7 +1038,7 @@ function renderCardToCanvas(canvas, d, targetW, targetH) {
     ctx.save(); roundRect(ctx, 14 * s, fy, W - 28 * s, fh, 12 * s); ctx.clip();
     drawCoverImage(ctx, img0, 14 * s, fy, W - 28 * s, fh, tf0); ctx.restore();
     ctx.strokeStyle = d.tpl.secAccent; ctx.lineWidth = 2 * s; roundRect(ctx, 14 * s, fy, W - 28 * s, fh, 12 * s); ctx.stroke();
-    drawTextBlock(ctx, d.headline, W / 2, fy + fh + 16 * s, W - 34 * s, 18 * s * d.fontScale, 24 * s * d.fontScale, d.tpl.textColor, 'center', 4, false, wc);
+    drawTextBlock(ctx, d.headline, W / 2, fy + fh + 16 * s, W - 34 * s, 18 * s * d.fontScale, 24 * s * d.fontScale, d.tpl.textColor, 'center', 4, false, wc, fw);
     if (d.authorName || d.dateText) drawTextBlock(ctx, d.authorName || d.dateText, W / 2, H - 30 * s, W - 34 * s, 12 * s, 15 * s, d.tpl.secAccent, 'center', 1);
   } else if (layout === 'circle') {
     ctx.strokeStyle = d.accent; ctx.lineWidth = 3 * s; ctx.strokeRect(1.5 * s, 1.5 * s, W - 3 * s, H - 3 * s);
@@ -1031,7 +1048,7 @@ function renderCardToCanvas(canvas, d, targetW, targetH) {
     ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.clip();
     drawCoverImage(ctx, img0, cx - r, cy - r, r * 2, r * 2, tf0); ctx.restore();
     ctx.strokeStyle = d.tpl.secAccent; ctx.lineWidth = 4 * s; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
-    drawTextBlock(ctx, d.headline, W / 2, cy + r + 16 * s, W - 36 * s, 17.5 * s * d.fontScale, 23 * s * d.fontScale, d.tpl.textColor, 'center', 4, false, wc);
+    drawTextBlock(ctx, d.headline, W / 2, cy + r + 16 * s, W - 36 * s, 17.5 * s * d.fontScale, 23 * s * d.fontScale, d.tpl.textColor, 'center', 4, false, wc, fw);
     if (d.authorName) drawTextBlock(ctx, d.authorName, W / 2, H - 34 * s, W - 36 * s, 14 * s, 18 * s, d.tpl.secAccent, 'center', 1);
   } else if (layout === 'arch') {
     drawPill(ctx, d.bannerTag, 16 * s, 16 * s, d.accent, '#fff', s * 0.9);
@@ -1044,7 +1061,7 @@ function renderCardToCanvas(canvas, d, targetW, targetH) {
     ctx.strokeStyle = d.tpl.secAccent; ctx.lineWidth = 2.5 * s;
     ctx.beginPath(); ctx.moveTo(ax, ay + aw / 2); ctx.arc(W / 2, ay + aw / 2, aw / 2, Math.PI, 0);
     ctx.lineTo(ax + aw, ay + ah); ctx.lineTo(ax, ay + ah); ctx.closePath(); ctx.stroke();
-    drawTextBlock(ctx, d.headline, W / 2, ay + ah + 14 * s, W - 36 * s, 18 * s * d.fontScale, 23.5 * s * d.fontScale, d.tpl.textColor, 'center', 4, false, wc);
+    drawTextBlock(ctx, d.headline, W / 2, ay + ah + 14 * s, W - 36 * s, 18 * s * d.fontScale, 23.5 * s * d.fontScale, d.tpl.textColor, 'center', 4, false, wc, fw);
     if (d.authorName) drawTextBlock(ctx, '— ' + d.authorName, W / 2, H - 30 * s, W - 36 * s, 12.5 * s, 16 * s, d.tpl.secAccent, 'center', 1);
   } else if (layout === 'dual_split') {
     const ph = H * 0.65;
@@ -1054,7 +1071,7 @@ function renderCardToCanvas(canvas, d, targetW, targetH) {
     g.addColorStop(0, 'transparent'); g.addColorStop(0.35, d.tpl.bg1); g.addColorStop(1, d.tpl.bg1);
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     drawPill(ctx, d.bannerTag, W / 2, ph - 14 * s, d.accent, '#fff', s, true);
-    drawTextBlock(ctx, d.headline, W / 2, ph + 18 * s, W - 32 * s, 18.5 * s * d.fontScale, 24 * s * d.fontScale, '#fff', 'center', 3, true, wc);
+    drawTextBlock(ctx, d.headline, W / 2, ph + 18 * s, W - 32 * s, 18.5 * s * d.fontScale, 24 * s * d.fontScale, '#fff', 'center', 3, true, wc, fw);
     drawMonogram(ctx, d, W / 2 - 40 * s, H - 34 * s, s * 0.85, true, '#fff');
   } else if (layout === 'triple_collage') {
     const ph = H * 0.69, pw = W / 3;
@@ -1065,7 +1082,7 @@ function renderCardToCanvas(canvas, d, targetW, targetH) {
     g.addColorStop(0, 'transparent'); g.addColorStop(0.35, '#000'); g.addColorStop(1, '#000');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     drawPill(ctx, d.bannerTag, W / 2, ph - 15 * s, d.accent, '#fff', s, true);
-    drawTextBlock(ctx, d.headline, W / 2, ph + 16 * s, W - 30 * s, 18 * s * d.fontScale, 23.5 * s * d.fontScale, '#fff', 'center', 3, true, wc);
+    drawTextBlock(ctx, d.headline, W / 2, ph + 16 * s, W - 30 * s, 18 * s * d.fontScale, 23.5 * s * d.fontScale, '#fff', 'center', 3, true, wc, fw);
     drawMonogram(ctx, d, W / 2 - 38 * s, H - 34 * s, s * 0.82, true, '#fff');
   } else if (layout === 'broadcast_ticker') {
     drawCoverImage(ctx, img0, 0, 0, W, H, tf0);
@@ -1078,7 +1095,7 @@ function renderCardToCanvas(canvas, d, targetW, targetH) {
     drawPill(ctx, '● ' + (d.bannerTag || 'LIVE'), 16 * s, by - 22 * s, d.accent, '#fff', s);
     ctx.fillStyle = 'rgba(7,12,22,0.92)'; ctx.fillRect(0, by, W, bh - 5 * s);
     ctx.fillStyle = d.tpl.secAccent; ctx.fillRect(0, H - 5 * s, W, 5 * s);
-    drawTextBlock(ctx, d.headline, 16 * s, by + 12 * s, W - 32 * s, 19 * s * d.fontScale, 25 * s * d.fontScale, '#fff', 'left', 4, false, wc);
+    drawTextBlock(ctx, d.headline, 16 * s, by + 12 * s, W - 32 * s, 19 * s * d.fontScale, 25 * s * d.fontScale, '#fff', 'left', 4, false, wc, fw);
   } else if (layout === 'mag_spine') {
     drawCoverImage(ctx, img0, 0, 0, W, H, tf0);
     const g = ctx.createLinearGradient(0, H * 0.45, 0, H);
@@ -1088,7 +1105,7 @@ function renderCardToCanvas(canvas, d, targetW, targetH) {
     drawPill(ctx, d.bannerTag, 20 * s, 15 * s, d.accent, '#fff', s * 0.92);
     drawMonogram(ctx, d, W - 42 * s, 14 * s, s * 0.9);
     if (d.dateText) drawTextBlock(ctx, d.dateText, 20 * s, H * 0.65, W - 36 * s, 11.5 * s, 15 * s, d.tpl.secAccent, 'left', 1);
-    drawTextBlock(ctx, d.headline, 20 * s, H * 0.70, W - 36 * s, 19 * s * d.fontScale, 25 * s * d.fontScale, '#fff', 'left', 4, true, wc);
+    drawTextBlock(ctx, d.headline, 20 * s, H * 0.70, W - 36 * s, 19 * s * d.fontScale, 25 * s * d.fontScale, '#fff', 'left', 4, true, wc, fw);
     if (d.authorName) drawTextBlock(ctx, d.authorName, 20 * s, H - 28 * s, W - 36 * s, 11 * s, 14 * s, d.tpl.secAccent, 'left', 1);
   } else if (layout === 'quiz') {
     ctx.strokeStyle = d.accent; ctx.lineWidth = 3 * s; ctx.strokeRect(1.5 * s, 1.5 * s, W - 3 * s, H - 3 * s);
@@ -1097,7 +1114,7 @@ function renderCardToCanvas(canvas, d, targetW, targetH) {
     const py = 46 * s, ph = 92 * s;
     ctx.save(); roundRect(ctx, 14 * s, py, W - 28 * s, ph, 8 * s); ctx.clip();
     drawCoverImage(ctx, img0, 14 * s, py, W - 28 * s, ph, tf0); ctx.restore();
-    drawTextBlock(ctx, d.headline, W / 2, py + ph + 12 * s, W - 30 * s, 17 * s * d.fontScale, 22 * s * d.fontScale, d.tpl.textColor, 'center', 3, false, wc);
+    drawTextBlock(ctx, d.headline, W / 2, py + ph + 12 * s, W - 30 * s, 17 * s * d.fontScale, 22 * s * d.fontScale, d.tpl.textColor, 'center', 3, false, wc, fw);
     const oy = py + ph + 86 * s, bw = (W - 36 * s) / 2, bh = 32 * s;
     [d.optA, d.optB, d.optC, d.optD].forEach((op, idx) => {
       const col = idx % 2, row = Math.floor(idx / 2);
@@ -1121,16 +1138,16 @@ function renderCardToCanvas(canvas, d, targetW, targetH) {
     drawTextBlock(ctx, d.scoreLeft, 24 * s, sy + 11 * s, W * 0.38, 14 * s, 18 * s, '#fff', 'left', 1);
     drawPill(ctx, 'VS', W / 2, sy + 8 * s, d.accent, '#fff', s * 0.9, true);
     drawTextBlock(ctx, d.scoreRight, W - 24 * s, sy + 11 * s, W * 0.38, 14 * s, 18 * s, d.tpl.secAccent, 'right', 1);
-    drawTextBlock(ctx, d.headline, W / 2, sy + 50 * s, W - 34 * s, 18 * s * d.fontScale, 24 * s * d.fontScale, '#fff', 'center', 3, true, wc);
+    drawTextBlock(ctx, d.headline, W / 2, sy + 50 * s, W - 34 * s, 18 * s * d.fontScale, 24 * s * d.fontScale, '#fff', 'center', 3, true, wc, fw);
   } else if (layout === 'medallion') {
     ctx.strokeStyle = d.tpl.secAccent; ctx.lineWidth = 2.5 * s; roundRect(ctx, 10 * s, 10 * s, W - 20 * s, H - 20 * s, 10 * s); ctx.stroke();
     drawPill(ctx, d.bannerTag, 22 * s, 22 * s, d.accent, '#fff', s * 0.9);
     drawMonogram(ctx, d, W - 102 * s, 20 * s, s * 0.85, true, d.tpl.textColor);
-    const fw = W * 0.78, fx = (W - fw) / 2, fy = 56 * s, fh = H * 0.45;
-    ctx.save(); roundRect(ctx, fx, fy, fw, fh, 16 * s); ctx.clip();
-    drawCoverImage(ctx, img0, fx, fy, fw, fh, tf0); ctx.restore();
-    ctx.strokeStyle = d.tpl.secAccent; ctx.lineWidth = 2.5 * s; roundRect(ctx, fx, fy, fw, fh, 16 * s); ctx.stroke();
-    drawTextBlock(ctx, d.headline, W / 2, fy + fh + 16 * s, W - 44 * s, 17.5 * s * d.fontScale, 23 * s * d.fontScale, d.tpl.textColor, 'center', 4, false, wc);
+    const fwBox = W * 0.78, fx = (W - fwBox) / 2, fy = 56 * s, fh = H * 0.45;
+    ctx.save(); roundRect(ctx, fx, fy, fwBox, fh, 16 * s); ctx.clip();
+    drawCoverImage(ctx, img0, fx, fy, fwBox, fh, tf0); ctx.restore();
+    ctx.strokeStyle = d.tpl.secAccent; ctx.lineWidth = 2.5 * s; roundRect(ctx, fx, fy, fwBox, fh, 16 * s); ctx.stroke();
+    drawTextBlock(ctx, d.headline, W / 2, fy + fh + 16 * s, W - 44 * s, 17.5 * s * d.fontScale, 23 * s * d.fontScale, d.tpl.textColor, 'center', 4, false, wc, fw);
     if (d.authorName) drawTextBlock(ctx, d.authorName, W / 2, H - 38 * s, W - 44 * s, 13 * s, 16 * s, d.tpl.secAccent, 'center', 1);
   } else if (layout === 'light_date') {
     drawCoverImage(ctx, img0, 0, 0, W, H, tf0);
@@ -1139,7 +1156,7 @@ function renderCardToCanvas(canvas, d, targetW, targetH) {
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     drawMonogram(ctx, d, 16 * s, 16 * s, s);
     drawPill(ctx, d.dateText, W / 2, H * 0.62, d.accent, '#fff', s * 0.95, true);
-    drawTextBlock(ctx, d.headline, W / 2, H * 0.69, W - 38 * s, 19.5 * s * d.fontScale, 25.5 * s * d.fontScale, '#0a0c10', 'center', 4, false, wc);
+    drawTextBlock(ctx, d.headline, W / 2, H * 0.69, W - 38 * s, 19.5 * s * d.fontScale, 25.5 * s * d.fontScale, '#0a0c10', 'center', 4, false, wc, fw);
     if (d.showCta) drawTextBlock(ctx, `${d.ctaPrefix} ➔ ${d.ctaHighlight}`, W / 2, H - 28 * s, W - 36 * s, 11.5 * s, 14 * s, d.accent, 'center', 1);
   } else {
     drawCoverImage(ctx, img0, 0, 0, W, H, tf0);
@@ -1159,7 +1176,7 @@ function renderCardToCanvas(canvas, d, targetW, targetH) {
     const isLeft = d.tpl.align === 'left';
     const tx = isLeft ? 19 * s : W / 2;
     const tMaxW = W - 38 * s;
-    drawTextBlock(ctx, d.headline, tx, ty, tMaxW, 19.5 * s * d.fontScale, 25.5 * s * d.fontScale, '#fff', isLeft ? 'left' : 'center', 4, true, wc);
+    drawTextBlock(ctx, d.headline, tx, ty, tMaxW, 19.5 * s * d.fontScale, 25.5 * s * d.fontScale, '#fff', isLeft ? 'left' : 'center', 4, true, wc, fw);
     ctx.fillStyle = d.accent; ctx.fillRect(W * 0.30, H - 54 * s, W * 0.14, 3 * s);
     ctx.fillStyle = d.tpl.secAccent; ctx.fillRect(W * 0.44, H - 54 * s, W * 0.26, 3 * s);
     if (d.authorName) {
@@ -1180,7 +1197,7 @@ function makeDraftFromTemplate(tpl) {
     brandName: brandSettings.brandName, monogram: brandSettings.monogram,
     ctaPrefix: brandSettings.ctaPrefix, ctaHighlight: brandSettings.ctaHighlight,
     accent: tpl.accent || brandSettings.accent,
-    fontScale: 1.0, fade: tpl.fade, ratio: '4:5',
+    fontScale: 1.0, fontWeight: 800, fade: tpl.fade, ratio: '4:5',
     showBadge: true, showCta: tpl.supportsCta,
     wordColors: {},
     images: Array(tpl.slots).fill(null),
@@ -1375,7 +1392,8 @@ function openEditor(tpl) {
   document.getElementById('inCtaHighlight').value = draft.ctaHighlight;
   document.getElementById('inBrandName').value = draft.brandName;
   document.getElementById('inMonogram').value = draft.monogram;
-  document.getElementById('inFontScale').value = draft.fontScale;
+  updateFontSlider(draft.fontScale);
+  updateFontWeightSlider(draft.fontWeight);
   document.getElementById('inFade').value = Math.max(0.2, draft.fade);
   document.getElementById('inZoom').value = 1;
   document.getElementById('inShowBadge').checked = draft.showBadge;
@@ -1499,7 +1517,29 @@ function updateFadeSlider(v) {
 }
 function updateFontSlider(v) {
   draft.fontScale = parseFloat(v);
-  document.getElementById('lblFontScale').textContent = Math.round(v * 100) + '%';
+  const pct = Math.round(v * 100) + '%';
+  document.getElementById('lblFontScale').textContent = pct;
+  document.getElementById('lblFontScaleTxt').textContent = pct;
+  document.getElementById('inFontScale').value = v;
+  document.getElementById('inFontScaleTxt').value = v;
+  renderLive();
+}
+function updateFontWeightSlider(v) {
+  const w = parseInt(v, 10);
+  draft.fontWeight = w;
+  const labels = {
+    400: '400 (सामान्य)',
+    500: '500 (मध्यम)',
+    600: '600 (अर्ध-मोटो)',
+    700: '700 (मोटो)',
+    800: '800 (अति मोटो)',
+    900: '900 (धेरै मोटो)'
+  };
+  const txt = labels[w] || String(w);
+  document.getElementById('lblFontWeight').textContent = txt;
+  document.getElementById('lblFontWeightTxt').textContent = txt;
+  document.getElementById('inFontWeight').value = w;
+  document.getElementById('inFontWeightTxt').value = w;
   renderLive();
 }
 
