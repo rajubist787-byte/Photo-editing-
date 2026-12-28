@@ -39,19 +39,25 @@
     display: flex; align-items: center; justify-content: space-between;
     padding: 10px 14px; gap: 8px;
   }
-  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .brand-badge {
     width: 38px; height: 38px; border-radius: 8px;
     background: linear-gradient(135deg, var(--crimson), #c41628);
     display: flex; align-items: center; justify-content: center;
     font-weight: 800; font-size: 21px; color: #fff; flex-shrink: 0;
   }
-  .brand-title { font-size: 18px; font-weight: 800; line-height: 1.15; }
-  .brand-sub { font-size: 11px; color: var(--muted); }
+  .brand-title { font-size: 17px; font-weight: 800; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .top-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
   .count-pill {
     background: rgba(229,34,54,0.18); color: #ff8c97;
     border: 1px solid rgba(229,34,54,0.4); border-radius: 999px;
     padding: 4px 10px; font-size: 11px; font-weight: 700; white-space: nowrap;
+  }
+  .lang-btn {
+    background: var(--surface2); border: 1px solid var(--gold); color: var(--gold);
+    border-radius: 999px; padding: 5px 10px; font-size: 11.5px; font-weight: 800;
+    cursor: pointer; white-space: nowrap;
   }
 
   .accent-line { display: flex; height: 3px; width: 100%; }
@@ -140,12 +146,12 @@
   .editor-top-left, .editor-top-right { display: flex; align-items: center; gap: 6px; }
   .ratio-btn {
     background: var(--surface2); border: 1px solid var(--border); color: var(--text);
-    border-radius: 10px; padding: 0 12px; height: 40px; font-size: 13px; font-weight: 700; cursor: pointer;
+    border-radius: 10px; padding: 0 11px; height: 40px; font-size: 13px; font-weight: 700; cursor: pointer;
   }
   .editor-body { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
 
   .stage {
-    flex: 0 0 45%; display: flex; align-items: center; justify-content: center;
+    flex: 0 0 43%; display: flex; align-items: center; justify-content: center;
     padding: 12px; background: radial-gradient(circle at center, #1b1e26, var(--bg));
     overflow: hidden; position: relative;
   }
@@ -166,12 +172,12 @@
     display: flex; flex-direction: column; min-height: 0;
   }
   .panel-tabs {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
     padding: 6px 8px; border-bottom: 1px solid var(--border); flex-shrink: 0;
   }
   .ptab {
     border: none; background: transparent; color: var(--muted); border-radius: 10px;
-    padding: 7px 4px; font-size: 12px; font-weight: 700; cursor: pointer;
+    padding: 7px 3px; font-size: 11px; font-weight: 700; cursor: pointer;
     display: flex; flex-direction: column; align-items: center; gap: 2px;
   }
   .ptab.active { background: rgba(229,34,54,0.18); color: #fff; }
@@ -183,41 +189,33 @@
   .tab-pane { display: none; flex-direction: column; gap: 13px; }
   .tab-pane.active { display: flex; }
 
+  .tpl-switcher-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+    gap: 8px;
+  }
+  .tpl-mini {
+    background: var(--surface2); border: 1.5px solid var(--border);
+    border-radius: 10px; overflow: hidden; cursor: pointer; text-align: left; padding: 0;
+  }
+  .tpl-mini.active { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(255,184,0,0.25); }
+  .tpl-mini canvas { width: 100%; height: auto; display: block; background: #000; }
+  .tpl-mini-label { padding: 5px 6px; font-size: 10.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
   .field-label {
     font-size: 12px; font-weight: 700; color: var(--text);
     margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center;
   }
   .field-label span.val { color: var(--muted); font-weight: 600; }
 
-  /* Inline Word Color Box */
   .color-box {
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 11px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 11px; display: flex; flex-direction: column; gap: 10px;
   }
-  .word-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    max-height: 120px;
-    overflow-y: auto;
-  }
+  .word-chips { display: flex; flex-wrap: wrap; gap: 6px; max-height: 120px; overflow-y: auto; }
   .word-chip {
-    border: 1.5px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
-    border-radius: 8px;
-    padding: 5px 9px;
-    font-size: 12.5px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: transform 0.1s;
+    border: 1.5px solid var(--border); background: var(--surface); color: var(--text);
+    border-radius: 8px; padding: 5px 9px; font-size: 12.5px; font-weight: 700; cursor: pointer;
   }
-  .word-chip:active { transform: scale(0.95); }
   .helper-note { font-size: 11px; color: var(--muted); line-height: 1.4; }
 
   input[type="text"], textarea {
@@ -304,7 +302,7 @@
   @media (min-width: 820px) {
     .editor-body { flex-direction: row; }
     .stage { flex: 1; height: 100%; padding: 26px; }
-    .panel { width: 430px; flex: none; border-top: none; border-left: 1px solid var(--border); height: 100%; }
+    .panel { width: 440px; flex: none; border-top: none; border-left: 1px solid var(--border); height: 100%; }
     .modal-backdrop { align-items: center; }
     .modal { border-radius: 20px; }
   }
@@ -318,11 +316,14 @@
     <div class="brand">
       <div class="brand-badge">अ</div>
       <div>
-        <div class="brand-title">समाचार कार्ड</div>
-        <div class="brand-sub">फोटो, अक्षर रङ, फन्ट र लोगो सबै फेर्न मिल्ने</div>
+        <div class="brand-title" id="brandTitle">समाचार कार्ड</div>
+        <div class="brand-sub" id="brandSub">फोटो, अक्षर रङ, फन्ट र लोगो सबै फेर्न मिल्ने</div>
       </div>
     </div>
-    <span class="count-pill" id="tplCountPill">26 टेम्प्लेट</span>
+    <div class="top-right">
+      <button class="lang-btn" id="langBtnHome" onclick="toggleLanguage()">English</button>
+      <span class="count-pill" id="tplCountPill">26 टेम्प्लेट</span>
+    </div>
   </header>
   <div class="accent-line"><div class="left"></div><div class="right"></div></div>
 
@@ -333,7 +334,7 @@
 
   <div id="draftsPane" style="display:none;">
     <div style="padding:14px 16px 4px;">
-      <div style="font-size:20px;font-weight:800;">मेरा सेभ कार्डहरू</div>
+      <div id="draftsTitle" style="font-size:20px;font-weight:800;">मेरा सेभ कार्डहरू</div>
       <div id="draftsCount" style="font-size:13px;color:var(--muted);">0 वटा सुरक्षित डिजाइन</div>
     </div>
     <div id="draftsContainer"></div>
@@ -342,7 +343,7 @@
   <nav class="bottom-nav">
     <button class="nav-btn active" id="navTemplatesBtn" onclick="switchHomeTab('templates')">
       <span>🎨</span>
-      <span>टेम्प्लेट</span>
+      <span id="navTemplatesLabel">टेम्प्लेट</span>
     </button>
     <button class="nav-btn" id="navDraftsBtn" onclick="switchHomeTab('drafts')">
       <span>🔖</span>
@@ -358,83 +359,94 @@
       <div class="editor-top-left">
         <button class="btn btn-icon" onclick="closeEditor()" title="फिर्ता">←</button>
         <button class="ratio-btn" id="ratioBtn" onclick="cycleRatio()">4:5</button>
+        <button class="lang-btn" id="langBtnEditor" onclick="toggleLanguage()">EN</button>
       </div>
       <div class="editor-top-right">
         <button class="btn btn-icon" id="undoBtn" onclick="undo()" title="अनडू">↩</button>
         <button class="btn btn-icon" onclick="resetToOriginal()" title="रिसेट">↻</button>
         <button class="btn btn-icon" onclick="saveCurrentDraft()" title="ड्राफ्ट सेभ">🔖</button>
-        <button class="btn btn-primary" onclick="openExportModal()">सेभ</button>
+        <button class="btn btn-primary" id="saveTopBtn" onclick="openExportModal()">सेभ</button>
       </div>
     </div>
 
     <div class="editor-body">
       <div class="stage">
         <canvas id="previewCanvas" width="1080" height="1350"></canvas>
-        <div class="stage-hint">फोटो सार्न तानेर र जुम गर्न स्क्रोल गर्नुहोस्</div>
+        <div class="stage-hint" id="stageHint">फोटो सार्न तानेर र जुम गर्न स्क्रोल गर्नुहोस्</div>
       </div>
 
       <div class="panel">
         <div class="panel-tabs">
-          <button class="ptab active" data-tab="text" onclick="selectEditorTab('text')"><span>𝐓</span><span>टेक्स्ट</span></button>
-          <button class="ptab" data-tab="photo" onclick="selectEditorTab('photo')"><span>🖼</span><span>फोटो</span></button>
-          <button class="ptab" data-tab="style" onclick="selectEditorTab('style')"><span>🎨</span><span>डिजाइन</span></button>
-          <button class="ptab" data-tab="logo" onclick="selectEditorTab('logo')"><span>🏷</span><span>लोगो</span></button>
+          <button class="ptab active" data-tab="templates" onclick="selectEditorTab('templates')"><span>🧩</span><span id="tabLblTemplates">टेम्प्लेट</span></button>
+          <button class="ptab" data-tab="text" onclick="selectEditorTab('text')"><span>𝐓</span><span id="tabLblText">टेक्स्ट</span></button>
+          <button class="ptab" data-tab="photo" onclick="selectEditorTab('photo')"><span>🖼</span><span id="tabLblPhoto">फोटो</span></button>
+          <button class="ptab" data-tab="style" onclick="selectEditorTab('style')"><span>🎨</span><span id="tabLblStyle">डिजाइन</span></button>
+          <button class="ptab" data-tab="logo" onclick="selectEditorTab('logo')"><span>🏷</span><span id="tabLblLogo">लोगो</span></button>
         </div>
 
         <div class="panel-content">
+          <!-- TEMPLATE SWITCHER TAB -->
+          <div class="tab-pane active" id="tab-templates">
+            <div class="toggle-row">
+              <span id="lblKeepContent">हालको टेक्स्ट र फोटो जोगाएर चेन्ज</span>
+              <label class="switch"><input type="checkbox" id="chkKeepContent" checked /><span class="slider-sw"></span></label>
+            </div>
+            <div class="helper-note" id="tplSwitchHint">कुनै पनि टेम्प्लेटमा ट्याप गरेर तुरुन्तै डिजाइन बदल्नुहोस्।</div>
+            <div class="tpl-switcher-grid" id="editorTplGrid"></div>
+          </div>
+
           <!-- TEXT TAB -->
-          <div class="tab-pane active" id="tab-text">
+          <div class="tab-pane" id="tab-text">
             <div>
-              <div class="field-label">मुख्य हेडलाइन / उद्धरण</div>
+              <div class="field-label" id="lblHeadline">मुख्य हेडलाइन / उद्धरण</div>
               <textarea id="inpHeadline" rows="3" placeholder="यहाँ समाचार वा उद्धरण लेख्नुहोस्..."></textarea>
             </div>
 
-            <!-- INDIVIDUAL WORD COLOR SYSTEM -->
             <div class="color-box">
               <div class="field-label" style="margin:0;">
-                <span>🌈 अक्षर / शब्दमा अलग रङ लगाउनुहोस्</span>
-                <button class="btn btn-outline btn-sm" onclick="clearAllWordColors()">सबै हटाउनुहोस्</button>
+                <span id="lblWordColor">🌈 अक्षर / शब्दमा अलग रङ लगाउनुहोस्</span>
+                <button class="btn btn-outline btn-sm" id="btnClearWordColors" onclick="clearAllWordColors()">सबै हटाउनुहोस्</button>
               </div>
-              <div class="helper-note">
+              <div class="helper-note" id="lblWordHelp">
                 पहिले रङ छान्नुहोस्, अनि तलको शब्दमा ट्याप गर्नुहोस् — त्यो शब्द मात्र रंगीन हुन्छ!
               </div>
               <div class="swatches" id="activeWordColorSwatches"></div>
               <div class="row2">
-                <button class="btn btn-primary btn-sm" onclick="applyColorToSelection()">✦ छानेको टेक्स्टमा रङ</button>
+                <button class="btn btn-primary btn-sm" id="btnApplySelection" onclick="applyColorToSelection()">✦ छानेको टेक्स्टमा रङ</button>
                 <button class="btn btn-outline btn-sm" onclick="toggleHighlightBgMode()" id="btnHighlightMode">ब्याकग्राउन्ड हाइलाइट: बन्द</button>
               </div>
               <div class="word-chips" id="wordChips"></div>
             </div>
 
             <div class="toggle-row">
-              <span>माथि ट्याग (ब्रेकिङ / विशेष)</span>
+              <span id="lblTagToggle">माथि ट्याग (ब्रेकिङ / विशेष)</span>
               <label class="switch"><input type="checkbox" id="chkTag" /><span class="slider-sw"></span></label>
             </div>
             <div id="tagFields" style="display:none;flex-direction:column;gap:10px;">
               <input type="text" id="inpTagText" placeholder="ब्रेकिङ न्युज" />
               <div>
-                <div class="field-label">ट्याग रङ</div>
+                <div class="field-label" id="lblTagColor">ट्याग रङ</div>
                 <div class="swatches" id="tagColorSwatches"></div>
               </div>
             </div>
 
             <div class="toggle-row">
-              <span>ठूलो उद्धरण चिन्ह ( “ )</span>
+              <span id="lblQuoteToggle">ठूलो उद्धरण चिन्ह ( “ )</span>
               <label class="switch"><input type="checkbox" id="chkQuoteMark" /><span class="slider-sw"></span></label>
             </div>
             <div id="quoteFields" style="display:none;flex-direction:column;gap:10px;">
               <div>
-                <div class="field-label">चिन्हको रङ</div>
+                <div class="field-label" id="lblQuoteColor">चिन्हको रङ</div>
                 <div class="swatches" id="quoteColorSwatches"></div>
               </div>
               <div>
-                <div class="field-label">चिन्हको साइज <span class="val" id="valQuoteSize">100%</span></div>
+                <div class="field-label"><span id="lblQuoteSize">चिन्हको साइज</span> <span class="val" id="valQuoteSize">100%</span></div>
                 <input type="range" id="rngQuoteSize" min="0.65" max="1.45" step="0.02" />
               </div>
             </div>
 
             <div class="toggle-row">
-              <span>लेखक / वक्ताको नाम र पद</span>
+              <span id="lblAuthorToggle">लेखक / वक्ताको नाम र पद</span>
               <label class="switch"><input type="checkbox" id="chkAuthor" /><span class="slider-sw"></span></label>
             </div>
             <div id="authorFields" class="row2" style="display:none;">
@@ -443,7 +455,7 @@
             </div>
 
             <div class="toggle-row">
-              <span>तलको लिंक लाइन (कमेन्टमा)</span>
+              <span id="lblFooterToggle">तलको लिंक लाइन (कमेन्टमा)</span>
               <label class="switch"><input type="checkbox" id="chkFooter" /><span class="slider-sw"></span></label>
             </div>
             <div id="footerFields" style="display:none;flex-direction:column;gap:10px;">
@@ -452,7 +464,7 @@
                 <input type="text" id="inpFooterRight" placeholder="कमेन्टमा" />
               </div>
               <div class="toggle-row">
-                <span>घुमाउरो वाण चिन्ह (⤳)</span>
+                <span id="lblFooterArrow">घुमाउरो वाण चिन्ह (⤳)</span>
                 <label class="switch"><input type="checkbox" id="chkFooterArrow" /><span class="slider-sw"></span></label>
               </div>
             </div>
@@ -461,23 +473,23 @@
           <!-- PHOTO TAB -->
           <div class="tab-pane" id="tab-photo">
             <div class="row2">
-              <button class="btn btn-primary" onclick="document.getElementById('photoFile').click()">📁 फोटो छान्नुहोस्</button>
-              <button class="btn btn-outline" onclick="resetPhotoTransform()">↻ रिसेट फोटो</button>
+              <button class="btn btn-primary" id="btnPickPhoto" onclick="document.getElementById('photoFile').click()">📁 फोटो छान्नुहोस्</button>
+              <button class="btn btn-outline" id="btnResetPhoto" onclick="resetPhotoTransform()">↻ रिसेट फोटो</button>
             </div>
             <input type="file" id="photoFile" accept="image/*" style="display:none;" />
 
             <div>
-              <div class="field-label">सादा रङ / ग्रेडियन्ट ब्याकग्राउन्ड</div>
+              <div class="field-label" id="lblSolidBg">सादा रङ / ग्रेडियन्ट ब्याकग्राउन्ड</div>
               <div class="swatches" id="solidBgSwatches"></div>
             </div>
 
             <div id="photoAdjustFields" style="display:flex;flex-direction:column;gap:12px;">
               <div>
-                <div class="field-label">फोटो जुम <span class="val" id="valPhotoScale">100%</span></div>
+                <div class="field-label"><span id="lblPhotoScale">फोटो जुम</span> <span class="val" id="valPhotoScale">100%</span></div>
                 <input type="range" id="rngPhotoScale" min="0.7" max="2.6" step="0.02" />
               </div>
               <div>
-                <div class="field-label">उज्यालो (Brightness) <span class="val" id="valBrightness">100%</span></div>
+                <div class="field-label"><span id="lblBrightness">उज्यालो (Brightness)</span> <span class="val" id="valBrightness">100%</span></div>
                 <input type="range" id="rngBrightness" min="0.45" max="1.35" step="0.02" />
               </div>
             </div>
@@ -485,20 +497,20 @@
             <div class="divider-line"></div>
 
             <div class="toggle-row">
-              <span>तलको सेड / ग्रेडियन्ट</span>
+              <span id="lblGradient">तलको सेड / ग्रेडियन्ट</span>
               <label class="switch"><input type="checkbox" id="chkGradient" /><span class="slider-sw"></span></label>
             </div>
             <div id="gradientFields" style="display:flex;flex-direction:column;gap:12px;">
               <div>
-                <div class="field-label">सेड रङ</div>
+                <div class="field-label" id="lblGradColor">सेड रङ</div>
                 <div class="swatches" id="gradColorSwatches"></div>
               </div>
               <div>
-                <div class="field-label">सेडको उचाइ <span class="val" id="valGradHeight">55%</span></div>
+                <div class="field-label"><span id="lblGradHeight">सेडको उचाइ</span> <span class="val" id="valGradHeight">55%</span></div>
                 <input type="range" id="rngGradHeight" min="0.18" max="0.88" step="0.01" />
               </div>
               <div>
-                <div class="field-label">सेडको गाढापन <span class="val" id="valGradOpacity">100%</span></div>
+                <div class="field-label"><span id="lblGradOpacity">सेडको गाढापन</span> <span class="val" id="valGradOpacity">100%</span></div>
                 <input type="range" id="rngGradOpacity" min="0.1" max="1.0" step="0.02" />
               </div>
             </div>
@@ -507,7 +519,7 @@
           <!-- STYLE TAB -->
           <div class="tab-pane" id="tab-style">
             <div>
-              <div class="field-label">लेआउट स्टाइल</div>
+              <div class="field-label" id="lblLayout">लेआउट स्टाइल</div>
               <div class="row3" style="gap:6px;">
                 <button class="seg-btn" data-layout="classic" onclick="setLayout('classic')">क्लासिक</button>
                 <button class="seg-btn" data-layout="framed" onclick="setLayout('framed')">फ्रेम</button>
@@ -519,7 +531,7 @@
             </div>
 
             <div>
-              <div class="field-label">कार्ड थिम</div>
+              <div class="field-label" id="lblTheme">कार्ड थिम</div>
               <div class="row2">
                 <button class="seg-btn" id="btnDarkPreset" onclick="applyThemePreset('dark')">🌙 डार्क मोड</button>
                 <button class="seg-btn" id="btnLightPreset" onclick="applyThemePreset('light')">☀️ लाइट मोड</button>
@@ -527,12 +539,12 @@
             </div>
 
             <div>
-              <div class="field-label">फन्ट शैली</div>
+              <div class="field-label" id="lblFont">फन्ट शैली</div>
               <div class="font-grid" id="fontGrid"></div>
             </div>
 
             <div>
-              <div class="field-label">अक्षर अलाइनमेन्ट</div>
+              <div class="field-label" id="lblAlign">अक्षर अलाइनमेन्ट</div>
               <div class="row3">
                 <button class="seg-btn" data-align="left" onclick="setAlign('left')">बायाँ</button>
                 <button class="seg-btn" data-align="center" onclick="setAlign('center')">बीच</button>
@@ -541,53 +553,53 @@
             </div>
 
             <div>
-              <div class="field-label">हेडलाइन साइज <span class="val" id="valHeadSize">100%</span></div>
+              <div class="field-label"><span id="lblHeadSize">हेडलाइन साइज</span> <span class="val" id="valHeadSize">100%</span></div>
               <input type="range" id="rngHeadSize" min="0.65" max="1.45" step="0.02" />
             </div>
             <div>
-              <div class="field-label">लाइन ग्याप <span class="val" id="valLineHeight">1.24x</span></div>
+              <div class="field-label"><span id="lblLineHeight">लाइन ग्याप</span> <span class="val" id="valLineHeight">1.24x</span></div>
               <input type="range" id="rngLineHeight" min="1.05" max="1.65" step="0.02" />
             </div>
             <div>
-              <div class="field-label">तलबाट उचाइ <span class="val" id="valBottomPad">6%</span></div>
+              <div class="field-label"><span id="lblBottomPad">तलबाट उचाइ</span> <span class="val" id="valBottomPad">6%</span></div>
               <input type="range" id="rngBottomPad" min="0.03" max="0.28" step="0.005" />
             </div>
 
             <div>
-              <div class="field-label">मुख्य हेडलाइन रङ</div>
+              <div class="field-label" id="lblHeadColor">मुख्य हेडलाइन रङ</div>
               <div class="swatches" id="headColorSwatches"></div>
             </div>
 
             <div class="toggle-row">
-              <span>अक्षरको छायाँ (Shadow)</span>
+              <span id="lblShadow">अक्षरको छायाँ (Shadow)</span>
               <label class="switch"><input type="checkbox" id="chkShadow" /><span class="slider-sw"></span></label>
             </div>
 
             <div class="divider-line"></div>
 
             <div class="toggle-row">
-              <span>दुई-रङे धर्का (Divider Bar)</span>
+              <span id="lblDivider">दुई-रङे धर्का (Divider Bar)</span>
               <label class="switch"><input type="checkbox" id="chkDivider" /><span class="slider-sw"></span></label>
             </div>
             <div id="dividerFields" style="display:flex;flex-direction:column;gap:12px;">
               <div>
-                <div class="field-label">बायाँ रङ</div>
+                <div class="field-label" id="lblDivLeft">बायाँ रङ</div>
                 <div class="swatches" id="divLeftSwatches"></div>
               </div>
               <div>
-                <div class="field-label">दायाँ रङ</div>
+                <div class="field-label" id="lblDivRight">दायाँ रङ</div>
                 <div class="swatches" id="divRightSwatches"></div>
               </div>
               <div>
-                <div class="field-label">धर्काको लम्बाइ <span class="val" id="valDivWidth">44%</span></div>
+                <div class="field-label"><span id="lblDivWidth">धर्काको लम्बाइ</span> <span class="val" id="valDivWidth">44%</span></div>
                 <input type="range" id="rngDivWidth" min="0.22" max="0.88" step="0.01" />
               </div>
               <div>
-                <div class="field-label">बायाँ भागको अनुपात <span class="val" id="valDivSplit">28%</span></div>
+                <div class="field-label"><span id="lblDivSplit">बायाँ भागको अनुपात</span> <span class="val" id="valDivSplit">28%</span></div>
                 <input type="range" id="rngDivSplit" min="0.10" max="0.90" step="0.01" />
               </div>
               <div>
-                <div class="field-label">धर्काको मोटाइ <span class="val" id="valDivThick">100%</span></div>
+                <div class="field-label"><span id="lblDivThick">धर्काको मोटाइ</span> <span class="val" id="valDivThick">100%</span></div>
                 <input type="range" id="rngDivThick" min="0.55" max="2.0" step="0.05" />
               </div>
             </div>
@@ -596,22 +608,22 @@
           <!-- LOGO TAB -->
           <div class="tab-pane" id="tab-logo">
             <div class="toggle-row">
-              <span>लोगो / ब्याच देखाउनुहोस्</span>
+              <span id="lblBadge">लोगो / ब्याच देखाउनुहोस्</span>
               <label class="switch"><input type="checkbox" id="chkBadge" /><span class="slider-sw"></span></label>
             </div>
             <div id="logoFields" style="display:flex;flex-direction:column;gap:12px;">
               <div>
-                <div class="field-label">लोगोको अक्षर (जस्तै: अ, स, क)</div>
+                <div class="field-label" id="lblBadgeText">लोगोको अक्षर (जस्तै: अ, स, N)</div>
                 <input type="text" id="inpBadgeText" maxlength="3" placeholder="अ" />
               </div>
               <div class="row2">
-                <button class="btn btn-primary" onclick="document.getElementById('logoFile').click()">🖼 कस्टम लोगो राख्नुहोस्</button>
+                <button class="btn btn-primary" id="btnPickLogo" onclick="document.getElementById('logoFile').click()">🖼 कस्टम लोगो राख्नुहोस्</button>
                 <button class="btn btn-danger" id="btnRemoveLogo" onclick="removeCustomLogo()">हटाउनुहोस्</button>
               </div>
               <input type="file" id="logoFile" accept="image/*" style="display:none;" />
 
               <div>
-                <div class="field-label">स्थान (Position)</div>
+                <div class="field-label" id="lblBadgePos">स्थान (Position)</div>
                 <div class="row2" style="gap:8px;">
                   <button class="seg-btn" data-pos="top_left" onclick="setBadgePos('top_left')">माथि बायाँ</button>
                   <button class="seg-btn" data-pos="top_right" onclick="setBadgePos('top_right')">माथि दायाँ</button>
@@ -621,7 +633,7 @@
               </div>
 
               <div>
-                <div class="field-label">आकार (Shape)</div>
+                <div class="field-label" id="lblBadgeShape">आकार (Shape)</div>
                 <div class="row3">
                   <button class="seg-btn" data-shape="square" onclick="setBadgeShape('square')">वर्ग</button>
                   <button class="seg-btn" data-shape="rounded" onclick="setBadgeShape('rounded')">गोल कुना</button>
@@ -630,15 +642,15 @@
               </div>
 
               <div>
-                <div class="field-label">ब्याच ब्याकग्राउन्ड रङ</div>
+                <div class="field-label" id="lblBadgeBg">ब्याच ब्याकग्राउन्ड रङ</div>
                 <div class="swatches" id="badgeBgSwatches"></div>
               </div>
               <div>
-                <div class="field-label">ब्याच अक्षर रङ</div>
+                <div class="field-label" id="lblBadgeFg">ब्याच अक्षर रङ</div>
                 <div class="swatches" id="badgeTextSwatches"></div>
               </div>
               <div>
-                <div class="field-label">ब्याचको साइज <span class="val" id="valBadgeSize">100%</span></div>
+                <div class="field-label"><span id="lblBadgeSize">ब्याचको साइज</span> <span class="val" id="valBadgeSize">100%</span></div>
                 <input type="range" id="rngBadgeSize" min="0.65" max="1.45" step="0.02" />
               </div>
             </div>
@@ -652,18 +664,18 @@
 <!-- EXPORT MODAL -->
 <div class="modal-backdrop" id="exportModal" onclick="if(event.target===this) closeExportModal()">
   <div class="modal">
-    <h3>कार्ड सेभ / सेयर गर्नुहोस्</h3>
+    <h3 id="expTitle">कार्ड सेभ / सेयर गर्नुहोस्</h3>
     <p id="exportResLabel">उच्च गुणस्तर PNG (1080 × 1350 px)</p>
-    <button class="btn btn-primary" style="min-height:50px;" onclick="downloadPNG()">⬇ ग्यालरीमा डाउनलोड (PNG)</button>
-    <button class="btn btn-outline" style="min-height:48px;" onclick="sharePNG()">↗ सेयर गर्नुहोस्</button>
-    <button class="btn btn-outline" style="min-height:46px;" onclick="saveCurrentDraft(); closeExportModal();">🔖 ड्राफ्टमा सुरक्षित राख्नुहोस्</button>
+    <button class="btn btn-primary" id="btnDownloadPng" style="min-height:50px;" onclick="downloadPNG()">⬇ ग्यालरीमा डाउनलोड (PNG)</button>
+    <button class="btn btn-outline" id="btnSharePng" style="min-height:48px;" onclick="sharePNG()">↗ सेयर गर्नुहोस्</button>
+    <button class="btn btn-outline" id="btnSaveDraftModal" style="min-height:46px;" onclick="saveCurrentDraft(); closeExportModal();">🔖 ड्राफ्टमा सुरक्षित राख्नुहोस्</button>
   </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-const STORAGE_KEY = "samachar_card_drafts_v2";
+const STORAGE_KEY = "samachar_card_drafts_v3";
 
 const RATIOS = [
   { key: "4:5", w: 1080, h: 1350 },
@@ -672,14 +684,243 @@ const RATIOS = [
 ];
 
 const CATEGORIES = [
-  { key: "all", label: "सबै (26)" },
-  { key: "quote", label: "उद्धरण" },
-  { key: "news", label: "समाचार" },
-  { key: "breaking", label: "ब्रेकिङ" },
-  { key: "sports", label: "खेलकुद" },
-  { key: "business", label: "अर्थ" },
-  { key: "special", label: "विशेष" }
+  { key: "all", ne: "सबै (26)", en: "All (26)" },
+  { key: "quote", ne: "उद्धरण", en: "Quotes" },
+  { key: "news", ne: "समाचार", en: "News" },
+  { key: "breaking", ne: "ब्रेकिङ", en: "Breaking" },
+  { key: "sports", ne: "खेलकुद", en: "Sports" },
+  { key: "business", ne: "अर्थ", en: "Business" },
+  { key: "special", ne: "विशेष", en: "Special" }
 ];
+
+const PHRASE_MAP_NE_TO_EN = {
+  "समाचारको लिंक": "News Link",
+  "थप विवरण": "More Details",
+  "विस्तृत समाचार": "Full Story",
+  "पूरा स्कोर": "Full Scorecard",
+  "बजार विश्लेषण": "Market Analysis",
+  "लिंक": "Link",
+  "थप जानकारी": "More Info",
+  "प्रभावित क्षेत्र": "Affected Areas",
+  "ट्रेलर लिंक": "Trailer Link",
+  "रिपोर्ट पढ्नुहोस्": "Read Report",
+  "तालिका हेर्नुहोस्": "View Schedule",
+  "पूर्ण पाठ": "Full Text",
+  "विवरण": "Details",
+  "मौसम विवरण": "Weather Report",
+  "कमेन्टमा": "In Comments",
+  "ब्रेकिङ न्युज": "Breaking News",
+  "ब्रेकिङ न्युज • LIVE": "Breaking News • LIVE",
+  "ताजा अपडेट": "Latest Update",
+  "अर्थ / सेयर बजार अपडेट": "Economy / Stock Update",
+  "मुख्य समाचार": "Top Story",
+  "⚠ जरुरी सूचना": "⚠ Urgent Notice",
+  "मनोरञ्जन": "Entertainment",
+  "स्वास्थ्य टिप्स": "Health Tips",
+  "विशेष रिपोर्ट": "Special Report",
+  "आजको मुख्य समाचार": "Today's Top Story",
+  "राजनीति समाचार": "Politics News",
+  "टेक न्युज": "Tech News",
+  "हार्दिक शुभकामना": "Warm Greetings",
+  "ताजा खबर": "Fresh News",
+  "अभिनेत्री": "Actress",
+  "जनस्वास्थ्य विज्ञ": "Public Health Expert",
+  "आजको बोली": "Thought of the Day",
+  "विशेष उद्धरण": "Featured Quote",
+  "दैनिक जानकारी": "Daily Info",
+  "विचार स्तम्भ": "Opinion Column",
+  "पूर्व राष्ट्रपति, भारत": "Former President, India",
+  "सकारात्मक सोच": "Positive Mindset",
+  "क्लासिक संस्करण": "Classic Edition",
+  "काठमाडौँ, नेपाल": "Kathmandu, Nepal"
+};
+
+const PHRASE_MAP_EN_TO_NE = Object.fromEntries(
+  Object.entries(PHRASE_MAP_NE_TO_EN).map(([ne, en]) => [en.toLowerCase(), ne])
+);
+
+const I18N = {
+  ne: {
+    brandTitle: "समाचार कार्ड",
+    brandSub: "फोटो, अक्षर रङ, फन्ट र लोगो सबै फेर्न मिल्ने",
+    langToggleHome: "English",
+    langToggleEditor: "EN",
+    tplCount: (n) => `${n} टेम्प्लेट`,
+    draftsTitle: "मेरा सेभ कार्डहरू",
+    draftsCount: (n) => `${n} वटा सुरक्षित डिजाइन`,
+    navTemplates: "टेम्प्लेट",
+    navDrafts: (n) => `मेरा कार्ड (${n})`,
+    save: "सेभ",
+    stageHint: "फोटो सार्न तानेर र जुम गर्न स्क्रोल गर्नुहोस्",
+    tabTemplates: "टेम्प्लेट",
+    tabText: "टेक्स्ट",
+    tabPhoto: "फोटो",
+    tabStyle: "डिजाइन",
+    tabLogo: "लोगो",
+    keepContent: "हालको टेक्स्ट र फोटो जोगाएर चेन्ज",
+    tplSwitchHint: "कुनै पनि टेम्प्लेटमा ट्याप गरेर तुरुन्तै डिजाइन बदल्नुहोस्।",
+    headline: "मुख्य हेडलाइन / उद्धरण",
+    wordColor: "🌈 अक्षर / शब्दमा अलग रङ लगाउनुहोस्",
+    clearAll: "सबै हटाउनुहोस्",
+    wordHelp: "पहिले रङ छान्नुहोस्, अनि तलको शब्दमा ट्याप गर्नुहोस् — त्यो शब्द मात्र रंगीन हुन्छ!",
+    applySel: "✦ छानेको टेक्स्टमा रङ",
+    bgOn: "ब्याकग्राउन्ड हाइलाइट: चालु",
+    bgOff: "ब्याकग्राउन्ड हाइलाइट: बन्द",
+    tagToggle: "माथि ट्याग (ब्रेकिङ / विशेष)",
+    tagColor: "ट्याग रङ",
+    quoteToggle: "ठूलो उद्धरण चिन्ह ( “ )",
+    quoteColor: "चिन्हको रङ",
+    quoteSize: "चिन्हको साइज",
+    authorToggle: "लेखक / वक्ताको नाम र पद",
+    authorNamePh: "नाम",
+    authorRolePh: "पद",
+    footerToggle: "तलको लिंक लाइन (कमेन्टमा)",
+    footerLeftPh: "समाचारको लिंक",
+    footerRightPh: "कमेन्टमा",
+    footerArrow: "घुमाउरो वाण चिन्ह (⤳)",
+    pickPhoto: "📁 फोटो छान्नुहोस्",
+    resetPhoto: "↻ रिसेट फोटो",
+    solidBg: "सादा रङ / ग्रेडियन्ट ब्याकग्राउन्ड",
+    photoScale: "फोटो जुम",
+    brightness: "उज्यालो (Brightness)",
+    gradient: "तलको सेड / ग्रेडियन्ट",
+    gradColor: "सेड रङ",
+    gradHeight: "सेडको उचाइ",
+    gradOpacity: "सेडको गाढापन",
+    layout: "लेआउट स्टाइल",
+    layouts: { classic: "क्लासिक", framed: "फ्रेम", glass: "ग्लास बक्स", side_stripe: "साइड धर्का", ticker: "टिभी ब्रेकिङ", top_bar: "माथि ब्यानर" },
+    theme: "कार्ड थिम",
+    darkPreset: "🌙 डार्क मोड",
+    lightPreset: "☀️ लाइट मोड",
+    font: "फन्ट शैली",
+    align: "अक्षर अलाइनमेन्ट",
+    aligns: { left: "बायाँ", center: "बीच", right: "दायाँ" },
+    headSize: "हेडलाइन साइज",
+    lineHeight: "लाइन ग्याप",
+    bottomPad: "तलबाट उचाइ",
+    headColor: "मुख्य हेडलाइन रङ",
+    shadow: "अक्षरको छायाँ (Shadow)",
+    divider: "दुई-रङे धर्का (Divider Bar)",
+    divLeft: "बायाँ रङ",
+    divRight: "दायाँ रङ",
+    divWidth: "धर्काको लम्बाइ",
+    divSplit: "बायाँ भागको अनुपात",
+    divThick: "धर्काको मोटाइ",
+    badge: "लोगो / ब्याच देखाउनुहोस्",
+    badgeText: "लोगोको अक्षर (जस्तै: अ, स, N)",
+    pickLogo: "🖼 कस्टम लोगो राख्नुहोस्",
+    removeLogo: "हटाउनुहोस्",
+    badgePos: "स्थान (Position)",
+    positions: { top_left: "माथि बायाँ", top_right: "माथि दायाँ", bottom_left: "तल बायाँ", bottom_right: "तल दायाँ" },
+    badgeShape: "आकार (Shape)",
+    shapes: { square: "वर्ग", rounded: "गोल कुना", circle: "गोलो" },
+    badgeBg: "ब्याच ब्याकग्राउन्ड रङ",
+    badgeFg: "ब्याच अक्षर रङ",
+    badgeSize: "ब्याचको साइज",
+    expTitle: "कार्ड सेभ / सेयर गर्नुहोस्",
+    expRes: (w, h) => `उच्च गुणस्तर PNG (${w} × ${h} px)`,
+    dlPng: "⬇ ग्यालरीमा डाउनलोड (PNG)",
+    sharePng: "↗ सेयर गर्नुहोस्",
+    saveDraftModal: "🔖 ड्राफ्टमा सुरक्षित राख्नुहोस्",
+    emptyTitle: "अहिलेसम्म कुनै कार्ड सेभ छैन",
+    emptyDesc: "टेम्प्लेट छानेर आफ्नो समाचार वा उद्धरण कार्ड बनाउनुहोस् र सुरक्षित राख्नुहोस्।",
+    emptyBtn: "टेम्प्लेट हेर्नुहोस्",
+    copy: "कपी",
+    toastLangEn: "Converted to English (News Link / In Comments updated)",
+    toastLangNe: "नेपालीमा रूपान्तरण गरियो",
+    toastTplChanged: "टेम्प्लेट बदलियो"
+  },
+  en: {
+    brandTitle: "News Card Studio",
+    brandSub: "Photos, word colors, fonts & logos",
+    langToggleHome: "नेपाली",
+    langToggleEditor: "NE",
+    tplCount: (n) => `${n} Templates`,
+    draftsTitle: "Saved Cards",
+    draftsCount: (n) => `${n} saved designs`,
+    navTemplates: "Templates",
+    navDrafts: (n) => `My Cards (${n})`,
+    save: "Save",
+    stageHint: "Drag to move photo, scroll to zoom",
+    tabTemplates: "Templates",
+    tabText: "Text",
+    tabPhoto: "Photo",
+    tabStyle: "Style",
+    tabLogo: "Logo",
+    keepContent: "Keep text & photo when switching",
+    tplSwitchHint: "Tap any template to switch the design immediately.",
+    headline: "Headline / Quote",
+    wordColor: "🌈 Color individual words",
+    clearAll: "Clear all",
+    wordHelp: "Pick a color first, then tap a word below — only that word changes color.",
+    applySel: "✦ Color selected text",
+    bgOn: "BG Highlight: ON",
+    bgOff: "BG Highlight: OFF",
+    tagToggle: "Top Tag (Breaking / Special)",
+    tagColor: "Tag color",
+    quoteToggle: "Large Quote Mark ( “ )",
+    quoteColor: "Quote color",
+    quoteSize: "Quote size",
+    authorToggle: "Author / Speaker name & role",
+    authorNamePh: "Name",
+    authorRolePh: "Role",
+    footerToggle: "Footer link line (In Comments)",
+    footerLeftPh: "News Link",
+    footerRightPh: "In Comments",
+    footerArrow: "Curved arrow (⤳)",
+    pickPhoto: "📁 Choose photo",
+    resetPhoto: "↻ Reset photo",
+    solidBg: "Solid / Gradient background",
+    photoScale: "Photo zoom",
+    brightness: "Brightness",
+    gradient: "Bottom gradient shade",
+    gradColor: "Shade color",
+    gradHeight: "Shade height",
+    gradOpacity: "Shade opacity",
+    layout: "Layout style",
+    layouts: { classic: "Classic", framed: "Framed", glass: "Glass Box", side_stripe: "Side Stripe", ticker: "TV Ticker", top_bar: "Top Banner" },
+    theme: "Card theme",
+    darkPreset: "🌙 Dark Mode",
+    lightPreset: "☀️ Light Mode",
+    font: "Font family",
+    align: "Text alignment",
+    aligns: { left: "Left", center: "Center", right: "Right" },
+    headSize: "Headline size",
+    lineHeight: "Line spacing",
+    bottomPad: "Bottom padding",
+    headColor: "Headline color",
+    shadow: "Text shadow",
+    divider: "Two-tone divider bar",
+    divLeft: "Left color",
+    divRight: "Right color",
+    divWidth: "Divider width",
+    divSplit: "Left split",
+    divThick: "Thickness",
+    badge: "Show logo / badge",
+    badgeText: "Badge letters (e.g. N, A)",
+    pickLogo: "🖼 Upload custom logo",
+    removeLogo: "Remove",
+    badgePos: "Position",
+    positions: { top_left: "Top Left", top_right: "Top Right", bottom_left: "Bottom Left", bottom_right: "Bottom Right" },
+    badgeShape: "Shape",
+    shapes: { square: "Square", rounded: "Rounded", circle: "Circle" },
+    badgeBg: "Badge background",
+    badgeFg: "Badge text color",
+    badgeSize: "Badge size",
+    expTitle: "Save / Share Card",
+    expRes: (w, h) => `High-res PNG (${w} × ${h} px)`,
+    dlPng: "⬇ Download to Gallery (PNG)",
+    sharePng: "↗ Share",
+    saveDraftModal: "🔖 Save to Drafts",
+    emptyTitle: "No saved cards yet",
+    emptyDesc: "Pick a template, customize your news or quote card, and save it here.",
+    emptyBtn: "Browse Templates",
+    copy: "Copy",
+    toastLangEn: "Converted to English (News Link / In Comments updated)",
+    toastLangNe: "नेपालीमा रूपान्तरण गरियो",
+    toastTplChanged: "Template switched"
+  }
+};
 
 const FONTS = [
   { key: "Noto Sans Devanagari", label: "नोटो", sample: "समाचार" },
@@ -703,10 +944,9 @@ const SOLID_BACKGROUNDS = [
   ["#0a363c", "#041417"]
 ];
 
-// Helper to build templates cleanly with defaults
 function mkTpl(overrides) {
   return {
-    layout: "classic", // classic | framed | glass | side_stripe | ticker | top_bar
+    layout: "classic",
     frameColor: "#ffb800",
     accentBarColor: "#e52236",
     glassColor: "rgba(12,14,20,0.72)",
@@ -722,7 +962,7 @@ function mkTpl(overrides) {
     showTag: false, tagText: "ब्रेकिङ न्युज", tagBg: "#e52236", tagTextColor: "#ffffff",
     showQuoteMark: false, quoteColor: "#f4432c", quoteSize: 1,
     headline: "मुख्य समाचार शीर्षक",
-    wordColors: {}, // { wordText: { color: "#ffb800", bg: false } }
+    wordColors: {},
     font: "Noto Sans Devanagari", headSize: 0.98, lineHeight: 1.26, headColor: "#ffffff", align: "center", shadow: true, bottomPad: 0.055,
     showDivider: true, divLeft: "#d61f26", divRight: "#ffffff", divSplit: 0.30, divWidth: 0.70, divThick: 1.0,
     showAuthor: false, authorName: "", authorRole: "", authorNameColor: "#ffffff", authorRoleColor: "#dadce2",
@@ -731,424 +971,258 @@ function mkTpl(overrides) {
   };
 }
 
-// ======================================================
-// ORIGINAL 6 TEMPLATES (UNTOUCHED) + 20 NEW TEMPLATES = 26
-// ======================================================
 const TEMPLATES = [
-  // ---- ORIGINAL 6 (KEPT 100% INTACT) ----
   mkTpl({
-    id: "tpl_quote_dark",
-    title: "उद्धरण • डार्क",
-    category: "quote",
-    isDark: true,
-    ratio: "4:5",
-    bgStart: "#4a433d",
-    bgEnd: "#0d0c0b",
-    gradientColor: "#000000", gradientStart: 0.45, gradientOpacity: 1,
+    id: "tpl_quote_dark", title: "उद्धरण • डार्क", titleEn: "Quote • Dark", category: "quote", isDark: true, ratio: "4:5",
+    bgStart: "#4a433d", bgEnd: "#0d0c0b", gradientColor: "#000000", gradientStart: 0.45, gradientOpacity: 1,
     badgePos: "top_right", badgeShape: "square", badgeBg: "#e52236", badgeTextColor: "#ffffff",
     showQuoteMark: true, quoteColor: "#f4432c", quoteSize: 1.05,
     headline: "मङ्सिर लागे सङै हरेक दिन\nजोडी बाँधिने क्रम बढ्दो",
+    headlineEn: "As November arrives, marriages\nare rising every single day",
     font: "Noto Sans Devanagari", headSize: 1.02, lineHeight: 1.24, headColor: "#ffffff", align: "center", shadow: true, bottomPad: 0.055,
     divLeft: "#d61f26", divRight: "#ffb800", divSplit: 0.25, divWidth: 0.44, divThick: 1.1,
-    showAuthor: true, authorName: "सम्झना लम्साल", authorRole: "अभिनेत्री", authorNameColor: "#ffffff", authorRoleColor: "#e0e2e7",
-    showFooter: false
+    showAuthor: true, authorName: "सम्झना लम्साल", authorRole: "अभिनेत्री", authorNameColor: "#ffffff", authorRoleColor: "#e0e2e7", showFooter: false
   }),
   mkTpl({
-    id: "tpl_news_light",
-    title: "समाचार • लाइट",
-    category: "news",
-    isDark: false,
-    ratio: "4:5",
-    bgStart: "#d5d8dc",
-    bgEnd: "#f4f5f6",
-    gradientColor: "#ffffff", gradientStart: 0.50, gradientOpacity: 1,
+    id: "tpl_news_light", title: "समाचार • लाइट", titleEn: "News • Light", category: "news", isDark: false, ratio: "4:5",
+    bgStart: "#d5d8dc", bgEnd: "#f4f5f6", gradientColor: "#ffffff", gradientStart: 0.50, gradientOpacity: 1,
     badgePos: "top_left", badgeShape: "square", badgeBg: "#e52236", badgeTextColor: "#ffffff",
     headline: "नयाँ स्वास्थ्य कार्यक्रम अन्तर्गत\nनिःशुल्क परीक्षण सेवा सुरु हुने ।",
+    headlineEn: "Free screening services to launch\nunder new health program.",
     font: "Noto Sans Devanagari", headSize: 0.96, lineHeight: 1.28, headColor: "#0a0a0c", align: "center", shadow: false, bottomPad: 0.055,
     divLeft: "#d61f26", divRight: "#0a0a0c", divSplit: 0.30, divWidth: 0.74, divThick: 1.0,
     showFooter: true, footerLeft: "समाचारको लिंक", footerRight: "कमेन्टमा", showFooterArrow: true, footerColor: "#141518"
   }),
   mkTpl({
-    id: "tpl_news_dark",
-    title: "समाचार • डार्क",
-    category: "news",
-    isDark: true,
-    ratio: "4:5",
-    bgStart: "#153d21",
-    bgEnd: "#040805",
-    gradientColor: "#000000", gradientStart: 0.46, gradientOpacity: 1,
+    id: "tpl_news_dark", title: "समाचार • डार्क", titleEn: "News • Dark", category: "news", isDark: true, ratio: "4:5",
+    bgStart: "#153d21", bgEnd: "#040805", gradientColor: "#000000", gradientStart: 0.46, gradientOpacity: 1,
     badgePos: "top_left", badgeShape: "square", badgeBg: "#e52236", badgeTextColor: "#ffffff",
     headline: "नयाँ स्वास्थ्य कार्यक्रम अन्तर्गत\nनिःशुल्क परीक्षण सेवा सुरु हुने ।",
+    headlineEn: "Free screening services to launch\nunder new health program.",
     font: "Noto Sans Devanagari", headSize: 0.96, lineHeight: 1.28, headColor: "#ffffff", align: "center", shadow: true, bottomPad: 0.055,
     divLeft: "#c81d2a", divRight: "#ffffff", divSplit: 0.30, divWidth: 0.74, divThick: 1.0,
     showFooter: true, footerLeft: "समाचारको लिंक", footerRight: "कमेन्टमा", showFooterArrow: true, footerColor: "#ffffff"
   }),
   mkTpl({
-    id: "tpl_quote_light",
-    title: "उद्धरण • लाइट",
-    category: "quote",
-    isDark: false,
-    ratio: "4:5",
-    bgStart: "#e3e1dc",
-    bgEnd: "#faf6ee",
-    gradientColor: "#f8f6f2", gradientStart: 0.46, gradientOpacity: 1,
+    id: "tpl_quote_light", title: "उद्धरण • लाइट", titleEn: "Quote • Light", category: "quote", isDark: false, ratio: "4:5",
+    bgStart: "#e3e1dc", bgEnd: "#faf6ee", gradientColor: "#f8f6f2", gradientStart: 0.46, gradientOpacity: 1,
     badgePos: "top_right", badgeShape: "rounded", badgeBg: "#e52236", badgeTextColor: "#ffffff",
     showQuoteMark: true, quoteColor: "#e52236", quoteSize: 0.95,
     headline: "शिक्षा र स्वास्थ्य नै\nसमृद्ध समाजको पहिलो आधार हो",
+    headlineEn: "Education and health are the\nfirst pillars of a prosperous society",
     font: "Mukta", headSize: 0.98, lineHeight: 1.25, headColor: "#101114", align: "center", shadow: false, bottomPad: 0.055,
     divLeft: "#e52236", divRight: "#111111", divSplit: 0.30, divWidth: 0.44, divThick: 1.05,
     showAuthor: true, authorName: "डा. सरिता पौडेल", authorRole: "जनस्वास्थ्य विज्ञ", authorNameColor: "#101114", authorRoleColor: "#525660"
   }),
   mkTpl({
-    id: "tpl_breaking_dark",
-    title: "ब्रेकिङ न्युज",
-    category: "breaking",
-    isDark: true,
-    ratio: "4:5",
-    bgStart: "#2c1118",
-    bgEnd: "#09090d",
-    gradientColor: "#0a0a0e", gradientStart: 0.38, gradientOpacity: 1,
+    id: "tpl_breaking_dark", title: "ब्रेकिङ न्युज", titleEn: "Breaking News", category: "breaking", isDark: true, ratio: "4:5",
+    bgStart: "#2c1118", bgEnd: "#09090d", gradientColor: "#0a0a0e", gradientStart: 0.38, gradientOpacity: 1,
     badgePos: "top_left", badgeShape: "square", badgeBg: "#e52236", badgeTextColor: "#ffffff",
     showTag: true, tagText: "ब्रेकिङ न्युज", tagBg: "#e52236", tagTextColor: "#ffffff",
     headline: "देशभर डिजिटल स्वास्थ्य सेवा\nतुरुन्त विस्तार गर्ने घोषणा",
+    headlineEn: "Nationwide expansion of digital\nhealth services announced",
     font: "Khand", headSize: 1.12, lineHeight: 1.18, headColor: "#ffffff", align: "center", shadow: true, bottomPad: 0.055,
     divLeft: "#e52236", divRight: "#ffb800", divSplit: 0.35, divWidth: 0.72, divThick: 1.1,
     showFooter: true, footerLeft: "समाचारको लिंक", footerRight: "कमेन्टमा", showFooterArrow: true, footerColor: "#ffffff"
   }),
   mkTpl({
-    id: "tpl_poster_solid",
-    title: "विशेष पोस्टर",
-    category: "breaking",
-    isDark: true,
-    ratio: "1:1",
-    bgStart: "#5a0b18",
-    bgEnd: "#09090c",
-    showGradient: false,
+    id: "tpl_poster_solid", title: "विशेष पोस्टर", titleEn: "Special Poster", category: "breaking", isDark: true, ratio: "1:1",
+    bgStart: "#5a0b18", bgEnd: "#09090c", showGradient: false,
     badgePos: "top_left", badgeShape: "square", badgeBg: "#ffffff", badgeTextColor: "#d61f26",
     showTag: true, tagText: "ताजा अपडेट", tagBg: "#ffb800", tagTextColor: "#101114",
     headline: "आजको मुख्य समाचार :\nतपाईंको शहरमा मौसम कस्तो रहनेछ ?",
+    headlineEn: "Today's Top Story:\nWhat will the weather be in your city?",
     font: "Noto Sans Devanagari", headSize: 0.96, lineHeight: 1.30, headColor: "#ffffff", align: "center", shadow: false, bottomPad: 0.11,
     divLeft: "#ffb800", divRight: "#ffffff", divSplit: 0.32, divWidth: 0.65, divThick: 1.1,
     showFooter: true, footerLeft: "थप विवरण", footerRight: "कमेन्टमा", showFooterArrow: true, footerColor: "#f3f4f6"
   }),
-
-  // ---- 20 NEW DISTINCT TEMPLATES ----
   mkTpl({
-    id: "tpl_07_tv_breaking",
-    title: "७. टिभी ब्रेकिङ",
-    category: "breaking",
-    layout: "ticker",
-    bannerText: "ब्रेकिङ न्युज • LIVE",
-    accentBarColor: "#e52236",
-    bgStart: "#1a2234", bgEnd: "#06080f",
+    id: "tpl_07_tv_breaking", title: "७. टिभी ब्रेकिङ", titleEn: "7. TV Breaking", category: "breaking", layout: "ticker",
+    bannerText: "ब्रेकिङ न्युज • LIVE", accentBarColor: "#e52236", bgStart: "#1a2234", bgEnd: "#06080f",
     badgePos: "top_right", badgeShape: "rounded", badgeBg: "#ffffff", badgeTextColor: "#d61f26",
-    headline: "संसदबाट महत्वपूर्ण विधेयक\nबहुमतले पारित",
-    wordColors: { "महत्वपूर्ण": { color: "#ffb800", bg: false } },
-    font: "Khand", headSize: 1.08, lineHeight: 1.16, align: "left",
-    showDivider: false, showFooter: true, footerLeft: "विस्तृत समाचार", footerRight: "कमेन्टमा", bottomPad: 0.08
+    headline: "संसदबाट महत्वपूर्ण विधेयक\nबहुमतले पारित", headlineEn: "Key bill passed by\nmajority in Parliament",
+    wordColors: { "महत्वपूर्ण": { color: "#ffb800", bg: false }, "Key": { color: "#ffb800", bg: false } },
+    font: "Khand", headSize: 1.08, lineHeight: 1.16, align: "left", showDivider: false, showFooter: true, footerLeft: "विस्तृत समाचार", footerRight: "कमेन्टमा", bottomPad: 0.08
   }),
   mkTpl({
-    id: "tpl_08_royal_gold",
-    title: "८. रोयल गोल्ड फ्रेम",
-    category: "quote",
-    layout: "framed",
-    frameColor: "#ffb800",
-    bgStart: "#1e1a12", bgEnd: "#070604",
+    id: "tpl_08_royal_gold", title: "८. रोयल गोल्ड फ्रेम", titleEn: "8. Royal Gold Frame", category: "quote", layout: "framed",
+    frameColor: "#ffb800", bgStart: "#1e1a12", bgEnd: "#070604",
     badgePos: "top_right", badgeShape: "circle", badgeBg: "#ffb800", badgeTextColor: "#111111",
     showQuoteMark: true, quoteColor: "#ffb800", quoteSize: 0.92,
-    headline: "मेहनत गर्ने मानिसलाई\nसमयले कहिल्यै धोका दिँदैन",
-    wordColors: { "मेहनत": { color: "#ffb800", bg: false } },
+    headline: "मेहनत गर्ने मानिसलाई\nसमयले कहिल्यै धोका दिँदैन", headlineEn: "Time never betrays those\nwho work with dedication",
+    wordColors: { "मेहनत": { color: "#ffb800", bg: false }, "dedication": { color: "#ffb800", bg: false } },
     font: "Mukta", headSize: 1.0, divLeft: "#ffb800", divRight: "#ffffff", divWidth: 0.42,
     showAuthor: true, authorName: "प्रेरणादायक विचार", authorRole: "आजको बोली", bottomPad: 0.09
   }),
   mkTpl({
-    id: "tpl_09_sports_cyan",
-    title: "९. खेलकुद विशेष",
-    category: "sports",
-    layout: "side_stripe",
-    accentBarColor: "#38bdf8",
-    bgStart: "#0c1e3c", bgEnd: "#030712",
+    id: "tpl_09_sports_cyan", title: "९. खेलकुद विशेष", titleEn: "9. Sports Special", category: "sports", layout: "side_stripe",
+    accentBarColor: "#38bdf8", bgStart: "#0c1e3c", bgEnd: "#030712",
     badgePos: "top_right", badgeShape: "square", badgeBg: "#38bdf8", badgeTextColor: "#0a0a0c",
     showTag: true, tagText: "खेलकुद", tagBg: "#38bdf8", tagTextColor: "#081224",
-    headline: "नेपालले ऐतिहासिक जितसँगै\nसेमिफाइनलमा पक्का स्थान बनायो",
-    wordColors: { "ऐतिहासिक": { color: "#ffb800", bg: false }, "सेमिफाइनलमा": { color: "#38bdf8", bg: false } },
-    font: "Khand", headSize: 1.06, lineHeight: 1.18, align: "left",
-    divLeft: "#38bdf8", divRight: "#ffb800", divWidth: 0.56,
+    headline: "नेपालले ऐतिहासिक जितसँगै\nसेमिफाइनलमा पक्का स्थान बनायो", headlineEn: "Nepal secures semifinal spot\nwith a historic victory",
+    wordColors: { "ऐतिहासिक": { color: "#ffb800", bg: false }, "historic": { color: "#ffb800", bg: false } },
+    font: "Khand", headSize: 1.06, lineHeight: 1.18, align: "left", divLeft: "#38bdf8", divRight: "#ffb800", divWidth: 0.56,
     showFooter: true, footerLeft: "पूरा स्कोर", footerRight: "कमेन्टमा"
   }),
   mkTpl({
-    id: "tpl_10_business_emerald",
-    title: "१०. अर्थ र बजार",
-    category: "business",
-    layout: "top_bar",
-    bannerText: "अर्थ / सेयर बजार अपडेट",
-    accentBarColor: "#0f766e",
-    bgStart: "#092a26", bgEnd: "#030d0b",
+    id: "tpl_10_business_emerald", title: "१०. अर्थ र बजार", titleEn: "10. Business Market", category: "business", layout: "top_bar",
+    bannerText: "अर्थ / सेयर बजार अपडेट", accentBarColor: "#0f766e", bgStart: "#092a26", bgEnd: "#030d0b",
     badgePos: "top_right", badgeShape: "rounded", badgeBg: "#ffb800", badgeTextColor: "#111111",
-    headline: "नेप्से परिसूचकमा आज\nदोहोरो अङ्कको उत्साहजनक वृद्धि",
-    wordColors: { "उत्साहजनक": { color: "#22c55e", bg: false }, "वृद्धि": { color: "#ffb800", bg: false } },
-    font: "Noto Sans Devanagari", headSize: 0.96, align: "center",
-    divLeft: "#22c55e", divRight: "#ffb800", divWidth: 0.62,
+    headline: "नेप्से परिसूचकमा आज\nदोहोरो अङ्कको उत्साहजनक वृद्धि", headlineEn: "NEPSE posts strong double-digit\ngains in today's session",
+    wordColors: { "वृद्धि": { color: "#ffb800", bg: false }, "gains": { color: "#ffb800", bg: false } },
+    font: "Noto Sans Devanagari", headSize: 0.96, align: "center", divLeft: "#22c55e", divRight: "#ffb800", divWidth: 0.62,
     showFooter: true, footerLeft: "बजार विश्लेषण", footerRight: "कमेन्टमा"
   }),
   mkTpl({
-    id: "tpl_11_editorial_light_frame",
-    title: "११. साहित्यिक फ्रेम",
-    category: "quote",
-    layout: "framed",
-    isDark: false,
-    frameColor: "#d61f26",
-    bgStart: "#f9f6f0", bgEnd: "#efe8dc",
-    showGradient: false,
+    id: "tpl_11_editorial_light_frame", title: "११. साहित्यिक फ्रेम", titleEn: "11. Editorial Frame", category: "quote", layout: "framed", isDark: false,
+    frameColor: "#d61f26", bgStart: "#f9f6f0", bgEnd: "#efe8dc", showGradient: false,
     badgePos: "top_left", badgeShape: "circle", badgeBg: "#d61f26", badgeTextColor: "#ffffff",
     showQuoteMark: true, quoteColor: "#d61f26", quoteSize: 0.88,
-    headline: "शान्ति बाहिर होइन\nआफ्नै मनभित्र खोज्नुपर्छ",
-    wordColors: { "शान्ति": { color: "#d61f26", bg: false } },
-    font: "Mukta", headSize: 1.0, headColor: "#111111", shadow: false,
-    divLeft: "#d61f26", divRight: "#111111", divWidth: 0.40,
-    showAuthor: true, authorName: "साहित्य दर्पण", authorRole: "विशेष उद्धरण", authorNameColor: "#111111", authorRoleColor: "#555555",
-    bottomPad: 0.095
+    headline: "शान्ति बाहिर होइन\nआफ्नै मनभित्र खोज्नुपर्छ", headlineEn: "Peace is not outside;\nit lives within your own mind",
+    font: "Mukta", headSize: 1.0, headColor: "#111111", shadow: false, divLeft: "#d61f26", divRight: "#111111", divWidth: 0.40,
+    showAuthor: true, authorName: "साहित्य दर्पण", authorRole: "विशेष उद्धरण", authorNameColor: "#111111", authorRoleColor: "#555555", bottomPad: 0.095
   }),
   mkTpl({
-    id: "tpl_12_glass_dark",
-    title: "१२. ग्लास बक्स डार्क",
-    category: "news",
-    layout: "glass",
-    glassColor: "rgba(15,18,26,0.78)",
-    bgStart: "#26334d", bgEnd: "#0b0e14",
+    id: "tpl_12_glass_dark", title: "१२. ग्लास बक्स डार्क", titleEn: "12. Glass Box Dark", category: "news", layout: "glass",
+    glassColor: "rgba(15,18,26,0.78)", bgStart: "#26334d", bgEnd: "#0b0e14",
     badgePos: "top_left", badgeShape: "rounded", badgeBg: "#e52236", badgeTextColor: "#ffffff",
     showTag: true, tagText: "मुख्य समाचार", tagBg: "#e52236",
-    headline: "काठमाडौँमा सार्वजनिक यातायात\nपूर्ण डिजिटल प्रणालीमा जाँदै",
-    wordColors: { "डिजिटल": { color: "#ffb800", bg: false } },
-    font: "Noto Sans Devanagari", headSize: 0.90, align: "center",
-    divLeft: "#e52236", divRight: "#ffffff", divWidth: 0.58,
+    headline: "काठमाडौँमा सार्वजनिक यातायात\nपूर्ण डिजिटल प्रणालीमा जाँदै", headlineEn: "Kathmandu public transit moving\nto full digital ticketing",
+    font: "Noto Sans Devanagari", headSize: 0.90, align: "center", divLeft: "#e52236", divRight: "#ffffff", divWidth: 0.58,
     showFooter: true, footerLeft: "लिंक", footerRight: "कमेन्टमा", bottomPad: 0.06
   }),
   mkTpl({
-    id: "tpl_13_glass_light",
-    title: "१३. ग्लास बक्स लाइट",
-    category: "news",
-    layout: "glass",
-    isDark: false,
-    glassColor: "rgba(255,255,255,0.88)",
-    bgStart: "#b8c7d9", bgEnd: "#eef2f6",
-    showGradient: false,
+    id: "tpl_13_glass_light", title: "१३. ग्लास बक्स लाइट", titleEn: "13. Glass Box Light", category: "news", layout: "glass", isDark: false,
+    glassColor: "rgba(255,255,255,0.88)", bgStart: "#b8c7d9", bgEnd: "#eef2f6", showGradient: false,
     badgePos: "top_right", badgeShape: "rounded", badgeBg: "#111111", badgeTextColor: "#ffffff",
-    headline: "नयाँ पर्यटक वर्षको अवसरमा\nविशेष सहुलियत प्याकेज घोषणा",
-    wordColors: { "विशेष": { color: "#e52236", bg: false } },
-    font: "Hind", headSize: 0.92, headColor: "#111111", shadow: false,
-    divLeft: "#e52236", divRight: "#111111", divWidth: 0.56,
+    headline: "नयाँ पर्यटक वर्षको अवसरमा\nविशेष सहुलियत प्याकेज घोषणा", headlineEn: "Special discount packages unveiled\nfor the new tourism year",
+    font: "Hind", headSize: 0.92, headColor: "#111111", shadow: false, divLeft: "#e52236", divRight: "#111111", divWidth: 0.56,
     showFooter: true, footerLeft: "थप जानकारी", footerRight: "कमेन्टमा", footerColor: "#111111", bottomPad: 0.06
   }),
   mkTpl({
-    id: "tpl_14_urgent_alert",
-    title: "१४. तत्काल सूचना",
-    category: "breaking",
-    layout: "top_bar",
-    bannerText: "⚠ जरुरी सूचना",
-    accentBarColor: "#d61f26",
-    bgStart: "#470b14", bgEnd: "#120205",
-    showGradient: false,
+    id: "tpl_14_urgent_alert", title: "१४. तत्काल सूचना", titleEn: "14. Urgent Alert", category: "breaking", layout: "top_bar",
+    bannerText: "⚠ जरुरी सूचना", accentBarColor: "#d61f26", bgStart: "#470b14", bgEnd: "#120205", showGradient: false,
     badgePos: "top_right", badgeShape: "square", badgeBg: "#ffffff", badgeTextColor: "#d61f26",
-    headline: "भोलि बिहान ७ बजेदेखि\nविद्युत सेवा अस्थायी रूपमा बन्द हुने",
-    wordColors: { "अस्थायी": { color: "#ffb800", bg: false }, "बन्द": { color: "#ffffff", bg: true } },
-    font: "Noto Sans Devanagari", headSize: 0.96, align: "center",
-    divLeft: "#ffb800", divRight: "#ffffff", divWidth: 0.65,
+    headline: "भोलि बिहान ७ बजेदेखि\nविद्युत सेवा अस्थायी रूपमा बन्द हुने", headlineEn: "Power supply temporarily paused\ntomorrow from 7:00 AM",
+    font: "Noto Sans Devanagari", headSize: 0.96, align: "center", divLeft: "#ffb800", divRight: "#ffffff", divWidth: 0.65,
     showFooter: true, footerLeft: "प्रभावित क्षेत्र", footerRight: "कमेन्टमा"
   }),
   mkTpl({
-    id: "tpl_15_cinema_purple",
-    title: "१५. मनोरञ्जन डार्क",
-    category: "special",
-    layout: "classic",
-    bgStart: "#3b1757", bgEnd: "#0b0512",
-    gradientColor: "#0c0514", gradientStart: 0.42,
+    id: "tpl_15_cinema_purple", title: "१५. मनोरञ्जन डार्क", titleEn: "15. Cinema Dark", category: "special", layout: "classic",
+    bgStart: "#3b1757", bgEnd: "#0b0512", gradientColor: "#0c0514", gradientStart: 0.42,
     badgePos: "top_right", badgeShape: "circle", badgeBg: "#ec4899", badgeTextColor: "#ffffff",
     showTag: true, tagText: "मनोरञ्जन", tagBg: "#ec4899",
-    headline: "बहुप्रतीक्षित नेपाली चलचित्रको\nट्रेलर २४ घण्टामा १० लाख भ्युज",
-    wordColors: { "१०": { color: "#ffb800", bg: false }, "लाख": { color: "#ffb800", bg: false }, "भ्युज": { color: "#ec4899", bg: false } },
+    headline: "बहुप्रतीक्षित नेपाली चलचित्रको\nट्रेलर २४ घण्टामा १० लाख भ्युज", headlineEn: "Anticipated Nepali film trailer hits\n1M views in 24 hours",
     font: "Mukta", headSize: 1.0, divLeft: "#ec4899", divRight: "#ffb800", divWidth: 0.60,
     showFooter: true, footerLeft: "ट्रेलर लिंक", footerRight: "कमेन्टमा"
   }),
   mkTpl({
-    id: "tpl_16_health_teal",
-    title: "१६. स्वास्थ्य सन्देश",
-    category: "special",
-    layout: "side_stripe",
-    isDark: false,
-    accentBarColor: "#0f766e",
-    bgStart: "#eefaf8", bgEnd: "#cfece7",
-    showGradient: false,
+    id: "tpl_16_health_teal", title: "१६. स्वास्थ्य सन्देश", titleEn: "16. Health Tips", category: "special", layout: "side_stripe", isDark: false,
+    accentBarColor: "#0f766e", bgStart: "#eefaf8", bgEnd: "#cfece7", showGradient: false,
     badgePos: "top_right", badgeShape: "circle", badgeBg: "#0f766e", badgeTextColor: "#ffffff",
     showTag: true, tagText: "स्वास्थ्य टिप्स", tagBg: "#0f766e",
-    headline: "दैनिक ३० मिनेट हिँडाइले\nमुटु रोगको जोखिम ४०% घटाउँछ",
-    wordColors: { "४०%": { color: "#e52236", bg: false }, "घटाउँछ": { color: "#0f766e", bg: false } },
-    font: "Noto Sans Devanagari", headSize: 0.96, headColor: "#0e1f1c", shadow: false, align: "left",
-    divLeft: "#0f766e", divRight: "#e52236", divWidth: 0.55,
+    headline: "दैनिक ३० मिनेट हिँडाइले\nमुटु रोगको जोखिम ४०% घटाउँछ", headlineEn: "30 minutes of daily walking cuts\nheart risk by up to 40%",
+    font: "Noto Sans Devanagari", headSize: 0.96, headColor: "#0e1f1c", shadow: false, align: "left", divLeft: "#0f766e", divRight: "#e52236", divWidth: 0.55,
     showAuthor: true, authorName: "स्वास्थ्य डेस्क", authorRole: "दैनिक जानकारी", authorNameColor: "#0e1f1c", authorRoleColor: "#33544e"
   }),
   mkTpl({
-    id: "tpl_17_special_report_red",
-    title: "१७. विशेष रिपोर्ट",
-    category: "news",
-    layout: "side_stripe",
-    accentBarColor: "#e52236",
-    bgStart: "#1c1f26", bgEnd: "#08090c",
+    id: "tpl_17_special_report_red", title: "१७. विशेष रिपोर्ट", titleEn: "17. Special Report", category: "news", layout: "side_stripe",
+    accentBarColor: "#e52236", bgStart: "#1c1f26", bgEnd: "#08090c",
     badgePos: "top_right", badgeShape: "square", badgeBg: "#e52236", badgeTextColor: "#ffffff",
     showTag: true, tagText: "विशेष रिपोर्ट", tagBg: "#e52236",
-    headline: "हिमाली क्षेत्रमा पर्यटन र\nपूर्वाधारको नयाँ सम्भावना",
-    wordColors: { "नयाँ": { color: "#ffb800", bg: false }, "सम्भावना": { color: "#ffb800", bg: false } },
-    font: "Noto Sans Devanagari", headSize: 1.0, align: "left",
-    divLeft: "#e52236", divRight: "#ffffff", divWidth: 0.55,
+    headline: "हिमाली क्षेत्रमा पर्यटन र\nपूर्वाधारको नयाँ सम्भावना", headlineEn: "New tourism and infrastructure\nopportunities in highland regions",
+    font: "Noto Sans Devanagari", headSize: 1.0, align: "left", divLeft: "#e52236", divRight: "#ffffff", divWidth: 0.55,
     showFooter: true, footerLeft: "रिपोर्ट पढ्नुहोस्", footerRight: "कमेन्टमा"
   }),
   mkTpl({
-    id: "tpl_18_analysis_gold",
-    title: "१८. विश्लेषण विचार",
-    category: "quote",
-    layout: "side_stripe",
-    accentBarColor: "#ffb800",
-    bgStart: "#222428", bgEnd: "#0c0d10",
+    id: "tpl_18_analysis_gold", title: "१८. विश्लेषण विचार", titleEn: "18. Opinion Gold", category: "quote", layout: "side_stripe",
+    accentBarColor: "#ffb800", bgStart: "#222428", bgEnd: "#0c0d10",
     badgePos: "top_right", badgeShape: "square", badgeBg: "#ffb800", badgeTextColor: "#111111",
     showQuoteMark: true, quoteColor: "#ffb800", quoteSize: 0.85,
-    headline: "सही नीति र पारदर्शिता भएमा\nयुवा स्वरोजगार सम्भव छ",
-    wordColors: { "पारदर्शिता": { color: "#ffb800", bg: false } },
-    font: "Mukta", headSize: 0.98, align: "left",
-    divLeft: "#ffb800", divRight: "#e52236", divWidth: 0.45,
+    headline: "सही नीति र पारदर्शिता भएमा\nयुवा स्वरोजगार सम्भव छ", headlineEn: "Right policy and transparency\nmake youth enterprise possible",
+    font: "Mukta", headSize: 0.98, align: "left", divLeft: "#ffb800", divRight: "#e52236", divWidth: 0.45,
     showAuthor: true, authorName: "अर्थ विश्लेषक", authorRole: "विचार स्तम्भ"
   }),
   mkTpl({
-    id: "tpl_19_story_midnight",
-    title: "१९. स्टोरी उद्धरण (9:16)",
-    category: "quote",
-    ratio: "9:16",
-    layout: "framed",
-    frameColor: "#38bdf8",
-    bgStart: "#0f2042", bgEnd: "#030712",
+    id: "tpl_19_story_midnight", title: "१९. स्टोरी उद्धरण (9:16)", titleEn: "19. Story Quote (9:16)", category: "quote", ratio: "9:16", layout: "framed",
+    frameColor: "#38bdf8", bgStart: "#0f2042", bgEnd: "#030712",
     badgePos: "top_left", badgeShape: "circle", badgeBg: "#38bdf8", badgeTextColor: "#061224",
     showQuoteMark: true, quoteColor: "#38bdf8", quoteSize: 1.05,
-    headline: "सपना त्यो होइन जुन निदाउँदा देखिन्छ,\nसपना त्यो हो जसले निदाउन दिँदैन",
-    wordColors: { "सपना": { color: "#ffb800", bg: false } },
+    headline: "सपना त्यो होइन जुन निदाउँदा देखिन्छ,\nसपना त्यो हो जसले निदाउन दिँदैन", headlineEn: "Dreams are not what you see in sleep;\nthey are things that keep you awake",
     font: "Mukta", headSize: 0.94, divLeft: "#38bdf8", divRight: "#ffb800", divWidth: 0.48,
     showAuthor: true, authorName: "ए.पी.जे. अब्दुल कलाम", authorRole: "पूर्व राष्ट्रपति, भारत", bottomPad: 0.14
   }),
   mkTpl({
-    id: "tpl_20_sunset_square",
-    title: "२०. सन्सेट उद्धरण",
-    category: "quote",
-    ratio: "1:1",
-    layout: "classic",
-    bgStart: "#7c2d12", bgEnd: "#1a0602",
-    gradientColor: "#140402", gradientStart: 0.35,
+    id: "tpl_20_sunset_square", title: "२०. सन्सेट उद्धरण", titleEn: "20. Sunset Quote", category: "quote", ratio: "1:1", layout: "classic",
+    bgStart: "#7c2d12", bgEnd: "#1a0602", gradientColor: "#140402", gradientStart: 0.35,
     badgePos: "top_right", badgeShape: "rounded", badgeBg: "#ffb800", badgeTextColor: "#111111",
     showQuoteMark: true, quoteColor: "#ffb800", quoteSize: 0.92,
-    headline: "हरेक नयाँ बिहानले\nनयाँ अवसर लिएर आउँछ",
-    wordColors: { "नयाँ": { color: "#ffb800", bg: false } },
+    headline: "हरेक नयाँ बिहानले\nनयाँ अवसर लिएर आउँछ", headlineEn: "Every new morning brings\na fresh opportunity",
     font: "Hind", headSize: 1.0, divLeft: "#ffb800", divRight: "#f4432c", divWidth: 0.42,
     showAuthor: true, authorName: "शुभ प्रभात", authorRole: "सकारात्मक सोच", bottomPad: 0.10
   }),
   mkTpl({
-    id: "tpl_21_minimal_paper",
-    title: "२१. मिनिमल पेपर",
-    category: "news",
-    isDark: false,
-    layout: "top_bar",
-    bannerText: "आजको मुख्य समाचार",
-    accentBarColor: "#111111",
-    bgStart: "#ffffff", bgEnd: "#f3f4f6",
-    showGradient: false,
+    id: "tpl_21_minimal_paper", title: "२१. मिनिमल पेपर", titleEn: "21. Minimal Paper", category: "news", isDark: false, layout: "top_bar",
+    bannerText: "आजको मुख्य समाचार", accentBarColor: "#111111", bgStart: "#ffffff", bgEnd: "#f3f4f6", showGradient: false,
     badgePos: "top_right", badgeShape: "square", badgeBg: "#e52236", badgeTextColor: "#ffffff",
-    headline: "विद्यालयस्तरको परीक्षा तालिका\nसार्वजनिक, तयारी तीव्र",
-    wordColors: { "सार्वजनिक,": { color: "#e52236", bg: false } },
-    font: "Noto Sans Devanagari", headSize: 1.02, headColor: "#111111", shadow: false,
-    divLeft: "#e52236", divRight: "#111111", divWidth: 0.68,
+    headline: "विद्यालयस्तरको परीक्षा तालिका\nसार्वजनिक, तयारी तीव्र", headlineEn: "School exam schedule published;\npreparations pick up pace",
+    font: "Noto Sans Devanagari", headSize: 1.02, headColor: "#111111", shadow: false, divLeft: "#e52236", divRight: "#111111", divWidth: 0.68,
     showFooter: true, footerLeft: "तालिका हेर्नुहोस्", footerRight: "कमेन्टमा", footerColor: "#111111", bottomPad: 0.08
   }),
   mkTpl({
-    id: "tpl_22_politics_blue",
-    title: "२२. राजनीति अपडेट",
-    category: "news",
-    layout: "ticker",
-    bannerText: "राजनीति समाचार",
-    accentBarColor: "#1d4ed8",
-    bgStart: "#12214a", bgEnd: "#050918",
+    id: "tpl_22_politics_blue", title: "२२. राजनीति अपडेट", titleEn: "22. Politics Update", category: "news", layout: "ticker",
+    bannerText: "राजनीति समाचार", accentBarColor: "#1d4ed8", bgStart: "#12214a", bgEnd: "#050918",
     badgePos: "top_left", badgeShape: "square", badgeBg: "#e52236", badgeTextColor: "#ffffff",
-    headline: "प्रदेश सरकारद्वारा आगामी वर्षको\nप्राथमिकता र कार्यक्रम प्रस्तुत",
-    wordColors: { "प्राथमिकता": { color: "#ffb800", bg: false } },
-    font: "Noto Sans Devanagari", headSize: 0.94, align: "left",
-    showDivider: false, showFooter: true, footerLeft: "पूर्ण पाठ", footerRight: "कमेन्टमा", bottomPad: 0.08
+    headline: "प्रदेश सरकारद्वारा आगामी वर्षको\nप्राथमिकता र कार्यक्रम प्रस्तुत", headlineEn: "Provincial government unveils\nnext year's policy priorities",
+    font: "Noto Sans Devanagari", headSize: 0.94, align: "left", showDivider: false, showFooter: true, footerLeft: "पूर्ण पाठ", footerRight: "कमेन्टमा", bottomPad: 0.08
   }),
   mkTpl({
-    id: "tpl_23_tech_cyber",
-    title: "२३. प्रविधि र AI",
-    category: "special",
-    layout: "glass",
-    glassColor: "rgba(10,16,38,0.82)",
-    bgStart: "#172554", bgEnd: "#020617",
+    id: "tpl_23_tech_cyber", title: "२३. प्रविधि र AI", titleEn: "23. Tech & AI", category: "special", layout: "glass",
+    glassColor: "rgba(10,16,38,0.82)", bgStart: "#172554", bgEnd: "#020617",
     badgePos: "top_right", badgeShape: "rounded", badgeBg: "#22d3ee", badgeTextColor: "#04121b",
     showTag: true, tagText: "टेक न्युज", tagBg: "#22d3ee", tagTextColor: "#04121b",
-    headline: "नेपालमा ५G परीक्षण र डिजिटल\nशिक्षाको तीव्र विस्तार हुँदै",
-    wordColors: { "५G": { color: "#22d3ee", bg: false }, "डिजिटल": { color: "#ffb800", bg: false } },
-    font: "Khand", headSize: 1.04, align: "center",
-    divLeft: "#22d3ee", divRight: "#e52236", divWidth: 0.58,
+    headline: "नेपालमा ५G परीक्षण र डिजिटल\nशिक्षाको तीव्र विस्तार हुँदै", headlineEn: "5G trials and digital education\nexpand rapidly in Nepal",
+    font: "Khand", headSize: 1.04, align: "center", divLeft: "#22d3ee", divRight: "#e52236", divWidth: 0.58,
     showFooter: true, footerLeft: "विवरण", footerRight: "कमेन्टमा"
   }),
   mkTpl({
-    id: "tpl_24_mono_classic",
-    title: "२४. क्लासिक श्यामश्वेत",
-    category: "quote",
-    layout: "framed",
-    frameColor: "#ffffff",
-    bgStart: "#1f1f1f", bgEnd: "#000000",
+    id: "tpl_24_mono_classic", title: "२४. क्लासिक श्यामश्वेत", titleEn: "24. Mono Classic", category: "quote", layout: "framed",
+    frameColor: "#ffffff", bgStart: "#1f1f1f", bgEnd: "#000000",
     badgePos: "top_left", badgeShape: "square", badgeBg: "#ffffff", badgeTextColor: "#000000",
     showQuoteMark: true, quoteColor: "#d1d5db", quoteSize: 0.95,
-    headline: "सत्य बोल्न कहिल्यै\nडर मान्नु पर्दैन",
-    wordColors: { "सत्य": { color: "#e52236", bg: false } },
+    headline: "सत्य बोल्न कहिल्यै\nडर मान्नु पर्दैन", headlineEn: "Never be afraid\nto speak the truth",
     font: "Mukta", headSize: 1.06, divLeft: "#ffffff", divRight: "#666666", divWidth: 0.42,
     showAuthor: true, authorName: "समाचार दर्पण", authorRole: "क्लासिक संस्करण", bottomPad: 0.095
   }),
   mkTpl({
-    id: "tpl_25_festival_maroon",
-    title: "२५. शुभकामना कार्ड",
-    category: "special",
-    ratio: "1:1",
-    layout: "framed",
-    frameColor: "#ffb800",
-    bgStart: "#630d1e", bgEnd: "#240309",
-    showGradient: false,
+    id: "tpl_25_festival_maroon", title: "२५. शुभकामना कार्ड", titleEn: "25. Greetings Card", category: "special", ratio: "1:1", layout: "framed",
+    frameColor: "#ffb800", bgStart: "#630d1e", bgEnd: "#240309", showGradient: false,
     badgePos: "top_right", badgeShape: "circle", badgeBg: "#ffb800", badgeTextColor: "#3b0710",
     showTag: true, tagText: "हार्दिक शुभकामना", tagBg: "#ffb800", tagTextColor: "#3b0710",
-    headline: "सुख, शान्ति र समृद्धिको\nहार्दिक मङ्गलमय शुभकामना !",
-    wordColors: { "शुभकामना": { color: "#ffb800", bg: false } },
+    headline: "सुख, शान्ति र समृद्धिको\nहार्दिक मङ्गलमय शुभकामना !", headlineEn: "Warmest wishes for peace,\nhappiness and prosperity!",
     font: "Mukta", headSize: 1.04, divLeft: "#ffb800", divRight: "#ffffff", divWidth: 0.50,
     showAuthor: true, authorName: "तपाईंको परिवार / संस्थाको नाम", authorRole: "काठमाडौँ, नेपाल", bottomPad: 0.11
   }),
   mkTpl({
-    id: "tpl_26_square_yellow",
-    title: "२६. फेसबुक स्क्वायर न्युज",
-    category: "news",
-    ratio: "1:1",
-    layout: "side_stripe",
-    accentBarColor: "#ffb800",
-    bgStart: "#14181f", bgEnd: "#07090c",
+    id: "tpl_26_square_yellow", title: "२६. फेसबुक स्क्वायर न्युज", titleEn: "26. Square News", category: "news", ratio: "1:1", layout: "side_stripe",
+    accentBarColor: "#ffb800", bgStart: "#14181f", bgEnd: "#07090c",
     badgePos: "top_right", badgeShape: "square", badgeBg: "#ffb800", badgeTextColor: "#111111",
     showTag: true, tagText: "ताजा खबर", tagBg: "#e52236",
-    headline: "आज देशका अधिकांश स्थानमा\nहल्का वर्षा र बदलीको सम्भावना",
-    wordColors: { "वर्षा": { color: "#38bdf8", bg: false }, "सम्भावना": { color: "#ffb800", bg: false } },
-    font: "Noto Sans Devanagari", headSize: 0.96, align: "left",
-    divLeft: "#ffb800", divRight: "#e52236", divWidth: 0.60,
+    headline: "आज देशका अधिकांश स्थानमा\nहल्का वर्षा र बदलीको सम्भावना", headlineEn: "Light rain and cloudy skies likely\nacross most parts today",
+    font: "Noto Sans Devanagari", headSize: 0.96, align: "left", divLeft: "#ffb800", divRight: "#e52236", divWidth: 0.60,
     showFooter: true, footerLeft: "मौसम विवरण", footerRight: "कमेन्टमा", bottomPad: 0.08
   })
 ];
 
 let state = {
+  lang: "ne",
   homeTab: "templates",
   category: "all",
   drafts: [],
   config: null,
   original: null,
   undoStack: [],
-  activeEditorTab: "text",
+  activeEditorTab: "templates",
   activeWordColor: "#ffb800",
   wordHighlightBgMode: false
 };
@@ -1171,6 +1245,151 @@ function getLoadedImage(dataUrl) {
 }
 
 function deepClone(o) { return JSON.parse(JSON.stringify(o)); }
+function t() { return I18N[state.lang] || I18N.ne; }
+
+function translatePhrase(str, targetLang) {
+  const s = (str || "").trim();
+  if (!s) return str;
+  if (targetLang === "en") {
+    if (PHRASE_MAP_NE_TO_EN[s]) return PHRASE_MAP_NE_TO_EN[s];
+    let out = str;
+    for (const [ne, en] of Object.entries(PHRASE_MAP_NE_TO_EN)) {
+      if (out.includes(ne)) out = out.split(ne).join(en);
+    }
+    return out;
+  } else {
+    const hit = PHRASE_MAP_EN_TO_NE[s.toLowerCase()];
+    if (hit) return hit;
+    let out = str;
+    for (const [enLow, ne] of Object.entries(PHRASE_MAP_EN_TO_NE)) {
+      const re = new RegExp(enLow.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+      out = out.replace(re, ne);
+    }
+    return out;
+  }
+}
+
+function convertConfigLanguage(cfg, targetLang) {
+  const tplMatch = TEMPLATES.find(x => x.id === cfg.templateId || x.headline === cfg.headline || x.headlineEn === cfg.headline);
+  if (targetLang === "en") {
+    if (tplMatch && tplMatch.headlineEn && cfg.headline === tplMatch.headline) cfg.headline = tplMatch.headlineEn;
+    else cfg.headline = translatePhrase(cfg.headline, "en");
+    cfg.tagText = translatePhrase(cfg.tagText, "en");
+    cfg.bannerText = translatePhrase(cfg.bannerText, "en");
+    cfg.authorRole = translatePhrase(cfg.authorRole, "en");
+    cfg.footerLeft = translatePhrase(cfg.footerLeft, "en");
+    cfg.footerRight = translatePhrase(cfg.footerRight, "en");
+    if (cfg.badgeText === "अ") cfg.badgeText = "N";
+  } else {
+    if (tplMatch && tplMatch.headline && cfg.headline === tplMatch.headlineEn) cfg.headline = tplMatch.headline;
+    else cfg.headline = translatePhrase(cfg.headline, "ne");
+    cfg.tagText = translatePhrase(cfg.tagText, "ne");
+    cfg.bannerText = translatePhrase(cfg.bannerText, "ne");
+    cfg.authorRole = translatePhrase(cfg.authorRole, "ne");
+    cfg.footerLeft = translatePhrase(cfg.footerLeft, "ne");
+    cfg.footerRight = translatePhrase(cfg.footerRight, "ne");
+    if (cfg.badgeText === "N") cfg.badgeText = "अ";
+  }
+}
+
+function toggleLanguage() {
+  state.lang = state.lang === "ne" ? "en" : "ne";
+  document.documentElement.lang = state.lang;
+  if (state.config) {
+    pushUndo();
+    convertConfigLanguage(state.config, state.lang);
+    syncControlsFromConfig();
+    renderEditorTemplateSwitcher();
+    renderPreview();
+  }
+  applyStaticTranslations();
+  renderHome();
+  showToast(state.lang === "en" ? t().toastLangEn : t().toastLangNe);
+}
+
+function applyStaticTranslations() {
+  const L = t();
+  document.getElementById("brandTitle").textContent = L.brandTitle;
+  document.getElementById("brandSub").textContent = L.brandSub;
+  document.getElementById("langBtnHome").textContent = L.langToggleHome;
+  document.getElementById("langBtnEditor").textContent = L.langToggleEditor;
+  document.getElementById("draftsTitle").textContent = L.draftsTitle;
+  document.getElementById("navTemplatesLabel").textContent = L.navTemplates;
+  document.getElementById("saveTopBtn").textContent = L.save;
+  document.getElementById("stageHint").textContent = L.stageHint;
+  document.getElementById("tabLblTemplates").textContent = L.tabTemplates;
+  document.getElementById("tabLblText").textContent = L.tabText;
+  document.getElementById("tabLblPhoto").textContent = L.tabPhoto;
+  document.getElementById("tabLblStyle").textContent = L.tabStyle;
+  document.getElementById("tabLblLogo").textContent = L.tabLogo;
+  document.getElementById("lblKeepContent").textContent = L.keepContent;
+  document.getElementById("tplSwitchHint").textContent = L.tplSwitchHint;
+  document.getElementById("lblHeadline").textContent = L.headline;
+  document.getElementById("lblWordColor").textContent = L.wordColor;
+  document.getElementById("btnClearWordColors").textContent = L.clearAll;
+  document.getElementById("lblWordHelp").textContent = L.wordHelp;
+  document.getElementById("btnApplySelection").textContent = L.applySel;
+  document.getElementById("lblTagToggle").textContent = L.tagToggle;
+  document.getElementById("lblTagColor").textContent = L.tagColor;
+  document.getElementById("lblQuoteToggle").textContent = L.quoteToggle;
+  document.getElementById("lblQuoteColor").textContent = L.quoteColor;
+  document.getElementById("lblQuoteSize").textContent = L.quoteSize;
+  document.getElementById("lblAuthorToggle").textContent = L.authorToggle;
+  document.getElementById("inpAuthorName").placeholder = L.authorNamePh;
+  document.getElementById("inpAuthorRole").placeholder = L.authorRolePh;
+  document.getElementById("lblFooterToggle").textContent = L.footerToggle;
+  document.getElementById("inpFooterLeft").placeholder = L.footerLeftPh;
+  document.getElementById("inpFooterRight").placeholder = L.footerRightPh;
+  document.getElementById("lblFooterArrow").textContent = L.footerArrow;
+  document.getElementById("btnPickPhoto").textContent = L.pickPhoto;
+  document.getElementById("btnResetPhoto").textContent = L.resetPhoto;
+  document.getElementById("lblSolidBg").textContent = L.solidBg;
+  document.getElementById("lblPhotoScale").textContent = L.photoScale;
+  document.getElementById("lblBrightness").textContent = L.brightness;
+  document.getElementById("lblGradient").textContent = L.gradient;
+  document.getElementById("lblGradColor").textContent = L.gradColor;
+  document.getElementById("lblGradHeight").textContent = L.gradHeight;
+  document.getElementById("lblGradOpacity").textContent = L.gradOpacity;
+  document.getElementById("lblLayout").textContent = L.layout;
+  document.querySelectorAll("[data-layout]").forEach(b => { b.textContent = L.layouts[b.dataset.layout] || b.dataset.layout; });
+  document.getElementById("lblTheme").textContent = L.theme;
+  document.getElementById("btnDarkPreset").textContent = L.darkPreset;
+  document.getElementById("btnLightPreset").textContent = L.lightPreset;
+  document.getElementById("lblFont").textContent = L.font;
+  document.getElementById("lblAlign").textContent = L.align;
+  document.querySelectorAll("[data-align]").forEach(b => { b.textContent = L.aligns[b.dataset.align] || b.dataset.align; });
+  document.getElementById("lblHeadSize").textContent = L.headSize;
+  document.getElementById("lblLineHeight").textContent = L.lineHeight;
+  document.getElementById("lblBottomPad").textContent = L.bottomPad;
+  document.getElementById("lblHeadColor").textContent = L.headColor;
+  document.getElementById("lblShadow").textContent = L.shadow;
+  document.getElementById("lblDivider").textContent = L.divider;
+  document.getElementById("lblDivLeft").textContent = L.divLeft;
+  document.getElementById("lblDivRight").textContent = L.divRight;
+  document.getElementById("lblDivWidth").textContent = L.divWidth;
+  document.getElementById("lblDivSplit").textContent = L.divSplit;
+  document.getElementById("lblDivThick").textContent = L.divThick;
+  document.getElementById("lblBadge").textContent = L.badge;
+  document.getElementById("lblBadgeText").textContent = L.badgeText;
+  document.getElementById("btnPickLogo").textContent = L.pickLogo;
+  document.getElementById("btnRemoveLogo").textContent = L.removeLogo;
+  document.getElementById("lblBadgePos").textContent = L.badgePos;
+  document.querySelectorAll("[data-pos]").forEach(b => { b.textContent = L.positions[b.dataset.pos] || b.dataset.pos; });
+  document.getElementById("lblBadgeShape").textContent = L.badgeShape;
+  document.querySelectorAll("[data-shape]").forEach(b => { b.textContent = L.shapes[b.dataset.shape] || b.dataset.shape; });
+  document.getElementById("lblBadgeBg").textContent = L.badgeBg;
+  document.getElementById("lblBadgeFg").textContent = L.badgeFg;
+  document.getElementById("lblBadgeSize").textContent = L.badgeSize;
+  document.getElementById("expTitle").textContent = L.expTitle;
+  document.getElementById("btnDownloadPng").textContent = L.dlPng;
+  document.getElementById("btnSharePng").textContent = L.sharePng;
+  document.getElementById("btnSaveDraftModal").textContent = L.saveDraftModal;
+  updateDraftsBadge();
+}
+
+function getTplTitle(tpl) {
+  return state.lang === "en" && tpl.titleEn ? tpl.titleEn : tpl.title;
+}
 
 function loadDrafts() {
   try { state.drafts = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
@@ -1180,13 +1399,14 @@ function loadDrafts() {
 
 function persistDrafts() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.drafts)); }
-  catch { showToast("स्टोरेज भरियो, सानो फोटो प्रयोग गर्नुहोस्"); }
+  catch { showToast("Storage full"); }
   updateDraftsBadge();
 }
 
 function updateDraftsBadge() {
-  document.getElementById("navDraftsLabel").textContent = `मेरा कार्ड (${state.drafts.length})`;
-  document.getElementById("draftsCount").textContent = `${state.drafts.length} वटा सुरक्षित डिजाइन`;
+  const L = t();
+  document.getElementById("navDraftsLabel").textContent = L.navDrafts(state.drafts.length);
+  document.getElementById("draftsCount").textContent = L.draftsCount(state.drafts.length);
 }
 
 function showToast(msg) {
@@ -1240,10 +1460,9 @@ function wrapText(ctx, text, maxWidth) {
   return lines;
 }
 
-// Draw one line with per-word custom colors & optional highlight background pills!
 function drawRichLine(ctx, lineText, textX, y, align, baseColor, wordColors, fontPx) {
   const wc = wordColors || {};
-  const tokens = lineText.split(/(\s+)/); // preserve spaces
+  const tokens = lineText.split(/(\s+)/);
   const widths = tokens.map(t => ctx.measureText(t).width);
   const totalW = widths.reduce((a, b) => a + b, 0);
 
@@ -1259,11 +1478,9 @@ function drawRichLine(ctx, lineText, textX, y, align, baseColor, wordColors, fon
 
     if (style && style.bg) {
       ctx.save();
-      ctx.shadowColor = "transparent";
-      ctx.shadowBlur = 0;
+      ctx.shadowColor = "transparent"; ctx.shadowBlur = 0;
       ctx.fillStyle = style.bgColor || "#e52236";
-      const padX = fontPx * 0.14;
-      const padY = fontPx * 0.08;
+      const padX = fontPx * 0.14, padY = fontPx * 0.08;
       drawRoundedRect(ctx, cursorX - padX, y - padY * 0.5, tw + padX * 2, fontPx * 1.12, fontPx * 0.12);
       ctx.fill();
       ctx.restore();
@@ -1276,9 +1493,7 @@ function drawRichLine(ctx, lineText, textX, y, align, baseColor, wordColors, fon
 }
 
 function drawQuoteMarks(ctx, cfg, w, topY, height, hPad) {
-  const markW = height * 0.62;
-  const gap = height * 0.24;
-  const totalW = markW * 2 + gap;
+  const markW = height * 0.62, gap = height * 0.24, totalW = markW * 2 + gap;
   let startX = (w - totalW) * 0.5;
   if (cfg.align === "left") startX = hPad;
   if (cfg.align === "right") startX = w - hPad - totalW;
@@ -1325,14 +1540,12 @@ function drawCard(canvas, cfg) {
   const w = dims.w, h = dims.h;
   const layout = cfg.layout || "classic";
 
-  // 1. Background Gradient
   const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
   bgGrad.addColorStop(0, cfg.bgStart || "#153d21");
   bgGrad.addColorStop(1, cfg.bgEnd || "#000000");
   ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, w, h);
 
-  // 2. Uploaded Photo
   const photoImg = getLoadedImage(cfg.photoDataUrl);
   if (photoImg) {
     ctx.save();
@@ -1347,7 +1560,6 @@ function drawCard(canvas, cfg) {
     ctx.restore();
   }
 
-  // 3. Bottom Gradient Fade
   if (cfg.showGradient) {
     const { r, g, b } = hexToRgb(cfg.gradientColor);
     const startY = h * Math.max(0.05, Math.min(0.9, cfg.gradientStart));
@@ -1361,7 +1573,6 @@ function drawCard(canvas, cfg) {
     ctx.fillRect(0, startY, w, h - startY);
   }
 
-  // Layout decorations: Framed inner border
   if (layout === "framed") {
     const inset = w * 0.042;
     ctx.save();
@@ -1371,19 +1582,16 @@ function drawCard(canvas, cfg) {
     ctx.restore();
   }
 
-  // Layout decorations: Top Banner
   if (layout === "top_bar") {
     const barH = h * 0.082;
     ctx.fillStyle = cfg.accentBarColor || "#e52236";
     ctx.fillRect(0, 0, w, barH);
     ctx.fillStyle = "#ffffff";
     ctx.font = `800 ${w * 0.036}px "${cfg.font}", "Noto Sans Devanagari", sans-serif`;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.fillText(cfg.bannerText || "मुख्य समाचार", w * 0.5, barH * 0.52);
   }
 
-  // 4. Measure Content Stack
   const hPad = (layout === "framed" ? w * 0.105 : layout === "side_stripe" ? w * 0.10 : layout === "glass" ? w * 0.11 : w * 0.08);
   const maxContentW = w - hPad * 2;
   const bottomMargin = h * (cfg.bottomPad || 0.055);
@@ -1416,7 +1624,6 @@ function drawCard(canvas, cfg) {
   const totalH = tickerH + tickerGap + quoteH + quoteGap + tagH + tagGap + headBlockH + divGap + divH + divToMetaGap + authorH + authorFooterGap + footerH;
   const topStartY = Math.max(h * 0.14, h - bottomMargin - totalH);
 
-  // Layout decorations: Glass translucent panel
   if (layout === "glass") {
     const padX = w * 0.06, padY = w * 0.05;
     ctx.save();
@@ -1429,13 +1636,11 @@ function drawCard(canvas, cfg) {
     ctx.restore();
   }
 
-  // Layout decorations: Side vertical stripe
   if (layout === "side_stripe") {
     ctx.fillStyle = cfg.accentBarColor || "#e52236";
     ctx.fillRect(w * 0.058, topStartY, w * 0.015, totalH - footerH * 0.15);
   }
 
-  // Layout decorations: TV Ticker Strip
   let y = topStartY;
   if (layout === "ticker") {
     const barW = w;
@@ -1445,19 +1650,16 @@ function drawCard(canvas, cfg) {
     ctx.fillRect(barW * 0.48, y, barW * 0.52, tickerH * 0.14);
     ctx.fillStyle = "#ffffff";
     ctx.font = `800 ${w * 0.034}px "${cfg.font}", "Noto Sans Devanagari", sans-serif`;
-    ctx.textAlign = "left";
-    ctx.textBaseline = "middle";
+    ctx.textAlign = "left"; ctx.textBaseline = "middle";
     ctx.fillText(cfg.bannerText || "ब्रेकिङ न्युज", hPad, y + tickerH * 0.52);
     y += tickerH + tickerGap;
   }
 
-  // Quote mark
   if (cfg.showQuoteMark) {
     drawQuoteMarks(ctx, cfg, w, y, quoteH, hPad);
     y += quoteH + quoteGap;
   }
 
-  // Tag pill
   if (hasTag) {
     ctx.font = `700 ${w * 0.031}px "${cfg.font}", "Noto Sans Devanagari", sans-serif`;
     const tw = ctx.measureText(cfg.tagText).width;
@@ -1473,14 +1675,11 @@ function drawCard(canvas, cfg) {
     y += tagH + tagGap;
   }
 
-  // Headline (Multi-Color Rich Lines!)
   ctx.save();
   ctx.font = `800 ${headFontPx}px "${cfg.font}", "Noto Sans Devanagari", sans-serif`;
   ctx.textBaseline = "top";
   if (cfg.shadow) {
-    ctx.shadowColor = "rgba(0,0,0,0.55)";
-    ctx.shadowBlur = w * 0.012;
-    ctx.shadowOffsetY = w * 0.004;
+    ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = w * 0.012; ctx.shadowOffsetY = w * 0.004;
   }
   const textX = cfg.align === "left" ? hPad : cfg.align === "right" ? w - hPad : w * 0.5;
   lines.forEach(line => {
@@ -1489,7 +1688,6 @@ function drawCard(canvas, cfg) {
   });
   ctx.restore();
 
-  // Divider Bar
   if (cfg.showDivider) {
     y += divGap;
     const bw = w * (cfg.divWidth || 0.5);
@@ -1502,7 +1700,6 @@ function drawCard(canvas, cfg) {
     y += divH + divToMetaGap;
   }
 
-  // Author
   if (hasAuthor) {
     ctx.textAlign = cfg.align; ctx.textBaseline = "top";
     if ((cfg.authorName || "").trim()) {
@@ -1520,7 +1717,6 @@ function drawCard(canvas, cfg) {
     y += authorFooterGap;
   }
 
-  // Footer
   if (hasFooter) {
     ctx.font = `600 ${footerFontPx}px "${cfg.font}", "Noto Sans Devanagari", sans-serif`;
     ctx.fillStyle = cfg.footerColor || cfg.headColor;
@@ -1543,7 +1739,6 @@ function drawCard(canvas, cfg) {
     if (rt) ctx.fillText(rt, fx, y);
   }
 
-  // 5. Corner Badge / Logo (drawn last so it stays crisp)
   if (cfg.showBadge) {
     const bSize = w * 0.086 * (cfg.badgeSize || 1);
     const margin = layout === "framed" ? w * 0.072 : w * 0.062;
@@ -1559,12 +1754,12 @@ function drawCard(canvas, cfg) {
     if (logoImg) {
       ctx.drawImage(logoImg, bx, by, bSize, bSize);
     } else if ((cfg.badgeText || "").trim()) {
-      const t = cfg.badgeText.trim().slice(0, 3);
-      const tf = t.length === 1 ? 0.60 : t.length === 2 ? 0.44 : 0.34;
+      const txt = cfg.badgeText.trim().slice(0, 3);
+      const tf = txt.length === 1 ? 0.60 : txt.length === 2 ? 0.44 : 0.34;
       ctx.fillStyle = cfg.badgeTextColor;
       ctx.font = `800 ${bSize * tf}px "${cfg.font}", "Noto Sans Devanagari", sans-serif`;
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText(t, bx + bSize * 0.5, by + bSize * 0.53);
+      ctx.fillText(txt, bx + bSize * 0.5, by + bSize * 0.53);
     }
     ctx.restore();
   }
@@ -1572,13 +1767,14 @@ function drawCard(canvas, cfg) {
 
 /* ======== HOME & DRAFTS ======== */
 function renderHome() {
-  document.getElementById("tplCountPill").textContent = `${TEMPLATES.length} टेम्प्लेट`;
+  const L = t();
+  document.getElementById("tplCountPill").textContent = L.tplCount(TEMPLATES.length);
   const chips = document.getElementById("categoryChips");
   chips.innerHTML = CATEGORIES.map(c =>
-    `<button class="chip ${state.category === c.key ? "active" : ""}" onclick="setCategory('${c.key}')">${c.label}</button>`
+    `<button class="chip ${state.category === c.key ? "active" : ""}" onclick="setCategory('${c.key}')">${state.lang === "en" ? c.en : c.ne}</button>`
   ).join("");
 
-  const list = state.category === "all" ? TEMPLATES : TEMPLATES.filter(t => t.category === state.category);
+  const list = state.category === "all" ? TEMPLATES : TEMPLATES.filter(x => x.category === state.category);
   const grid = document.getElementById("templateGrid");
   grid.innerHTML = "";
   list.forEach(tpl => {
@@ -1589,28 +1785,33 @@ function renderHome() {
     tile.insertAdjacentHTML("beforeend", `
       <div class="card-tile-footer">
         <div style="min-width:0;">
-          <div class="card-tile-title">${escHtml(tpl.title)}</div>
-          <div class="card-tile-meta">${tpl.ratio} • ${tpl.layout}</div>
+          <div class="card-tile-title">${escHtml(getTplTitle(tpl))}</div>
+          <div class="card-tile-meta">${tpl.ratio} • ${L.layouts[tpl.layout] || tpl.layout}</div>
         </div>
         <span style="color:var(--crimson);font-weight:800;">✎</span>
       </div>
     `);
-    tile.onclick = () => openEditor(deepClone({ ...tpl, id: "draft_" + Date.now() }), tpl);
+    const initial = deepClone({ ...tpl, templateId: tpl.id, id: "draft_" + Date.now() });
+    if (state.lang === "en") convertConfigLanguage(initial, "en");
+    tile.onclick = () => openEditor(initial, tpl);
     grid.appendChild(tile);
-    drawCard(c, tpl);
+    const previewCfg = deepClone(tpl);
+    if (state.lang === "en") convertConfigLanguage(previewCfg, "en");
+    drawCard(c, previewCfg);
   });
   renderDrafts();
 }
 
 function renderDrafts() {
+  const L = t();
   const box = document.getElementById("draftsContainer");
   if (!state.drafts.length) {
     box.innerHTML = `
       <div class="empty-state">
         <div class="empty-icon">🗂️</div>
-        <h3>अहिलेसम्म कुनै कार्ड सेभ छैन</h3>
-        <p>टेम्प्लेट छानेर आफ्नो समाचार वा उद्धरण कार्ड बनाउनुहोस् र सुरक्षित राख्नुहोस्।</p>
-        <button class="btn btn-primary" onclick="switchHomeTab('templates')">टेम्प्लेट हेर्नुहोस्</button>
+        <h3>${L.emptyTitle}</h3>
+        <p>${L.emptyDesc}</p>
+        <button class="btn btn-primary" onclick="switchHomeTab('templates')">${L.emptyBtn}</button>
       </div>`;
     return;
   }
@@ -1623,12 +1824,12 @@ function renderDrafts() {
     const c = document.createElement("canvas");
     c.onclick = () => openEditor(deepClone(d), deepClone(d));
     tile.appendChild(c);
-    const title = (d.headline || d.title || "कार्ड").replace(/\n/g, " ");
+    const title = (d.headline || d.title || "Card").replace(/\n/g, " ");
     tile.insertAdjacentHTML("beforeend", `
       <div class="card-tile-footer"><div class="card-tile-title" style="flex:1;">${escHtml(title)}</div></div>
       <div class="tile-actions">
-        <button class="btn btn-outline" onclick="event.stopPropagation(); duplicateDraft(${idx})">कपी</button>
-        <button class="btn btn-primary" onclick="event.stopPropagation(); downloadDraft(${idx})">सेभ</button>
+        <button class="btn btn-outline" onclick="event.stopPropagation(); duplicateDraft(${idx})">${L.copy}</button>
+        <button class="btn btn-primary" onclick="event.stopPropagation(); downloadDraft(${idx})">${L.save}</button>
         <button class="btn btn-danger" onclick="event.stopPropagation(); deleteDraft(${idx})">✕</button>
       </div>`);
     grid.appendChild(tile);
@@ -1648,13 +1849,67 @@ function switchHomeTab(tab) {
 }
 function duplicateDraft(idx) {
   const copy = deepClone(state.drafts[idx]); copy.id = "draft_" + Date.now();
-  state.drafts.unshift(copy); persistDrafts(); renderDrafts(); showToast("कार्डको कपी बनाइयो");
+  state.drafts.unshift(copy); persistDrafts(); renderDrafts(); showToast("Copied");
 }
 function deleteDraft(idx) {
-  state.drafts.splice(idx, 1); persistDrafts(); renderDrafts(); showToast("ड्राफ्ट मेटाइयो");
+  state.drafts.splice(idx, 1); persistDrafts(); renderDrafts(); showToast("Deleted");
 }
 function downloadDraft(idx) {
   const c = document.createElement("canvas"); drawCard(c, state.drafts[idx]); triggerDownload(c);
+}
+
+/* ======== EDITOR TEMPLATE SWITCHER ======== */
+function renderEditorTemplateSwitcher() {
+  const box = document.getElementById("editorTplGrid");
+  if (!box) return;
+  box.innerHTML = "";
+  TEMPLATES.forEach(tpl => {
+    const btn = document.createElement("button");
+    btn.className = "tpl-mini" + (state.config && state.config.templateId === tpl.id ? " active" : "");
+    const c = document.createElement("canvas");
+    btn.appendChild(c);
+    btn.insertAdjacentHTML("beforeend", `<div class="tpl-mini-label">${escHtml(getTplTitle(tpl))}</div>`);
+    btn.onclick = () => switchTemplateInEditor(tpl.id);
+    box.appendChild(btn);
+    const previewCfg = deepClone(tpl);
+    if (state.lang === "en") convertConfigLanguage(previewCfg, "en");
+    drawCard(c, previewCfg);
+  });
+}
+
+function switchTemplateInEditor(tplId) {
+  const tpl = TEMPLATES.find(x => x.id === tplId);
+  if (!tpl || !state.config) return;
+  const keep = document.getElementById("chkKeepContent").checked;
+  const prev = state.config;
+  pushUndo();
+
+  const next = deepClone(tpl);
+  next.id = prev.id;
+  next.templateId = tpl.id;
+  if (keep) {
+    next.headline = prev.headline;
+    next.wordColors = deepClone(prev.wordColors || {});
+    next.photoDataUrl = prev.photoDataUrl;
+    next.photoScale = prev.photoScale;
+    next.photoOffsetX = prev.photoOffsetX;
+    next.photoOffsetY = prev.photoOffsetY;
+    next.photoBrightness = prev.photoBrightness;
+    next.badgeImageDataUrl = prev.badgeImageDataUrl;
+    next.badgeText = prev.badgeText;
+    next.authorName = prev.authorName || next.authorName;
+    next.authorRole = prev.authorRole || next.authorRole;
+    next.footerLeft = prev.footerLeft || next.footerLeft;
+    next.footerRight = prev.footerRight || next.footerRight;
+    next.showFooter = prev.showFooter;
+    next.showFooterArrow = prev.showFooterArrow;
+  }
+  if (state.lang === "en") convertConfigLanguage(next, "en");
+  state.config = next;
+  syncControlsFromConfig();
+  renderEditorTemplateSwitcher();
+  renderPreview();
+  showToast(t().toastTplChanged);
 }
 
 /* ======== WORD COLOR SYSTEM ======== */
@@ -1665,7 +1920,7 @@ function renderWordColorTools() {
   });
 
   const btnBg = document.getElementById("btnHighlightMode");
-  btnBg.textContent = "ब्याकग्राउन्ड हाइलाइट: " + (state.wordHighlightBgMode ? "चालु" : "बन्द");
+  btnBg.textContent = state.wordHighlightBgMode ? t().bgOn : t().bgOff;
   btnBg.classList.toggle("btn-primary", state.wordHighlightBgMode);
   btnBg.classList.toggle("btn-outline", !state.wordHighlightBgMode);
 
@@ -1708,12 +1963,8 @@ function toggleWordColor(word) {
 
 function applyColorToSelection() {
   const ta = document.getElementById("inpHeadline");
-  const start = ta.selectionStart, end = ta.selectionEnd;
-  const sel = ta.value.slice(start, end).trim();
-  if (!sel) {
-    showToast("पहिले माथिको बक्समा कुनै शब्द सिलेक्ट गर्नुहोस्");
-    return;
-  }
+  const sel = ta.value.slice(ta.selectionStart, ta.selectionEnd).trim();
+  if (!sel) { showToast("Select text first"); return; }
   const parts = sel.split(/\s+/).filter(Boolean);
   updateCfg(c => {
     if (!c.wordColors) c.wordColors = {};
@@ -1723,28 +1974,23 @@ function applyColorToSelection() {
         : { color: state.activeWordColor, bg: false };
     });
   });
-  showToast("छानेको शब्दमा रङ लाग्यो!");
 }
 
-function toggleHighlightBgMode() {
-  state.wordHighlightBgMode = !state.wordHighlightBgMode;
-  renderWordColorTools();
-}
-
-function clearAllWordColors() {
-  updateCfg(c => c.wordColors = {});
-  showToast("सबै शब्दको अलग रङ हटाइयो");
-}
+function toggleHighlightBgMode() { state.wordHighlightBgMode = !state.wordHighlightBgMode; renderWordColorTools(); }
+function clearAllWordColors() { updateCfg(c => c.wordColors = {}); }
 
 /* ======== EDITOR ======== */
 function openEditor(cfg, original) {
   state.config = cfg;
   if (!state.config.wordColors) state.config.wordColors = {};
+  if (!state.config.templateId && original && original.id) state.config.templateId = original.id;
   state.original = deepClone(original || cfg);
   state.undoStack = [];
   document.getElementById("homeView").classList.remove("active");
   document.getElementById("editorView").classList.add("active");
-  selectEditorTab("text");
+  applyStaticTranslations();
+  selectEditorTab("templates");
+  renderEditorTemplateSwitcher();
   syncControlsFromConfig();
   renderPreview();
 }
@@ -1759,6 +2005,7 @@ function selectEditorTab(tab) {
   state.activeEditorTab = tab;
   document.querySelectorAll(".ptab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
   document.querySelectorAll(".tab-pane").forEach(p => p.classList.toggle("active", p.id === "tab-" + tab));
+  if (tab === "templates") renderEditorTemplateSwitcher();
 }
 
 function pushUndo() {
@@ -1779,7 +2026,7 @@ function undo() {
   if (!state.undoStack.length) return;
   state.config = state.undoStack.pop();
   document.getElementById("undoBtn").disabled = state.undoStack.length === 0;
-  syncControlsFromConfig(); renderPreview();
+  syncControlsFromConfig(); renderEditorTemplateSwitcher(); renderPreview();
 }
 
 function resetToOriginal() {
@@ -1787,7 +2034,8 @@ function resetToOriginal() {
   const id = state.config.id;
   state.config = deepClone(state.original);
   state.config.id = id;
-  syncControlsFromConfig(); renderPreview(); showToast("डिजाइन रिसेट गरियो");
+  if (state.lang === "en") convertConfigLanguage(state.config, "en");
+  syncControlsFromConfig(); renderEditorTemplateSwitcher(); renderPreview();
 }
 
 function cycleRatio() {
@@ -1825,7 +2073,7 @@ function renderPreview() {
   drawCard(document.getElementById("previewCanvas"), state.config);
   const d = getRatioDims(state.config.ratio);
   document.getElementById("ratioBtn").textContent = d.key;
-  document.getElementById("exportResLabel").textContent = `उच्च गुणस्तर PNG (${d.w} × ${d.h} px)`;
+  document.getElementById("exportResLabel").textContent = t().expRes(d.w, d.h);
 }
 
 function buildSwatchRow(containerId, colors, current, onPick) {
@@ -1996,7 +2244,6 @@ function bindInputs() {
     const reader = new FileReader();
     reader.onload = ev => {
       updateCfg(c => { c.photoDataUrl = ev.target.result; c.photoScale = 1; c.photoOffsetX = 0; c.photoOffsetY = 0; });
-      showToast("नयाँ फोटो राखियो");
     };
     reader.readAsDataURL(file); e.target.value = "";
   });
@@ -2006,7 +2253,6 @@ function bindInputs() {
     const reader = new FileReader();
     reader.onload = ev => {
       updateCfg(c => { c.showBadge = true; c.badgeImageDataUrl = ev.target.result; });
-      showToast("कस्टम लोगो राखियो");
     };
     reader.readAsDataURL(file); e.target.value = "";
   });
@@ -2038,13 +2284,12 @@ function bindInputs() {
   }, { passive: false });
 }
 
-/* ======== SAVE / EXPORT / SHARE ======== */
 function saveCurrentDraft() {
   if (!state.config) return;
   const copy = deepClone(state.config);
   const idx = state.drafts.findIndex(d => d.id === copy.id);
   if (idx >= 0) state.drafts[idx] = copy; else state.drafts.unshift(copy);
-  persistDrafts(); showToast("ड्राफ्ट सुरक्षित गरियो!");
+  persistDrafts(); showToast("Saved");
 }
 function openExportModal() { document.getElementById("exportModal").classList.add("show"); }
 function closeExportModal() { document.getElementById("exportModal").classList.remove("show"); }
@@ -2052,7 +2297,7 @@ function triggerDownload(canvas) {
   const link = document.createElement("a");
   link.download = `samachar_card_${Date.now()}.png`;
   link.href = canvas.toDataURL("image/png");
-  link.click(); showToast("PNG फोटो डाउनलोड भयो!");
+  link.click(); showToast("PNG Downloaded");
 }
 function downloadPNG() {
   const c = document.getElementById("previewCanvas"); drawCard(c, state.config);
@@ -2064,7 +2309,7 @@ async function sharePNG() {
     if (!blob) return downloadPNG();
     const file = new File([blob], `samachar_card_${Date.now()}.png`, { type: "image/png" });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      try { await navigator.share({ files: [file], title: "समाचार कार्ड" }); closeExportModal(); return; } catch {}
+      try { await navigator.share({ files: [file], title: t().brandTitle }); closeExportModal(); return; } catch {}
     }
     triggerDownload(c); closeExportModal();
   }, "image/png");
@@ -2072,9 +2317,10 @@ async function sharePNG() {
 
 loadDrafts();
 bindInputs();
+applyStaticTranslations();
 renderHome();
 if (document.fonts && document.fonts.ready) {
-  document.fonts.ready.then(() => { renderHome(); if (state.config) renderPreview(); });
+  document.fonts.ready.then(() => { renderHome(); if (state.config) { renderEditorTemplateSwitcher(); renderPreview(); } });
 }
 </script>
 </body>
